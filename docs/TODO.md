@@ -37,6 +37,22 @@
 
 ## 🟢 Improvements / Not Yet Built
 
+- **Next week's game (logged 2026-11-05): Double Tap answer timer 40s → 20s.** Davey's call;
+  40 feels too long (25 is the fallback if 20 proves tight for a team that huddles, then types).
+  Two halves that must change together, between games:
+  - DB: `public.enforce_buzz_response_deadline()` (`supabase/server_authoritative_response_deadlines.sql`)
+    stamps `interval '40 seconds'` for Double Tap buzzes. Check the live definition first
+    (`pg_get_functiondef`) — the live buzzes table has had dashboard-only triggers before
+    (`trg_buzzes_server_time`) — then ship a new SQL file with 20.
+  - App: replace the hardcoded 40 with one shared constant — `RESPONSE_SECONDS` in
+    `src/routes/host/Game.tsx`, and in `src/routes/play/index.tsx` the refresh-restore duration
+    (`is_double_tap ? 40 : 15`), the claim-time timer (`- 40_000`, `duration_seconds: 40`) and the
+    countdown ring (`?? 40`, `/ 40`). Also the "40s Double Tap" line in this file's Resolved list
+    and `docs/realtime.md` / `docs/game-flow.md` if they state it.
+  - Order: push the app, then run the SQL right after (same pre-game window). A Double Tap already
+    open at the switch keeps its old deadline. Mismatch either way makes the phone countdown
+    disagree with the server deadline. Re-run `tmp/three-round-smoke.mjs` + a manual Double Tap.
+
 - **Before scaling to other bars: Ably token auth (Phase A2).** The Ably key ships in the public
   bundle, so anyone can fake host messages on screens (not scores). Fully planned in
   `docs/phase-a2-ably-plan.md`, including the 5-minute interim key restriction.
