@@ -25,3 +25,15 @@ dist-ssr/
 # OS
 .DS_Store
 Thumbs.db
+
+# Test harness artifacts (tmp/*.mjs scripts are tracked; their output is not).
+# The Chrome profile holds the signed-in host session — never commit it.
+tmp/chrome-profile/
+tmp/*-shots/
+tmp/screenshots*/
+tmp/*.log
+tmp/*.png
+tmp/*.jsonl
+
+# Python bytecode
+__pycache__/
