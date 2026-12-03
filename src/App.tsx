@@ -4,6 +4,7 @@ import PlayView from './routes/play'
 import HostView from './routes/host'
 import ProjectorView from './routes/projector'
 import TapPreview from './routes/preview/TapPreview'
+import ScoreMapReplay from './routes/preview/ScoreMapReplay'
 import ErrorBoundary from './components/ErrorBoundary'
 import ConnectionBanner from './components/ConnectionBanner'
 
@@ -71,6 +72,7 @@ export default function App() {
         </ErrorBoundary>
       } />
       <Route path="/preview" element={<TapPreview />} />
+      <Route path="/preview/score-map" element={<ScoreMapReplay />} />
       <Route path="*" element={<Navigate to="/play" replace />} />
     </Routes>
   )
