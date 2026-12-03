@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../../lib/supabase'
+import { cheersMembers } from '../../lib/cheers'
 import { ablyClient, serverNow } from '../../lib/ably'
 import type { Buzz, QuestionPublic, Room, ScoreSnapshot, Team } from '../../lib/types'
 import AnimatedScore from '../../components/AnimatedScore'
@@ -707,6 +708,7 @@ export default function ProjectorView() {
 
   const sortedTeams   = [...teams].sort((a, b) => (scores.get(b.id) ?? 0) - (scores.get(a.id) ?? 0))
   const pendingBuzzes = buzzes.filter(b => b.status === 'pending')
+  const cheersGroup   = cheersMembers(buzzes, room?.current_question_id)
   const pointValues   = [...new Set(
     categories.flatMap(c => c.questions.map(q => q.point_value ?? 0)).filter(Boolean)
   )].sort((a, b) => a - b)
@@ -1424,10 +1426,23 @@ export default function ProjectorView() {
             // Every team that tapped in, in buzz order. First pending = responding
             // now (amber + countdown); judged-wrong rows stay visible but dimmed.
             <div className="w-full max-w-2xl space-y-3">
-              <p className="text-amber-400 font-black uppercase tracking-[0.3em] mb-4"
-                style={{ fontSize: 'clamp(1rem, 2.5vw, 2rem)' }}>
-                🍺 Tapped In!
-              </p>
+              {cheersGroup.length > 0 ? (
+                // Cheers! (database-decided tie): the word and the tied names, no animation
+                <div className="mb-4">
+                  <p className="text-amber-300 font-black tracking-[0.2em]"
+                    style={{ fontSize: 'clamp(2rem, 6vw, 5rem)' }}>
+                    CHEERS!
+                  </p>
+                  <p className="text-white font-bold" style={{ fontSize: 'clamp(1.25rem, 3vw, 2.5rem)' }}>
+                    {cheersGroup.map(b => teamName(b.team_id)).join(' & ')}
+                  </p>
+                </div>
+              ) : (
+                <p className="text-amber-400 font-black uppercase tracking-[0.3em] mb-4"
+                  style={{ fontSize: 'clamp(1rem, 2.5vw, 2rem)' }}>
+                  🍺 Tapped In!
+                </p>
+              )}
               {buzzes.slice(0, 6).map((buzz, i) => {
                 const isResponder = firstPending !== null && buzz.id === firstPending.id
                 const missed = buzz.status === 'wrong' || buzz.status === 'expired' || buzz.status === 'skipped'

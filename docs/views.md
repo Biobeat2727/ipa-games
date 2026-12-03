@@ -163,3 +163,15 @@ The Jeopardy-style category grid (player board + projector board) is themed as a
 - **Blocked** list (`BlockedList`, under the teams once anyone is blocked) with **Unblock**
 - Advance rounds: Round 1 → 2 → 3 (**Begin Round N**), Round 3 → Final Tap (**Start Final Tap**); "End Round N early" for a manual advance with clues left
 - New Game (resets everything, kicks all clients)
+
+## Fairness update views
+
+- **Host:** 🥂 Cheers! ON/OFF switch in the scoreboard header. Buzz queue shows a live
+  answer countdown per buzz (red < 5 s, "Answered ✓", "Out of time"). In a Cheers! the
+  tied teams are listed first in reverse tap order under "CHEERS!", each with a Judge
+  button that stays disabled until judging unlocks.
+- **Player:** tied phones' answer header reads "CHEERS! Type fast!"; after submitting
+  they see CHEERS! and who they're tied with instead of a queue position. Teams that
+  buzzed outside the group see CHEERS! and the tied names above their position.
+- **Projector:** the "Tapped In!" heading becomes CHEERS! plus the tied team names
+  (no animation). Each correct judgment shows the usual Correct! flash.

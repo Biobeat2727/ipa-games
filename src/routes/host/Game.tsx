@@ -24,6 +24,7 @@ import {
   statusToRound,
 } from '../../lib/rounds'
 import { findFinalTapCategory, regularCategories } from '../../lib/finalTap'
+import { cheersMembers, cheersJudgingUnlocked, type CheersPayload } from '../../lib/cheers'
 
 const RESPONSE_SECONDS = 40
 
@@ -32,7 +33,29 @@ const RESPONSE_SECONDS = 40
 // broadcast happens to arrive." Must comfortably exceed worst-case Ably delivery.
 // It's taken before the activation write (so the database can hold the buzzer
 // and the clue text until that instant), hence the extra 100ms for the write.
-const REVEAL_BUFFER_MS = 550
+// Random light (docs/fairness-update-spec.md §1): each clue's delay is picked once,
+// here on the host, uniformly between these two, so regulars can't tap on a learned
+// rhythm. The minimum must stay >= 550 (broadcast delivery buffer).
+const REVEAL_DELAY_MIN_MS = 550
+const REVEAL_DELAY_MAX_MS = 1500
+function pickRevealDelayMs(): number {
+  return REVEAL_DELAY_MIN_MS + Math.floor(Math.random() * (REVEAL_DELAY_MAX_MS - REVEAL_DELAY_MIN_MS + 1))
+}
+
+/** Host answer timer for one buzz, from its server-owned response_deadline_at
+ *  against serverNow() so it matches the phones (fairness spec §4). */
+function BuzzTimer({ buzz, now, large = false }: { buzz: Buzz; now: number; large?: boolean }) {
+  if (buzz.status !== 'pending') return null
+  const size = large ? 'text-3xl' : 'text-sm'
+  if (buzz.response) return <span className={`${size} font-black text-green-400 shrink-0`}>Answered ✓</span>
+  const msLeft = new Date(buzz.response_deadline_at).getTime() - now
+  if (msLeft <= 0) return <span className={`${size} font-black text-gray-500 shrink-0`}>Out of time</span>
+  return (
+    <span className={`font-mono ${large ? 'text-4xl' : 'text-lg'} font-black tabular-nums leading-none shrink-0 ${msLeft < 5000 ? 'text-red-400' : 'text-yellow-400'}`}>
+      {Math.ceil(msLeft / 1000)}
+    </span>
+  )
+}
 
 /** Final Tap qualification: every team above 0 plays. If nobody is in the black
  *  (rough night), fall back to the top 3 so the game still gets its finale. */
@@ -88,8 +111,11 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
   // say "done", leaving phones/projector disagreeing with the database mid-game.
   const [actionError, setActionError]         = useState('')
   const [judgmentRetry, setJudgmentRetry]     = useState<'correct' | 'wrong' | null>(null)
-  const [judgeStartTime, setJudgeStartTime]   = useState<number | null>(null)
-  const [timerSeconds, setTimerSeconds]       = useState(RESPONSE_SECONDS)
+  // Server-clock "now" for the per-buzz answer timers; ticks only while a clue is live
+  const [nowMs, setNowMs]                     = useState(() => serverNow())
+  // Cheers! on/off (app_settings.cheers_enabled). null = not loaded yet.
+  const [cheersEnabled, setCheersEnabled]     = useState<boolean | null>(null)
+  const [cheersSaving, setCheersSaving]       = useState(false)
   const [currentTurnTeamId, setCurrentTurnTeamId] = useState<string | null>(initialRoom.current_turn_team_id ?? null)
   // Read inside async judgment handlers, where the render closure can be stale
   const currentTurnTeamIdRef = useRef<string | null>(initialRoom.current_turn_team_id ?? null)
@@ -421,7 +447,6 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
     if (!qId) {
       setBuzzes([])
       setJudgingBuzzId(null)
-      setJudgeStartTime(null)
       return
     }
     fetchBuzzes(qId)
@@ -632,7 +657,6 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
     const buzz    = pending[0]
     const startTs = Date.now()
     setJudgingBuzzId(buzz.id)
-    setJudgeStartTime(startTs)
     broadcastRef.current?.publish('timer_start', {
       start_timestamp: startTs,
       duration_seconds: RESPONSE_SECONDS,
@@ -642,17 +666,52 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
     })
   }, [buzzes, doubleTapWager, judgingBuzzId, teams]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Judge timer countdown
+  // Answer timers: one server-clock tick drives every buzz's countdown
   useEffect(() => {
-    if (judgeStartTime === null) { setTimerSeconds(RESPONSE_SECONDS); return }
-    const tick = () => {
-      const elapsed = Math.floor((Date.now() - judgeStartTime) / 1000)
-      setTimerSeconds(Math.max(0, RESPONSE_SECONDS - elapsed))
-    }
-    tick()
-    const id = setInterval(tick, 500)
+    if (!room.current_question_id) return
+    setNowMs(serverNow())
+    const id = setInterval(() => setNowMs(serverNow()), 250)
     return () => clearInterval(id)
-  }, [judgeStartTime])
+  }, [room.current_question_id])
+
+  // Cheers! switch. Re-read periodically so a flip made directly in Supabase shows here.
+  useEffect(() => {
+    let cancelled = false
+    const load = async () => {
+      const { data } = await supabase.from('app_settings').select('cheers_enabled').eq('id', 1).maybeSingle()
+      if (!cancelled && data) setCheersEnabled(data.cheers_enabled)
+    }
+    void load()
+    const id = setInterval(load, 15_000)
+    return () => { cancelled = true; clearInterval(id) }
+  }, [])
+
+  async function toggleCheers() {
+    if (cheersEnabled === null || cheersSaving) return
+    setCheersSaving(true)
+    const { data, error } = await supabase.rpc('set_cheers_enabled', { p_room_id: roomId, p_enabled: !cheersEnabled })
+    setCheersSaving(false)
+    if (error) { setActionError(`Couldn't change Cheers!: ${error.message}`); return }
+    setCheersEnabled(data ?? false)
+  }
+
+  // Cheers!: tell phones who is tied (the database decided; buzzes.cheers).
+  // Sent again whenever the group or its shared deadline changes.
+  const cheersSigRef = useRef('')
+  useEffect(() => {
+    const qId = room.current_question_id
+    const members = cheersMembers(buzzes, qId)
+    if (!qId || members.length === 0) return
+    const payload: CheersPayload = {
+      question_id: qId,
+      teams: members.map(b => ({ id: b.team_id, name: teamName(b.team_id) })),
+      deadline: new Date(members[0].response_deadline_at).getTime(),
+    }
+    const sig = `${qId}|${payload.teams.map(t => `${t.id}:${t.name}`).join(',')}|${payload.deadline}`
+    if (sig === cheersSigRef.current) return
+    cheersSigRef.current = sig
+    broadcastRef.current?.publish('cheers', payload)
+  }, [buzzes, room.current_question_id, teams]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Buzz window countdown (25s from when host opened buzzer)
   useEffect(() => {
@@ -847,7 +906,7 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
     // buzz window and reveals immediately (null).
     // serverNow() (Ably server clock) — NOT Date.now() — so devices with skewed OS
     // clocks still reveal together; each player also computes its delay via serverNow().
-    const revealAt = doubleTapWager === null ? serverNow() + REVEAL_BUFFER_MS : null
+    const revealAt = doubleTapWager === null ? serverNow() + pickRevealDelayMs() : null
     const revealAtIso = revealAt === null ? null : new Date(revealAt).toISOString()
     const { error } = await supabase
       .from('rooms').update({
@@ -962,7 +1021,6 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
     setJudgmentError('')
     setJudgmentRetry(null)
     setJudgingBuzzId(null)
-    setJudgeStartTime(null)
   }
 
   async function skipQuestion() {
@@ -1060,6 +1118,9 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
     setJudgmentRetry(outcome)
 
     const pointValue = doubleTapWager ?? (activeQuestion.point_value ?? 0)
+    // Cheers! member: the clue stays live until the whole group is judged
+    const cheersGroup = buzz.cheers ? cheersMembers(buzzes, activeQuestion.id) : []
+    const isCheers = cheersGroup.length >= 2
     const { data, error } = await supabase.rpc('judge_buzz', {
       p_room_id: roomId,
       p_buzz_id: buzz.id,
@@ -1070,15 +1131,33 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
 
     if (error || !result) {
       const conflict = error?.message?.includes('already judged') ?? false
+      const cheersWait = error?.message?.includes('Cheers!') ?? false
       judgmentInFlightRef.current = false
       setJudgmentSaving(false)
-      setJudgmentRetry(conflict ? null : outcome)
+      setJudgmentRetry(conflict || cheersWait ? null : outcome)
       setJudgmentError(
         conflict
           ? `${error?.message}. Reload the host screen to use the saved result.`
-          : "Couldn't confirm that judgment. Retrying is safe and cannot score the buzz twice."
+          : cheersWait
+            ? `${error?.message}. Wait for every tied team to answer or run out of time.`
+            : "Couldn't confirm that judgment. Retrying is safe and cannot score the buzz twice."
       )
       return
+    }
+
+    // Cheers!: once the whole group is judged, the database recorded who picks
+    // (earliest correct submission) on the question. Fall back to the same rule
+    // locally if that read fails.
+    let cheersPicker: string | null = null
+    if (isCheers && result.question_done) {
+      const { data: qRow } = await supabase.from('questions')
+        .select('answered_by_team_id').eq('id', activeQuestion.id).maybeSingle()
+      const judged = cheersGroup.map(b => b.id === buzz.id ? { ...b, status: outcome } : b)
+      const localPick = judged
+        .filter(b => b.status === 'correct')
+        .sort((a, b) => (a.response_submitted_at ? new Date(a.response_submitted_at).getTime() : Infinity)
+          - (b.response_submitted_at ? new Date(b.response_submitted_at).getTime() : Infinity))[0]?.team_id ?? null
+      cheersPicker = qRow ? qRow.answered_by_team_id : localPick
     }
 
     const updatedScores = new Map([...scores, [buzz.team_id, result.new_score]])
@@ -1096,11 +1175,36 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
             ? {
                 ...q,
                 is_answered: true,
-                answered_by_team_id: outcome === 'correct' ? buzz.team_id : null,
+                answered_by_team_id: isCheers ? cheersPicker : outcome === 'correct' ? buzz.team_id : null,
               }
             : q
         ),
       })))
+    }
+
+    if (isCheers) {
+      // Each tied team gets its own result; the clue closes only when the
+      // database says the whole group is done.
+      broadcastRef.current?.publish('score_update', {
+        teams: teams.map(t => ({ id: t.id, name: t.name, score: updatedScores.get(t.id) ?? t.score })),
+        ...(outcome === 'correct' ? { winning_team_id: buzz.team_id } : { wrong_buzz_id: buzz.id }),
+        ...(result.question_done
+          ? { current_question_id: null, answered_question_id: activeQuestion.id }
+          : {}),
+      })
+      judgmentInFlightRef.current = false
+      setJudgmentSaving(false)
+      setJudgmentError('')
+      setJudgmentRetry(null)
+      clearJudging()
+      if (result.question_done && cheersPicker) {
+        assignTurn(cheersPicker)
+        deactivateQuestion()
+      } else if (result.question_done) {
+        assignTurn(currentTurnTeamIdRef.current)
+        setPendingDeactivation(true)
+      }
+      return
     }
 
     broadcastRef.current?.publish('score_update', {
@@ -1788,7 +1892,18 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
   const activeRoundIsLast = activeRound !== null && isLastRegularRound(activeRound)
   const nextLabel = activeRound === null ? FINAL_TAP_LABEL : nextPhaseLabel(activeRound)
 
-  const timerLow = timerSeconds <= 10
+  // Cheers! group on the live clue (database-decided). Listed in reverse tap
+  // order so the default judging order builds up to the first tapper.
+  const cheersGroup    = cheersMembers(buzzes, room.current_question_id)
+  const cheersIds      = new Set(cheersGroup.map(b => b.id))
+  const cheersPending  = cheersGroup.some(b => b.status === 'pending')
+  const cheersUnlocked = cheersJudgingUnlocked(cheersGroup, nowMs)
+  const queueOrder     = cheersGroup.length > 0
+    ? [...[...cheersGroup].reverse(), ...buzzes.filter(b => !cheersIds.has(b.id))]
+    : buzzes
+  // The regular queue waits until the Cheers! group is fully judged
+  const nextUpId = cheersPending ? null : buzzes.find(b => b.status === 'pending' && !cheersIds.has(b.id))?.id ?? null
+  const judgingLocked = !!judgingBuzz && cheersIds.has(judgingBuzz.id) && !cheersUnlocked
 
   // ── Render ───────────────────────────────────────────────
 
@@ -1832,6 +1947,16 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
           <div className="flex items-center justify-between mb-2">
             <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Scoreboard</p>
             <div className="flex items-center gap-3">
+              <button
+                onClick={toggleCheers}
+                disabled={cheersEnabled === null || cheersSaving}
+                className={`text-xs font-bold px-2 py-0.5 rounded-full border transition-colors disabled:opacity-50 ${
+                  cheersEnabled ? 'border-amber-400 text-amber-300 bg-amber-400/10' : 'border-gray-700 text-gray-500 hover:text-gray-300'
+                }`}
+                title="Cheers! tie rule: teams within 100 ms of the first buzz all answer. Applies to buzzes after the switch."
+              >
+                🥂 Cheers! {cheersEnabled === null ? '…' : cheersEnabled ? 'ON' : 'OFF'}
+              </button>
               {import.meta.env.DEV && !fjPhase && (
                 <>
                   <button
@@ -2881,24 +3006,13 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
               // ── Judging panel ───────────────────────────
               <div className="bg-gray-900 rounded-2xl p-5 flex-1 flex flex-col border border-gray-800">
                 <div className="flex items-center justify-between mb-4">
-                  <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Judging</p>
-                  {/* Show timer only for Double Tap (DT has its own 40s window) */}
-                  {doubleTapWager !== null && (
-                    <span className={`font-mono text-4xl font-black tabular-nums leading-none ${
-                      timerLow ? 'text-red-400' : 'text-yellow-400'
-                    }`}>
-                      {timerSeconds}
-                    </span>
-                  )}
+                  <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">
+                    Judging{cheersIds.has(judgingBuzz.id) && <span className="ml-2 text-amber-300">🥂 Cheers!</span>}
+                  </p>
+                  <BuzzTimer buzz={judgingBuzz} now={nowMs} large />
                 </div>
-
-                {doubleTapWager !== null && (
-                  <div className="w-full h-1.5 bg-gray-800 rounded-full mb-4 overflow-hidden">
-                    <div
-                      className={`h-full w-full origin-left transition-[transform,background-color] duration-1000 ease-linear ${timerLow ? 'bg-red-500' : 'bg-yellow-400'}`}
-                      style={{ transform: `scaleX(${Math.max(0, Math.min(1, ((timerSeconds / RESPONSE_SECONDS) * 100) / 100))})` }}
-                    />
-                  </div>
+                {judgingLocked && (
+                  <p className="mb-3 text-sm font-semibold text-amber-300">Waiting for every Cheers! team to answer or run out of time…</p>
                 )}
 
                 <p className="text-2xl font-black mb-4">{teamName(judgingBuzz.team_id)}</p>
@@ -2931,7 +3045,7 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     onClick={() => handleWrong(judgingBuzz)}
-                    disabled={judgmentSaving}
+                    disabled={judgmentSaving || judgingLocked}
                     className="py-5 rounded-2xl font-black text-xl bg-red-700 hover:bg-red-600 active:bg-red-800 disabled:cursor-wait disabled:opacity-50 transition-colors"
                   >
                     {judgmentSaving && judgmentRetry === 'wrong'
@@ -2940,7 +3054,7 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
                   </button>
                   <button
                     onClick={() => handleCorrect(judgingBuzz)}
-                    disabled={judgmentSaving}
+                    disabled={judgmentSaving || judgingLocked}
                     className="py-5 rounded-2xl font-black text-xl bg-green-600 hover:bg-green-500 active:bg-green-700 disabled:cursor-wait disabled:opacity-50 transition-colors"
                   >
                     {judgmentSaving && judgmentRetry === 'correct'
@@ -2987,8 +3101,21 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
                   </div>
                 ) : (
                   <ul className="space-y-2">
-                    {buzzes.map((buzz, i) => {
-                      const isNextUp = buzz.id === pendingBuzzes[0]?.id
+                    {cheersGroup.length > 0 && (
+                      <li className="px-1 pb-1">
+                        <p className="text-amber-300 font-black text-lg">🥂 CHEERS! {cheersGroup.length} teams tied</p>
+                        <p className="text-xs text-gray-500">
+                          {cheersUnlocked
+                            ? 'Judge in any order. Earliest correct answer picks next.'
+                            : 'Judging unlocks when every tied team has answered or run out of time.'}
+                        </p>
+                      </li>
+                    )}
+                    {queueOrder.map(buzz => {
+                      const i = buzzes.indexOf(buzz)
+                      const inCheers = cheersIds.has(buzz.id)
+                      const isNextUp = buzz.id === nextUpId
+                      const canJudge = isNextUp || (inCheers && buzz.status === 'pending')
                       return (
                         <li
                           key={buzz.id}
@@ -2999,7 +3126,9 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
                                 ? 'opacity-40 bg-gray-800/50'
                                 : isNextUp
                                   ? 'bg-yellow-400/10 border border-yellow-400/50'
-                                  : 'bg-gray-800'
+                                  : inCheers
+                                    ? 'bg-amber-400/10 border border-amber-400/40'
+                                    : 'bg-gray-800'
                           }`}
                         >
                           <span className="text-xs text-gray-600 w-5 shrink-0 text-center font-mono">{i + 1}</span>
@@ -3022,10 +3151,12 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
                           }`}>
                             {buzz.status !== 'pending' && buzz.status}
                           </span>
-                          {isNextUp && (
+                          <BuzzTimer buzz={buzz} now={nowMs} />
+                          {canJudge && (
                             <button
                               onClick={() => handleJudge(buzz)}
-                              className="ml-1 px-4 py-1.5 rounded-lg text-xs font-black bg-yellow-400 text-gray-950 hover:bg-yellow-300 transition-colors shrink-0"
+                              disabled={inCheers && !cheersUnlocked}
+                              className="ml-1 px-4 py-1.5 rounded-lg text-xs font-black bg-yellow-400 text-gray-950 hover:bg-yellow-300 transition-colors shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
                             >
                               Judge
                             </button>

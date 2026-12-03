@@ -38,6 +38,7 @@ import {
   type RegularRound,
 } from '../../lib/rounds'
 import { findFinalTapCategory } from '../../lib/finalTap'
+import type { CheersPayload } from '../../lib/cheers'
 import {
   playBuzz,
   playCorrect,
@@ -163,6 +164,10 @@ export default function PlayView() {
   const [responseText, setResponseText]       = useState('')
   const [responseSubmitted, setResponseSubmitted] = useState(false)
   const [buzzPosition, setBuzzPosition]       = useState<number | null>(null)
+  // Cheers! group on a clue (host relays the database's buzzes.cheers). Only
+  // shown while its question_id is the live clue, so it needs no reset.
+  const [cheers, setCheers]                   = useState<CheersPayload | null>(null)
+  const cheersRef                             = useRef<CheersPayload | null>(null)
   const [buzzResult, setBuzzResult]           = useState<'correct' | 'wrong' | null>(null)
   // Anti-spam: taps landing on the pre-buzzer (preview) screen. 3+ before the buzzer
   // actually appears locks this device out of buzzing for the current question.
@@ -952,6 +957,20 @@ export default function PlayView() {
           if (existingBuzz.response_submitted_at || existingBuzz.status !== 'pending') {
             setResponseSubmitted(true)
           }
+          if (existingBuzz.cheers) {
+            const { data: group } = await supabase.from('buzzes')
+              .select('team_id, buzzed_at, response_deadline_at')
+              .eq('question_id', qId).eq('cheers', true).order('buzzed_at', { ascending: true })
+            if (!cancelled && group && group.length >= 2) {
+              const c: CheersPayload = {
+                question_id: qId,
+                teams: group.map(g => ({ id: g.team_id, name: '' })), // names resolved at render
+                deadline: new Date(group[0].response_deadline_at).getTime(),
+              }
+              cheersRef.current = c
+              setCheers(c)
+            }
+          }
         }
       }
       // Give the broadcast a moment to win the race before falling back to a DB fetch.
@@ -1220,11 +1239,26 @@ export default function PlayView() {
       const p = data as TimerPayload
       // Only our team's timer is relevant — ignore other teams' buzzes entirely
       if (p.team_id !== myTeamRef.current?.id) return
+      const c = cheersRef.current
+      const shared = c && c.question_id === roomRef.current?.current_question_id && c.teams.some(t => t.id === p.team_id)
+        ? { ...p, start_timestamp: c.deadline - p.duration_seconds * 1000 }
+        : p
       setTimerPayload(prev => {
         // Don't override same buzz (DT auto-buzz)
         if (prev?.buzz_id === p.buzz_id) return prev
-        return p
+        return shared
       })
+    })
+    ch.subscribe('cheers', ({ data }) => {
+      const c = data as CheersPayload
+      cheersRef.current = c
+      setCheers(c)
+      const mine = myTeamRef.current?.id
+      if (!mine || !c.teams.some(t => t.id === mine)) return
+      // Everyone in the group shares one database deadline (first buzz + 250 ms + 15 s)
+      setTimerPayload(prev => prev && prev.team_id === mine && prev.duration_seconds === 15
+        ? { ...prev, start_timestamp: c.deadline - 15_000 }
+        : prev)
     })
     ch.subscribe('score_update', ({ data: upd }) => {
       const msg = upd as {
@@ -3604,6 +3638,18 @@ export default function PlayView() {
   // ── Active question ───────────────────────────────────────
 
   const isDt = doubleTapTeamId !== null && doubleTapTeamId === myTeam?.id
+  const liveCheers = cheers && cheers.question_id === activeQuestion.id ? cheers : null
+  const inCheers = !!liveCheers && liveCheers.teams.some(t => t.id === myTeam?.id)
+  const cheersNames = (exceptMine: boolean) => (liveCheers?.teams ?? [])
+    .filter(t => !exceptMine || t.id !== myTeam?.id)
+    .map(t => t.name || teamNames.get(t.id) || 'A team')
+    .join(' & ')
+  const cheersLine = liveCheers && (
+    <div className="mb-6">
+      <p className="text-4xl font-black text-amber-300 leading-none mb-1">CHEERS!</p>
+      <p className="text-gray-300 text-lg">{inCheers ? `Tied with ${cheersNames(true)}` : cheersNames(false)}</p>
+    </div>
+  )
 
   // DT answer phase: auto-buzzed team types response with 40s timer
   if (hasBuzzed && !responseSubmitted && isDt) {
@@ -3679,7 +3725,7 @@ export default function PlayView() {
             clock matters more than "all scores" during a 15-second typing window */}
         <div className={`max-w-sm mx-auto w-full flex flex-col flex-1 min-h-0 ${ac.inner}`}>
           <div className={`flex items-center justify-between ${ac.header}`}>
-            <p className={`text-yellow-400 font-black ${ac.title}`}>{buzzWasMine ? "You're in! Type fast!" : 'Teammate buzzed! Type fast!'}</p>
+            <p className={`text-yellow-400 font-black ${ac.title}`}>{inCheers ? 'CHEERS! Type fast!' : buzzWasMine ? "You're in! Type fast!" : 'Teammate buzzed! Type fast!'}</p>
             <span className={`inline-block font-mono ${ac.timer} font-black tabular-nums ${ansTimerLow ? 'text-red-400' : 'text-white'}`}
               style={ansTimerLow ? { animation: 'timer-pulse 0.8s ease-in-out infinite' } : undefined}>
               {ansTimer}
@@ -3737,7 +3783,8 @@ export default function PlayView() {
         {scoreOverlayEl}
         {scoreChip}
         <div className="w-3 h-3 rounded-full bg-yellow-400 mb-6 animate-pulse" />
-        {buzzPosition !== null ? (
+        {cheersLine}
+        {inCheers ? null : buzzPosition !== null ? (
           <>
             <p className="text-gray-500 text-xs uppercase tracking-wider mb-1">You're</p>
             <p className="text-7xl font-black text-yellow-400 tabular-nums leading-none mb-1">{posLabel}</p>
@@ -3769,6 +3816,7 @@ export default function PlayView() {
         {scoreOverlayEl}
         {scoreChip}
         <div className="w-3 h-3 rounded-full bg-yellow-400 mb-6 animate-pulse" />
+        {cheersLine}
         <p className="text-2xl font-black text-white mb-2">
           {responseSubmitted ? 'Response submitted' : buzzWasMine ? 'Buzzed in!' : 'Your teammate already buzzed'}
         </p>

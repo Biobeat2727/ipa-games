@@ -100,3 +100,20 @@ carry an increasing sequence so an older, slower request cannot overwrite newer 
 **Key pattern for stable callbacks:** The projector uses `roomRef` (a ref synced to `room` state) inside `resyncAll` and `refetchTeams` so these `useCallback` functions never go stale inside effect closures. Both channels call `resyncAll()` in their `SUBSCRIBED` callbacks to catch any events missed during connection.
 
 **`team_joined` broadcast reliability:** The player sends this on the `room:${roomId}` channel that is already subscribed (stored in `lobbyChannelRef`). A new channel with the same name must NOT be created — Supabase's client caches channel objects by name, so creating a duplicate returns the same object, and cleanup from a phase transition would silently kill it.
+
+## Fairness update (Random light, host timers, Cheers!)
+
+- **Random light.** `activateQuestion` (host) picks the reveal delay once per clue,
+  uniformly between `REVEAL_DELAY_MIN_MS` (550) and `REVEAL_DELAY_MAX_MS` (1500), and
+  sends it as the single `buzz_opened_at` instant, as before. Phones still flip at that
+  shared server-clock instant; nothing random happens on phones. The database copies
+  each clue's instant to `questions.buzz_opened_at` (trigger on `rooms`).
+- **Host timers.** Every pending buzz in the host queue counts down from its own
+  `response_deadline_at` against `serverNow()`; red under 5 s, "Answered ✓" once
+  `response` is set, "Out of time" at zero. The old `judgeStartTime` timer is gone.
+- **`cheers`** (host → all): `{ question_id, teams: [{ id, name }], deadline }`. Sent
+  when the host's buzz rows show a Cheers! group (`buzzes.cheers`, set only by the
+  database) and again if the group or deadline changes. Tied phones move their answer
+  timer to the shared `deadline`. Refreshed tied phones rebuild it from `buzzes`.
+- Cheers! judgments reuse `score_update`: `winning_team_id` / `wrong_buzz_id` per
+  member, with `current_question_id: null` only once the whole group is judged.

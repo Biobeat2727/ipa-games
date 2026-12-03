@@ -218,3 +218,20 @@ calculation, Double Tap floors — comes from `src/lib/rounds.ts` (`REGULAR_ROUN
 - Host watches `fjWagers` (via postgres_changes on `wagers` table)
 - When every active team has a non-null `response`, `fjTimerExpired` is set to trigger review
 - Guard ref `fjExpiryInProgress` prevents double-invocation during the async transition
+
+## Cheers! (tie rule) — `supabase/fairness_random_light_cheers.sql`
+
+Switch: `app_settings.cheers_enabled` (row id 1), flipped from the host scoreboard
+header (🥂 Cheers! ON/OFF) or directly in Supabase. Read when each buzz is recorded.
+Off = today's flow exactly (no rows get `cheers = true`, judge_buzz takes the old path).
+
+When on, on a regular clue (never Double Tap / Final Tap):
+1. A buzz whose `buzzed_at` ≤ first buzz + 100 ms is in the group. 2+ teams = Cheers!.
+   An AFTER INSERT trigger marks them `cheers = true` and gives all of them
+   `response_deadline_at = first + 250 ms + 15 s`. claim_buzz is unchanged.
+2. `judge_buzz` refuses any member until 250 ms after the first buzz AND every member
+   has submitted or the shared deadline has passed. Non-members can't be judged while
+   a member is pending. Scoring per judgment unchanged.
+3. The clue stays live until every member is judged. Then the correct member with the
+   earliest `response_submitted_at` picks (`questions.answered_by_team_id`). If none was
+   correct, the normal queue continues (or the clue closes as a whiff).

@@ -127,6 +127,8 @@ export type Buzz = {
   response_submitted_at: string | null
   response_deadline_at: string
   status: BuzzStatus
+  /** Cheers! group member (database-set; supabase/fairness_random_light_cheers.sql). */
+  cheers?: boolean
 }
 
 /** A phone blocked from one game (supabase/phase_b_moderation.sql). Host-readable only. */
@@ -230,6 +232,13 @@ export type Database = {
         Update: never
         Relationships: []
       }
+      // supabase/fairness_random_light_cheers.sql — one row (id = 1); written via set_cheers_enabled
+      app_settings: {
+        Row: { id: number; cheers_enabled: boolean; updated_at: string }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       // supabase/phase_b_moderation.sql — host-readable; written only by host functions
       room_blocks: {
         Row: RoomBlock
@@ -288,6 +297,10 @@ export type Database = {
           new_score: number
           question_done: boolean
         }>
+      }
+      set_cheers_enabled: {
+        Args: { p_room_id: string; p_enabled: boolean }
+        Returns: boolean
       }
       judge_final_wager: {
         Args: {
