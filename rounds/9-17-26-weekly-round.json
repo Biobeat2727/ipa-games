@@ -1,0 +1,489 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "categories": [
+        {
+          "name": "Toy Box",
+          "description": "Five famous toys and the weird accidents behind them. Name the toy.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Kutol's 1930s putty for wiping coal soot off wallpaper got rebranded as a nursery-school modeling compound sold in little cans.",
+              "correct_question": "What is Play-Doh?"
+            },
+            {
+              "point_value": 200,
+              "answer": "In 1943 a Navy engineer watched a shipboard tension spring tumble off a shelf and \"walk\" down; his wife came up with the toy's name.",
+              "correct_question": "What is a Slinky?"
+            },
+            {
+              "point_value": 300,
+              "answer": "GE's James Wright cooked up a failed wartime rubber substitute that bounced; a marketer packed it in plastic eggs and sold it for a buck.",
+              "correct_question": "What is Silly Putty?"
+            },
+            {
+              "point_value": 400,
+              "answer": "A NASA engineer's homemade heat pump sprang a leak in 1982, blasting water across the room; the toy first flopped as \"Power Drencher.\"",
+              "correct_question": "What is a Super Soaker?"
+            },
+            {
+              "point_value": 500,
+              "answer": "A French electrician's \"L'Ecran Magique\" became this 1960 Ohio Art hit: two knobs, a gray screen, and aluminum powder you shake to erase.",
+              "correct_question": "What is an Etch A Sketch?"
+            }
+          ]
+        },
+        {
+          "name": "Fast Food",
+          "description": "Burger chains, signature items and origin stories. Sometimes we want the restaurant, sometimes the food.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "In 1957 Burger King answered a rival's dinky patty with this bigger flame-broiled burger whose name is basically a brag about its size.",
+              "correct_question": "What is the Whopper?"
+            },
+            {
+              "point_value": 200,
+              "answer": "Founded in Wichita in 1921 and selling five-cent sliders, this square-burger chain is credited as the world's first fast-food hamburger chain.",
+              "correct_question": "What is White Castle?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Order \"Animal Style\" at this West Coast burger chain, whose cups quietly print Bible citations like John 3:16.",
+              "correct_question": "What is In-N-Out?"
+            },
+            {
+              "point_value": 400,
+              "answer": "This roast beef chain's name isn't short for the meat; it's how you say out loud the initials of founders Forrest and Leroy Raffel.",
+              "correct_question": "What is Arby's?"
+            },
+            {
+              "point_value": 500,
+              "answer": "Dairy Queen's candy-mixed soft serve, launched in 1985, is famously handed to you upside down to prove how thick it is.",
+              "correct_question": "What is a Blizzard?"
+            }
+          ]
+        },
+        {
+          "name": "Superheroes",
+          "description": "Secret identities, origin stories, creators and famous firsts. Some answers are the hero, some the alter ego, one is the guy who made them up.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Raised on a Kansas farm in Smallville, this hero hides behind glasses and a reporter job at Metropolis's Daily Planet.",
+              "correct_question": "Who is Superman?"
+            },
+            {
+              "point_value": 200,
+              "answer": "A radioactive arachnid bite at a science exhibit gave this bookish Queens teen his powers in 1962's Amazing Fantasy #15.",
+              "correct_question": "Who is Peter Parker?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Among mortals, this Amazon princess of Themyscira takes the surname Prince and fights with a golden lasso of truth.",
+              "correct_question": "Who is Wonder Woman?"
+            },
+            {
+              "point_value": 400,
+              "answer": "This writer co-created the Fantastic Four, Thor and the Hulk, then cameoed in Marvel movies until his death in 2018.",
+              "correct_question": "Who is Stan Lee?"
+            },
+            {
+              "point_value": 500,
+              "answer": "In 2019 this Ryan Coogler-directed Marvel hit became the first superhero movie ever nominated for Best Picture.",
+              "correct_question": "Who is Black Panther?"
+            }
+          ]
+        },
+        {
+          "name": "The 90s",
+          "description": "The whole decade: movies, music, TV, tech, fads and news. If you owned a slap bracelet, this round is yours.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Spielberg's 1993 blockbuster put cloned dinosaurs on a doomed island resort, and made a rippling cup of water terrifying.",
+              "correct_question": "What is Jurassic Park?"
+            },
+            {
+              "point_value": 200,
+              "answer": "This Seattle trio's 1991 anthem opened with a four-chord riff and a mumbled \"Hello, hello,\" dragging grunge onto MTV.",
+              "correct_question": "Who is Nirvana?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Bandai's 1996 egg-shaped keychain made kids feed and clean up after a beeping digital pet, or watch it die.",
+              "correct_question": "What is a Tamagotchi?"
+            },
+            {
+              "point_value": 400,
+              "answer": "George, Elaine and Kramer joined their stand-up pal in a jail cell to end this \"show about nothing\" before 76 million viewers.",
+              "correct_question": "What is Seinfeld?"
+            },
+            {
+              "point_value": 500,
+              "answer": "Scottish scientists revealed in 1997 that this ewe was the first mammal cloned from an adult cell.",
+              "correct_question": "Who is Dolly?"
+            }
+          ]
+        },
+        {
+          "name": "Disney",
+          "description": "Films, parks, characters and company deals from Walt Disney's first century. Every answer is a movie, a character, a park, or a company.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "In 1928's \"Steamboat Willie,\" this whistling deckhand got his big break; Walt had first wanted to call him Mortimer.",
+              "correct_question": "Who is Mickey Mouse?"
+            },
+            {
+              "point_value": 200,
+              "answer": "Elsa and Anna rule the kingdom of Arendelle in this 2013 smash, whose Oscar-winning song is \"Let It Go.\"",
+              "correct_question": "What is Frozen?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Cinderella Castle anchors this Florida park, the first one to open at Walt Disney World, on October 1, 1971.",
+              "correct_question": "What is the Magic Kingdom?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Animators redrew scenes to match Robin Williams' wild improvising as this big blue character in 1992's \"Aladdin.\"",
+              "correct_question": "Who is the Genie?"
+            },
+            {
+              "point_value": 500,
+              "answer": "Disney's $4.05 billion deal in 2012 for this film company brought \"Star Wars\" and Indiana Jones under its roof.",
+              "correct_question": "What is Lucasfilm?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "categories": [
+        {
+          "name": "Movie Taglines",
+          "description": "Every clue is an actual marketing tagline printed on the film's posters. Name the film.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "\"Protecting the Earth from the scum of the universe\" sold this 1997 hit about secret agents who police aliens in New York.",
+              "correct_question": "What is Men in Black?"
+            },
+            {
+              "point_value": 400,
+              "answer": "The 1999 sci-fi blockbuster whose posters warned \"Reality is a thing of the past\" — leather coats, green code, one red pill.",
+              "correct_question": "What is The Matrix?"
+            },
+            {
+              "point_value": 600,
+              "answer": "\"Size does matter\" boasted the 1998 posters for this remake, in which a giant lizard stomps a rainy New York City.",
+              "correct_question": "What is Godzilla?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Aardman's 2000 claymation prison-break comedy sold itself with the pun \"Escape or die frying.\"",
+              "correct_question": "What is Chicken Run?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "This 1986 body-horror remake starring Jeff Goldblum gave the world the warning \"Be afraid. Be very afraid.\"",
+              "correct_question": "What is The Fly?"
+            }
+          ]
+        },
+        {
+          "name": "Famous Feuds",
+          "description": "Five well-documented grudges from pop music, TV, business and science. Name the rival we've left blank.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Pepsi's blind taste-test ads rattled this Atlanta rival so badly it reformulated its flagship soda in 1985, then reversed course in 79 days.",
+              "correct_question": "What is Coca-Cola?"
+            },
+            {
+              "point_value": 400,
+              "answer": "In 2010 NBC's late-night mess ended with Jay Leno back on \"The Tonight Show\" and this red-haired host taking a payout and walking.",
+              "correct_question": "Who is Conan O'Brien?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Thomas Edison pushed direct current and publicly trashed the alternating-current system championed by this Serbian-American inventor.",
+              "correct_question": "Who is Nikola Tesla?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Enzo Ferrari walked away from a 1963 buyout, so this American automaker built the GT40 specifically to humiliate him at Le Mans.",
+              "correct_question": "What is Ford?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Two German brothers stopped making shoes together in 1948, and their hometown split into loyalists of these two rival sneaker brands.",
+              "correct_question": "What are Adidas and Puma?"
+            }
+          ]
+        },
+        {
+          "name": "Who Said It",
+          "description": "We read a quote, you name the speaker. Careful: half the quotes you think you know were said by somebody else entirely.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "In 1963, from the Lincoln Memorial steps, this Baptist minister ad-libbed the \"I have a dream\" refrain to a crowd of 250,000.",
+              "correct_question": "Who is Martin Luther King Jr.?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Backing down a ladder in 1969, this Ohio-born test pilot called it one small step for man, one giant leap for mankind.",
+              "correct_question": "Who is Neil Armstrong?"
+            },
+            {
+              "point_value": 600,
+              "answer": "At the Brandenburg Gate in 1987, this president publicly dared Gorbachev to tear down that wall.",
+              "correct_question": "Who is Ronald Reagan?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Sworn in during the depths of the Depression in March 1933, this president told the country the only thing to fear was fear itself.",
+              "correct_question": "Who is Franklin D. Roosevelt?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "In an 1876 Boston lab he called his assistant Watson in from the next room, and the words became the first ever sent by telephone.",
+              "correct_question": "Who is Alexander Graham Bell?"
+            }
+          ]
+        },
+        {
+          "name": "Breakups",
+          "description": "Feuds, walkouts, lawsuits, and the reunions nobody saw coming. Name the band.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "A backstage blowup in Paris in 2009 ended this Britpop band; the Gallagher brothers finally toured together again in 2025.",
+              "correct_question": "Who are Oasis?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Don Henley said they'd reunite when hell froze over, so this band named its 1994 comeback tour exactly that.",
+              "correct_question": "Who are the Eagles?"
+            },
+            {
+              "point_value": 600,
+              "answer": "After this band pushed out its frontman in 1985, Sammy Hagar took the mic and sang lead on the album 5150.",
+              "correct_question": "Who is Van Halen?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Two married couples made up this Swedish quartet; both marriages fell apart, and Voyage ended a 40-year recording silence in 2021.",
+              "correct_question": "Who are ABBA?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Roger Waters quit and fought his bandmates in court, yet the classic lineup shared a stage at Live 8 in 2005.",
+              "correct_question": "Who is Pink Floyd?"
+            }
+          ]
+        },
+        {
+          "name": "Toon Pets",
+          "description": "Famous cartoon pets and animals from comics, TV and film. The response is always the animal's name.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Mickey Mouse's yellow dog, unlike his pal Goofy, walks on all fours and never says a word.",
+              "correct_question": "Who is Pluto?"
+            },
+            {
+              "point_value": 400,
+              "answer": "This Peanuts beagle naps atop his doghouse and imagines dogfights with the Red Baron.",
+              "correct_question": "Who is Snoopy?"
+            },
+            {
+              "point_value": 600,
+              "answer": "This silent, brainy clay dog gets framed by a criminal penguin in 1993's \"The Wrong Trousers.\"",
+              "correct_question": "Who is Gromit?"
+            },
+            {
+              "point_value": 800,
+              "answer": "In the 1989 Christmas debut of a Fox cartoon, Homer brought home this last-place greyhound from the dog track.",
+              "correct_question": "Who is Santa's Little Helper?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "A caped canine since 1955 comics, this super-pooch stole scenes in 2025's \"Superman.\"",
+              "correct_question": "Who is Krypto?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "categories": [
+        {
+          "name": "Cursed",
+          "description": "Famous hexes, jinxes and haunted objects. We're asking about the team, the object, the magazine, or the person at the center of the legend.",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "An 86-year title drought got blamed on a 1919 sale of a slugger to New York; the hex was declared dead after a 2004 sweep.",
+              "correct_question": "Who are the Boston Red Sox?"
+            },
+            {
+              "point_value": 600,
+              "answer": "A tavern owner and his pet goat were ejected from Game 4 of the 1945 World Series; he swore this club would never win again.",
+              "correct_question": "Who are the Chicago Cubs?"
+            },
+            {
+              "point_value": 900,
+              "answer": "A black cat stared out from this magazine's 2002 cover, a wink at the belief that landing on the front spells doom for an athlete.",
+              "correct_question": "What is Sports Illustrated?"
+            },
+            {
+              "point_value": 1200,
+              "answer": "Harry Winston mailed this gem to the Smithsonian in 1958 for $2.44 in postage; the letter carrier's rotten year fed the legend.",
+              "correct_question": "What is the Hope Diamond?"
+            },
+            {
+              "point_value": 1500,
+              "answer": "Alec Guinness took one look at this young actor's new silver Porsche in 1955, called it sinister, and begged him not to drive it.",
+              "correct_question": "Who is James Dean?"
+            }
+          ]
+        },
+        {
+          "name": "Big Mistakes",
+          "description": "Passes, sell-offs and promotions that went catastrophically wrong. We want the company, the person, or the thing that blew it.",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "In 2000 this rental chain's bosses laughed off a $50 million offer to buy a little DVD-by-mail startup named Netflix.",
+              "correct_question": "What is Blockbuster?"
+            },
+            {
+              "point_value": 600,
+              "answer": "In 1975 one of its own engineers built a working digital camera; management shelved it to protect film sales. Bankruptcy came in 2012.",
+              "correct_question": "What is Kodak?"
+            },
+            {
+              "point_value": 900,
+              "answer": "It turned down Microsoft's $44.6 billion buyout in 2008, then sold its core business to Verizon eight years later for about $4.8 billion.",
+              "correct_question": "What is Yahoo?"
+            },
+            {
+              "point_value": 1200,
+              "answer": "In 1979 it let a 24-year-old Steve Jobs tour its Palo Alto lab and study the mouse-driven Alto; it never turned that into a hit.",
+              "correct_question": "What is Xerox?"
+            },
+            {
+              "point_value": 1500,
+              "answer": "In 1992 this American appliance brand's UK arm offered two free transatlantic flights to anyone spending 100 pounds; 300,000 claimed.",
+              "correct_question": "What is Hoover?"
+            }
+          ]
+        },
+        {
+          "name": "Game Over",
+          "description": "Flops, legends, cheat codes and the people behind them. If you've ever owned a console or just watched someone else play, you're fine here.",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "Sega's blue 1991 mascot got a 2020 movie, but only after horrified fans forced animators to redo his unnervingly human teeth.",
+              "correct_question": "Who is Sonic the Hedgehog?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Soviet researcher Alexey Pajitnov built this falling-block puzzle in 1984 and saw no royalties from it for years.",
+              "correct_question": "What is Tetris?"
+            },
+            {
+              "point_value": 900,
+              "answer": "A 2014 landfill dig in New Mexico proved the legend true: this company really did bury truckloads of unsold 1982 cartridges.",
+              "correct_question": "What is Atari?"
+            },
+            {
+              "point_value": 1200,
+              "answer": "Up, up, down, down, left, right, left, right, B, A: this 1986 cheat is named for the Japanese company whose programmer dreamed it up.",
+              "correct_question": "What is the Konami Code?"
+            },
+            {
+              "point_value": 1500,
+              "answer": "In 1974 this future tech legend was employee No. 40 at a pioneering arcade-game maker, and had pal Wozniak design Breakout's guts.",
+              "correct_question": "Who is Steve Jobs?"
+            }
+          ]
+        },
+        {
+          "name": "Vegas",
+          "description": "Casinos, crooners, recluses and white tigers. Every answer is a name you already know from a movie, a song or a sign on the Strip.",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "This New York mobster pumped syndicate cash into finishing the Flamingo in 1946, then was shot dead in Beverly Hills months later.",
+              "correct_question": "Who is Bugsy Siegel?"
+            },
+            {
+              "point_value": 600,
+              "answer": "In 1966 this reclusive billionaire took over the Desert Inn's top floors; told to check out, he bought the hotel instead.",
+              "correct_question": "Who is Howard Hughes?"
+            },
+            {
+              "point_value": 900,
+              "answer": "Opened by Jay Sarno in 1966, this toga-clad Strip resort deliberately omits an apostrophe so every guest can feel like the man in its name.",
+              "correct_question": "What is Caesars Palace?"
+            },
+            {
+              "point_value": 1200,
+              "answer": "By night in 1960 the Rat Pack packed the Sands' Copa Room; by day they shot this casino-heist film, remade in 2001 with Clooney.",
+              "correct_question": "What is Ocean's Eleven?"
+            },
+            {
+              "point_value": 1500,
+              "answer": "For 13 years this German-born duo's white tigers headlined the Mirage, until a 2003 onstage mauling ended the act for good.",
+              "correct_question": "Who are Siegfried & Roy?"
+            }
+          ]
+        },
+        {
+          "name": "Banned",
+          "description": "Every one of these got outlawed, seized, censored, or yanked off a shelf, usually for a reason dumber than the thing itself.",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "Since a 1938 U.S. food law bars a toy hidden inside candy, Customs seizes thousands of these Italian chocolate treats at the border.",
+              "correct_question": "What is a Kinder Surprise?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Singapore outlawed selling it in 1992 after wads of it kept jamming the doors of the country's shiny new subway trains.",
+              "correct_question": "What is chewing gum?"
+            },
+            {
+              "point_value": 900,
+              "answer": "A tiny topless sunbather on one crowded beach page got this British puzzle book yanked from 1990s school libraries.",
+              "correct_question": "What is Where's Waldo?"
+            },
+            {
+              "point_value": 1200,
+              "answer": "Banned from U.S. import since 1971 because the USDA calls sheep lung unfit to eat, it's the star of every Burns Night supper.",
+              "correct_question": "What is haggis?"
+            },
+            {
+              "point_value": 1500,
+              "answer": "In 1964 Indiana's governor called this garbled frat-party anthem pornographic; the FBI spent two years trying to decipher its lyrics.",
+              "correct_question": "What is \"Louie Louie\"?"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "final_tap": {
+    "category": "Most Watched",
+    "answer": "Its 1983 farewell, \"Goodbye, Farewell and Amen,\" drew 105.9 million viewers and is still the highest-rated telecast in U.S. history.",
+    "correct_question": "What is M*A*S*H?"
+  }
+}

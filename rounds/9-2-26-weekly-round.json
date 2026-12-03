@@ -1,0 +1,489 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "categories": [
+        {
+          "name": "Sidekicks",
+          "description": "Every hero needs a second banana. Name the loyal companion we describe.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "A 1940 issue of Detective Comics gave Batman a teenage crime-fighting partner named Dick Grayson, better known by this one-word alias.",
+              "correct_question": "Who is Robin?"
+            },
+            {
+              "point_value": 200,
+              "answer": "Standing over seven feet tall and armed with a bowcaster, this shaggy Wookiee serves as Han Solo's co-pilot aboard the Millennium Falcon.",
+              "correct_question": "Who is Chewbacca?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Sean Astin played this loyal hobbit gardener who follows Frodo Baggins all the way to Mount Doom.",
+              "correct_question": "Who is Samwise Gamgee?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Starting in 1933, radio audiences met this Native American ally who rides alongside a masked Texas Ranger.",
+              "correct_question": "Who is Tonto?"
+            },
+            {
+              "point_value": 500,
+              "answer": "In a Cervantes novel, this pot-bellied peasant squire supplies common sense and endless proverbs as a foil to his delusional knightly master.",
+              "correct_question": "Who is Sancho Panza?"
+            }
+          ]
+        },
+        {
+          "name": "Cereal Box",
+          "description": "Breakfast mascots, brands and slogans. Mind the spelling on this one.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Three cartoon elves named Snap, Crackle and Pop have pitched this Kellogg's puffed-rice cereal since the 1930s.",
+              "correct_question": "What are Rice Krispies?"
+            },
+            {
+              "point_value": 200,
+              "answer": "Debuting in 1952, this striped Kellogg's mascot growls that his sugar-frosted corn flakes are \"Gr-r-reat!\"",
+              "correct_question": "Who is Tony the Tiger?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Lou Gehrig led a long parade of sports stars onto the orange box of this General Mills cereal, billed as the \"Breakfast of Champions.\"",
+              "correct_question": "What is Wheaties?"
+            },
+            {
+              "point_value": 400,
+              "answer": "General Mills launched its little oat O's in 1941 under this original brand name, revived on retro boxes for the product's 80th anniversary.",
+              "correct_question": "What is Cheerioats?"
+            },
+            {
+              "point_value": 500,
+              "answer": "Since 1963 this Quaker Oats sea captain has pushed his sweetened corn-and-oat squares. Give his full three-part name.",
+              "correct_question": "Who is Horatio Magellan Crunch?"
+            }
+          ]
+        },
+        {
+          "name": "Dog Park",
+          "description": "Five famous dogs, from Kansas farms to Soviet rockets. Name the dog.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Dorothy tucks this small black dog into her basket before a tornado carries her farmhouse out of Kansas.",
+              "correct_question": "Who is Toto?"
+            },
+            {
+              "point_value": 200,
+              "answer": "Eric Knight's 1940 novel introduced this rough collie, who went on to a long TV career rescuing people from wells and burning barns.",
+              "correct_question": "Who is Lassie?"
+            },
+            {
+              "point_value": 300,
+              "answer": "On November 3, 1957, this Soviet stray became the first animal to orbit the Earth, riding inside Sputnik 2.",
+              "correct_question": "Who is Laika?"
+            },
+            {
+              "point_value": 400,
+              "answer": "A bronze statue in Central Park honors this husky, who ran the last leg of the 1925 relay carrying diphtheria antitoxin into Nome, Alaska.",
+              "correct_question": "Who is Balto?"
+            },
+            {
+              "point_value": 500,
+              "answer": "For nearly a decade after his professor died, this Japanese Akita returned each afternoon to Shibuya Station to meet a train his owner was never on.",
+              "correct_question": "Who is Hachiko?"
+            }
+          ]
+        },
+        {
+          "name": "Happy Hour",
+          "description": "Five classic cocktails. Name the drink, no glassware required.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Tequila, triple sec, and fresh lime juice, shaken and poured into a glass with a salted rim.",
+              "correct_question": "What is a Margarita?"
+            },
+            {
+              "point_value": 200,
+              "answer": "White rum, lime, sugar, soda water, and a fistful of muddled mint make this Cuban cooler.",
+              "correct_question": "What is a Mojito?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Sugar, a few dashes of Angostura, bourbon or rye, and an orange twist build this stubbornly simple sipper, Don Draper's usual order.",
+              "correct_question": "What is an Old Fashioned?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Equal parts gin, Campari, and sweet vermouth, reportedly created in Florence when a count asked for something stronger than his Americano.",
+              "correct_question": "What is a Negroni?"
+            },
+            {
+              "point_value": 500,
+              "answer": "Rye whiskey and Peychaud's bitters in a glass rinsed with absinthe. In 2008 lawmakers named it the official cocktail of New Orleans.",
+              "correct_question": "What is a Sazerac?"
+            }
+          ]
+        },
+        {
+          "name": "Bad Guys",
+          "description": "Every great story needs someone rotten. Name the villain.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Burned and broken in a duel with his old master, he serves the Emperor from inside black armor in the 1977 original.",
+              "correct_question": "Who is Darth Vader?"
+            },
+            {
+              "point_value": 200,
+              "answer": "An artist's error made him bald in 1940; today he's the billionaire behind a Metropolis mega-corporation.",
+              "correct_question": "Who is Lex Luthor?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Thomas Harris locked this forensic psychiatrist in a Baltimore asylum, trading childhood secrets for help with an FBI trainee.",
+              "correct_question": "Who is Hannibal Lecter?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Louise Fletcher won an Oscar as this soft-spoken head nurse who grinds down R.P. McMurphy in the 1975 Best Picture winner.",
+              "correct_question": "Who is Nurse Ratched?"
+            },
+            {
+              "point_value": 500,
+              "answer": "Ian Fleming's bald head of SPECTRE, shown for years only as a pair of hands stroking a white Persian cat.",
+              "correct_question": "Who is Ernst Stavro Blofeld?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "categories": [
+        {
+          "name": "Numbers Game",
+          "description": "Every answer is a number, or has one baked right into the name.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Approved in 1926 and formally decommissioned in 1985, this highway ran from Chicago to Santa Monica and picked up the nickname \"the Mother Road.\"",
+              "correct_question": "What is Route 66?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Ernest Beaux handed Coco Chanel a row of numbered samples in 1921; she picked one, and Marilyn Monroe later said it was all she wore to bed.",
+              "correct_question": "What is Chanel No. 5?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Stephen King's novel put the bathtub horror in room 217; for his 1980 film Stanley Kubrick moved it to this number instead.",
+              "correct_question": "What is Room 237?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Cooked up in 1953 to stop an Atlas missile from rusting, its name is short for \"water displacement\" plus how many tries it took.",
+              "correct_question": "What is WD-40?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Corporal Klinger's dresses and jeep-eating were all aimed at this World War II-era Army regulation discharge for troops judged unfit for service.",
+              "correct_question": "What is a Section 8?"
+            }
+          ]
+        },
+        {
+          "name": "Borrowed Words",
+          "description": "Every answer is an everyday English word we swiped from another language.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Japanese used this title for a shogun; American English took it in the 1850s for a fabulously rich and powerful business magnate.",
+              "correct_question": "What is a tycoon?"
+            },
+            {
+              "point_value": 400,
+              "answer": "English got this from a Hindi name for a Hindu deity whose massive festival cart was said to crush devotees; now it's any unstoppable force.",
+              "correct_question": "What is a juggernaut?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Built in Chinese from verbs for striking and a body part, this term for kneeling in ritual submission now means groveling deference.",
+              "correct_question": "What is to kowtow?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Persian by way of Hindi and Urdu, this pleated sash finishes a tuxedo when the wearer skips the vest.",
+              "correct_question": "What is a cummerbund?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Cowboys in the American West mangled a Spanish word for a panel of judges into this humorous slang for the town lockup.",
+              "correct_question": "What is the hoosegow?"
+            }
+          ]
+        },
+        {
+          "name": "Rhyme Time",
+          "description": "Every correct response is a two-word phrase where both words rhyme.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Highway slang for an eighteen-wheeler hauling freight.",
+              "correct_question": "What is a big rig?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Dismissive 1980s label for a romantic movie marketed squarely at women.",
+              "correct_question": "What is a chick flick?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Someone who devours gallery openings, operas and museum shows with a scavenger's appetite.",
+              "correct_question": "What is a culture vulture?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Coined to mock an 18th-century poet's singsong verse, later sharpened by Alexander Pope, it now means weak, gutless and insipid.",
+              "correct_question": "What is namby-pamby?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Of unknown origin and first recorded in 1529, this hyphenated pair means both furtive secrecy and a jumbled muddle.",
+              "correct_question": "What is hugger-mugger?"
+            }
+          ]
+        },
+        {
+          "name": "Two of a Kind",
+          "description": "Two names, one answer. Miss half the pair and you miss the whole thing.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "These Long Island friends split a $5 correspondence course, then started scooping in a Burlington, Vermont gas station in 1978.",
+              "correct_question": "Who are Ben Cohen and Jerry Greenfield?"
+            },
+            {
+              "point_value": 400,
+              "answer": "One narrates nonstop, the other never speaks; together they've headlined the Rio and hosted \"Fool Us.\"",
+              "correct_question": "Who are Penn Jillette and Teller?"
+            },
+            {
+              "point_value": 600,
+              "answer": "These Washington Post reporters worked a 1972 office break-in into a presidential resignation, guided by a garage-meeting source.",
+              "correct_question": "Who are Bob Woodward and Carl Bernstein?"
+            },
+            {
+              "point_value": 800,
+              "answer": "These improvisers took a two-person satire to Broadway in 1960; he later directed \"The Graduate,\" she wrote \"Heaven Can Wait.\"",
+              "correct_question": "Who are Mike Nichols and Elaine May?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "In a borrowed Toronto lab in 1921, a surgeon and his student assistant isolated the pancreatic hormone that tamed diabetes.",
+              "correct_question": "Who are Frederick Banting and Charles Best?"
+            }
+          ]
+        },
+        {
+          "name": "B-Sides",
+          "description": "Household names, deep-cut facts. Early band names, day jobs, and songs that got away.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Born Reginald Dwight, this pianist made his flashier stage name legal in 1972, stitching it from two Bluesology bandmates.",
+              "correct_question": "Who is Elton John?"
+            },
+            {
+              "point_value": 400,
+              "answer": "She wrote a 1973 goodbye to mentor Porter Wagoner, then blocked Elvis when Colonel Parker demanded half the publishing.",
+              "correct_question": "Who is Dolly Parton?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Formed at Abingdon School in Oxfordshire in 1985, this band gigged for years under the name On a Friday before a late-1991 EMI deal forced a rebrand.",
+              "correct_question": "Who is Radiohead?"
+            },
+            {
+              "point_value": 800,
+              "answer": "This former Missouri music teacher cashed a $40,000 McDonald's jingle check, then sang backup on the Bad World Tour.",
+              "correct_question": "Who is Sheryl Crow?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "This Wrecking Crew guitarist covered bass and falsetto for an ailing Brian Wilson on the road in 1964 and '65.",
+              "correct_question": "Who is Glen Campbell?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "categories": [
+        {
+          "name": "Lab Notes",
+          "description": "Five landmark experiments. Name the scientist or the experiment, and I'll tell you which.",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "His 1904 Nobel was for the physiology of digestion, but he's remembered for dogs that drooled at a signal before dinner.",
+              "correct_question": "Who is Ivan Pavlov?"
+            },
+            {
+              "point_value": 600,
+              "answer": "In 1909 his assistants fired alpha particles at thin foil; the few that bounced back were like a shell rebounding off tissue paper.",
+              "correct_question": "Who is Ernest Rutherford?"
+            },
+            {
+              "point_value": 900,
+              "answer": "An 1887 interferometer floating on mercury searched for Earth's motion through the luminiferous ether, and found nothing.",
+              "correct_question": "What is the Michelson-Morley experiment?"
+            },
+            {
+              "point_value": 1200,
+              "answer": "In May 1919 this astronomer photographed stars beside an eclipsed sun from a West African island, making Einstein famous overnight.",
+              "correct_question": "Who is Arthur Eddington?"
+            },
+            {
+              "point_value": 1500,
+              "answer": "Two Caltech researchers used heavy nitrogen and a salt gradient to settle how DNA copies itself: \"the most beautiful experiment in biology.\"",
+              "correct_question": "What is the Meselson-Stahl experiment?"
+            }
+          ]
+        },
+        {
+          "name": "Borderlines",
+          "description": "Enclaves, exclaves, and lines on a map that make no sense at all.",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "Under half a square kilometer, it's the smallest sovereign state on Earth, made independent by a 1929 treaty.",
+              "correct_question": "What is Vatican City?"
+            },
+            {
+              "point_value": 600,
+              "answer": "This mountain kingdom, capital Maseru, is the only nation in Africa completely encircled by one single neighbor.",
+              "correct_question": "What is Lesotho?"
+            },
+            {
+              "point_value": 900,
+              "answer": "Formed from northern East Prussia in 1945 around the old German city of Königsberg, it was stranded by the Soviet breakup.",
+              "correct_question": "What is Kaliningrad?"
+            },
+            {
+              "point_value": 1200,
+              "answer": "The 1659 Treaty of the Pyrenees gave 33 Cerdanya villages to France, but the town of Llívia stayed an island of this country.",
+              "correct_question": "What is Spain?"
+            },
+            {
+              "point_value": 1500,
+              "answer": "A bad 1755 map stranded this piece of Minnesota above the 49th parallel, reachable by road only by driving through Canada.",
+              "correct_question": "What is the Northwest Angle?"
+            }
+          ]
+        },
+        {
+          "name": "Deep Cuts",
+          "description": "Superfan territory. The verified details buried inside movies, albums and games you already love.",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "The blood swirling down the drain in \"Psycho\" was really a watered-down can of this Hershey's grocery product.",
+              "correct_question": "What is chocolate syrup?"
+            },
+            {
+              "point_value": 600,
+              "answer": "The crew of \"Jaws\" gave their constantly malfunctioning mechanical shark this first name, borrowed from Steven Spielberg's longtime attorney.",
+              "correct_question": "What is Bruce?"
+            },
+            {
+              "point_value": 900,
+              "answer": "Spielberg's first choice to play Indiana Jones, this mustachioed actor lost the part to a network contract.",
+              "correct_question": "Who is Tom Selleck?"
+            },
+            {
+              "point_value": 1200,
+              "answer": "For John Carpenter's 1978 \"Halloween,\" the crew bought a cheap store mask of this actor's face, widened the eye holes and spray-painted it white.",
+              "correct_question": "Who is William Shatner?"
+            },
+            {
+              "point_value": 1500,
+              "answer": "Kazuhisa Hashimoto slipped an up-up-down-down cheat into the 1986 NES port of this Konami space shooter.",
+              "correct_question": "What is Gradius?"
+            }
+          ]
+        },
+        {
+          "name": "Ancient Tech",
+          "description": "Engineering from before the machine age that still makes modern engineers nervous.",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "Rebuilt under Hadrian, this Roman rotunda with a 27-foot hole in its roof still holds the record for largest unreinforced concrete dome.",
+              "correct_question": "What is the Pantheon?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Sponge divers pulled this corroded bundle of bronze gears from a 1901 wreck; it modeled the moon and predicted eclipses.",
+              "correct_question": "What is the Antikythera mechanism?"
+            },
+            {
+              "point_value": 900,
+              "answer": "Around 132 CE this Han polymath built a bronze vessel whose dragon heads dropped a ball to show the direction of a distant quake.",
+              "correct_question": "Who is Zhang Heng?"
+            },
+            {
+              "point_value": 1200,
+              "answer": "This 1st-century Greek engineer described coin-operated holy water, self-opening temple doors, and a sphere spun by steam.",
+              "correct_question": "Who is Hero of Alexandria?"
+            },
+            {
+              "point_value": 1500,
+              "answer": "In the 1090s this Song official built a 12-meter water-powered clock tower whose escapement predated Europe's by centuries.",
+              "correct_question": "Who is Su Song?"
+            }
+          ]
+        },
+        {
+          "name": "Treaties",
+          "description": "Peace deals that ended wars, redrew borders, and built institutions.",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "Signed in 1919, it ended World War I, created the League of Nations, and saddled Germany with the \"war guilt\" clause.",
+              "correct_question": "What is the Treaty of Versailles?"
+            },
+            {
+              "point_value": 600,
+              "answer": "The Treaty of Ghent ended this war on Christmas Eve 1814, but word traveled slowly and its famous last battle came weeks later at New Orleans.",
+              "correct_question": "What is the War of 1812?"
+            },
+            {
+              "point_value": 900,
+              "answer": "In 1494 Spain and Portugal split all newly found lands along an Atlantic line, in a deal named for the Castilian town that hosted it.",
+              "correct_question": "What is the Treaty of Tordesillas?"
+            },
+            {
+              "point_value": 1200,
+              "answer": "Brokered by Theodore Roosevelt at a naval shipyard on the Maine-New Hampshire line, this 1905 treaty ended the Russo-Japanese War.",
+              "correct_question": "What is the Treaty of Portsmouth?"
+            },
+            {
+              "point_value": 1500,
+              "answer": "On March 3, 1918, Lenin bought Russia out of World War I, in a treaty named for the fortress town, now in Belarus, where it was signed.",
+              "correct_question": "What is the Treaty of Brest-Litovsk?"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "final_tap": {
+    "category": "Film Firsts",
+    "answer": "At the first Academy Awards in 1929, Outstanding Picture went to this silent Paramount drama about two WWI fighter pilots and Clara Bow.",
+    "correct_question": "What is Wings?"
+  }
+}

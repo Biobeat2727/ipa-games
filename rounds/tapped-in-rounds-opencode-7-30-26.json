@@ -1,0 +1,119 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "categories": [
+        {
+          "name": "Pop Culture",
+          "questions": [
+            { "point_value": 100, "answer": "This streaming platform released 'Stranger Things' and 'Squid Game,' and honestly, has anyone not gotten a 'Are you still watching?' from them?", "correct_question": "What is Netflix?" },
+            { "point_value": 200, "answer": "The Marvel Cinematic Universe kicked off with this 2008 film starring Robert Downey Jr. as a genius billionaire playboy philanthropist", "correct_question": "What is Iron Man?" },
+            { "point_value": 300, "answer": "This social media app known for short-form videos and viral dances has launched more music careers than American Idol ever did", "correct_question": "What is TikTok?" },
+            { "point_value": 400, "answer": "This 1995 film was Pixar's first feature — the first entirely computer-animated feature film, and it made us all wonder if our toys have feelings", "correct_question": "What is Toy Story?" },
+            { "point_value": 500, "answer": "Before hosting 'The Tonight Show,' Jimmy Fallon was a cast member on this long-running sketch comedy show that started in 1975 — and yes, that's where his 'Ew!' impression came from", "correct_question": "What is Saturday Night Live?" }
+          ]
+        },
+        {
+          "name": "Music to My Ears",
+          "questions": [
+            { "point_value": 100, "answer": "This singer's 'Shake It Off' topped charts worldwide in 2014, and her fans — known as Swifties — will absolutely fight you if you say anything bad about her", "correct_question": "Who is Taylor Swift?" },
+            { "point_value": 200, "answer": "This British band released 'A Rush of Blood to the Head' in 2002, featuring the piano-driven hit 'Clocks' that you hear in every grocery store to this day", "correct_question": "Who is Coldplay?" },
+            { "point_value": 300, "answer": "Known as the 'King of Pop,' this artist released 'Thriller' — the best-selling album of all time — and made a music video that was basically a short horror film", "correct_question": "Who is Michael Jackson?" },
+            { "point_value": 400, "answer": "This K-pop group became the first Asian act named IFPI Global Recording Artist of the Year, and their fanbase, called ARMY, is basically a small country at this point", "correct_question": "Who is BTS?" },
+            { "point_value": 500, "answer": "Known as the 'Queen of Soul,' this legendary singer with the powerhouse voice recorded 'Respect' and turned it into an anthem that still plays at every wedding reception", "correct_question": "Who is Aretha Franklin?" }
+          ]
+        },
+        {
+          "name": "Food & Drink",
+          "questions": [
+            { "point_value": 100, "answer": "The main ingredient in guacamole, this fruit is also the star of toast — apparently millennial-approved", "correct_question": "What is an avocado?" },
+            { "point_value": 200, "answer": "This Italian dish of flat dough topped with sauce, cheese, and various toppings is the official food of college students everywhere", "correct_question": "What is pizza?" },
+            { "point_value": 300, "answer": "This bubbly drink comes exclusively from the Champagne region of this country — if it's not from here, you can't legally call it champagne", "correct_question": "What is France?" },
+            { "point_value": 400, "answer": "This spicy Korean side dish made from fermented cabbage and chili has taken over the world — it's basically cabbage that went through a glow-up", "correct_question": "What is kimchi?" },
+            { "point_value": 500, "answer": "The Scoville scale measures the heat level of these, with the Carolina Reaper currently holding the crown at over 2 million units — proceed with caution", "correct_question": "What are chili peppers?" }
+          ]
+        },
+        {
+          "name": "Animal Kingdom",
+          "questions": [
+            { "point_value": 100, "answer": "The largest mammal in the world, this ocean giant can weigh up to 200 tons — its heart is the size of a small car", "correct_question": "What is the blue whale?" },
+            { "point_value": 200, "answer": "This Australian animal is one of only two mammals that lay eggs instead of giving birth to live young — and it has a bill like a duck", "correct_question": "What is the platypus?" },
+            { "point_value": 300, "answer": "A group of these wise night birds is called a 'parliament' — which makes sense if you've ever seen them look judgmental", "correct_question": "What are owls?" },
+            { "point_value": 400, "answer": "This bird has a tongue so long it wraps around the back of its skull when not in use — it uses it to pull bugs out of trees at 20 pecks per second", "correct_question": "What is a woodpecker?" },
+            { "point_value": 500, "answer": "Scientists have discovered that the closest living relative to the T-Rex is this common farm bird — so next time you eat chicken nuggets, know you're snacking on a dinosaur cousin", "correct_question": "What is a chicken?" }
+          ]
+        },
+        {
+          "name": "World Tour",
+          "questions": [
+            { "point_value": 100, "answer": "This continent is the largest by land area and home to over 60% of the world's population — good luck finding a quiet spot", "correct_question": "What is Asia?" },
+            { "point_value": 200, "answer": "This country, shaped like a boot, is famous for pizza, pasta, the Colosseum, and speaking with their hands", "correct_question": "What is Italy?" },
+            { "point_value": 300, "answer": "This massive desert in northern Africa is the largest hot desert in the world — and yes, it's even bigger than the state of Texas", "correct_question": "What is the Sahara Desert?" },
+            { "point_value": 400, "answer": "This South American country is home to the Amazon River and is the only Portuguese-speaking nation in the Americas — yes, they speak Portuguese, not Spanish", "correct_question": "What is Brazil?" },
+            { "point_value": 500, "answer": "This country, the largest landlocked nation in the world, was once part of the Soviet Union and is famous for its vast steppes — also, Borat is from here, though the filmmakers used Romania", "correct_question": "What is Kazakhstan?" }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "categories": [
+        {
+          "name": "History",
+          "questions": [
+            { "point_value": 200, "answer": "This 1776 document announced that the American colonies were done with King George — no hard feelings, just 2,000 words of 'we're breaking up with you'", "correct_question": "What is the Declaration of Independence?" },
+            { "point_value": 400, "answer": "The Berlin Wall fell in this year, leading Germans to do what they do best — party in the streets and reunite a nation", "correct_question": "What is 1989?" },
+            { "point_value": 600, "answer": "This French military leader crowned himself Emperor in 1804, conquered most of Europe, and met his final match at a place called Waterloo — not a great day for him", "correct_question": "Who is Napoleon Bonaparte?" },
+            { "point_value": 800, "answer": "Signed in 1215 under the reign of King John, this document limited the power of the English monarchy and is considered a foundation of modern democracy — basically the medieval version of 'check your privilege'", "correct_question": "What is the Magna Carta?" },
+            { "point_value": 1000, "answer": "This ancient trade network connected China to the Mediterranean Sea, moving silk, spices, and ideas across 4,000 miles — think of it as Amazon Prime without the two-day shipping", "correct_question": "What is the Silk Road?" }
+          ]
+        },
+        {
+          "name": "Science!",
+          "questions": [
+            { "point_value": 200, "answer": "Known as the Red Planet, this neighbor of Earth has the tallest volcano in the solar system — Olympus Mons, three times taller than Everest", "correct_question": "What is Mars?" },
+            { "point_value": 400, "answer": "This fundamental force keeps us from floating off into space and also explains why your beer glass hits the floor when you drop it", "correct_question": "What is gravity?" },
+            { "point_value": 600, "answer": "The chemical symbol 'Au' represents this precious metal that humans have been digging up and fighting over for thousands of years — totally worth it, right?", "correct_question": "What is gold?" },
+            { "point_value": 800, "answer": "This scientist developed the theory of general relativity, completely changing our understanding of time and space — and yes, his hair looked like that naturally", "correct_question": "Who is Albert Einstein?" },
+            { "point_value": 1000, "answer": "This gene-editing technology, whose name is a mouthful, allows scientists to modify DNA with precision — it's been called the biggest biotech breakthrough since the discovery of the double helix", "correct_question": "What is CRISPR?" }
+          ]
+        },
+        {
+          "name": "Sports",
+          "questions": [
+            { "point_value": 200, "answer": "The Super Bowl is the championship game of this American sports league, featuring a trophy named after legendary coach Vince Lombardi", "correct_question": "What is the NFL?" },
+            { "point_value": 400, "answer": "This country has won the most FIFA World Cup titles with five victories — they're also the only nation to have played in every single tournament", "correct_question": "What is Brazil?" },
+            { "point_value": 600, "answer": "This boxer was known as 'The Greatest' and famously said, 'Float like a butterfly, sting like a bee' — he was also one of the most recognizable people on the planet", "correct_question": "Who is Muhammad Ali?" },
+            { "point_value": 800, "answer": "This tennis tournament is played on grass courts in London every summer and is the oldest tennis tournament in the world — strawberries and cream, anyone?", "correct_question": "What is Wimbledon?" },
+            { "point_value": 1000, "answer": "In golf, scoring three under par on a single hole is called this bird-related name — it's so rare that most weekend golfers will never see one", "correct_question": "What is an albatross?" }
+          ]
+        },
+        {
+          "name": "Word Nerds",
+          "questions": [
+            { "point_value": 200, "answer": "This is the longest word in the English language — it's a type of lung disease caused by inhaling volcanic ash, and it has 45 letters. Go ahead, try to say it after three drinks", "correct_question": "What is pneumonoultramicroscopicsilicovolcanoconiosis?" },
+            { "point_value": 400, "answer": "This fun term refers to a word that sounds like what it describes — like 'buzz,' 'hiss,' 'boom,' or the sound of your wallet crying when you pay a bar tab", "correct_question": "What is onomatopoeia?" },
+            { "point_value": 600, "answer": "This term describes a word that reads the same backward and forward — like 'racecar,' 'kayak,' or the famous phrase 'A man, a plan, a canal, Panama'", "correct_question": "What is a palindrome?" },
+            { "point_value": 800, "answer": "This French-origin term refers to a blended word formed from two others — like 'brunch' (breakfast + lunch) or 'hangry' (hungry + angry)", "correct_question": "What is a portmanteau?" },
+            { "point_value": 1000, "answer": "The word 'serendipity' was coined by English author Horace Walpole, based on a Persian fairy tale about three princes from this ancient island — now known as Sri Lanka", "correct_question": "What is Serendip?" }
+          ]
+        },
+        {
+          "name": "The Big Screen",
+          "questions": [
+            { "point_value": 200, "answer": "This 1994 Tom Hanks film gave us the phrase 'Life is like a box of chocolates — you never know what you're gonna get'", "correct_question": "What is Forrest Gump?" },
+            { "point_value": 400, "answer": "This 2019 film became the highest-grossing movie of all time on release, bringing together more superheroes than a comic book convention", "correct_question": "What is Avengers: Endgame?" },
+            { "point_value": 600, "answer": "This actress played Katniss Everdeen in 'The Hunger Games' franchise, spending years shooting arrows and looking tough in a braid", "correct_question": "Who is Jennifer Lawrence?" },
+            { "point_value": 800, "answer": "This 1997 James Cameron film about a doomed ocean liner was the first movie to gross over a billion dollars — and yes, there was room on that door", "correct_question": "What is Titanic?" },
+            { "point_value": 1000, "answer": "This 1972 Francis Ford Coppola film about the Corleone family is widely considered one of the greatest movies ever made — and it made you an offer you couldn't refuse", "correct_question": "What is The Godfather?" }
+          ]
+        }
+      ]
+    }
+  ],
+  "final_tap": {
+    "category": "Ancient Wonders",
+    "answer": "Of the Seven Wonders of the Ancient World, this is the only one still standing today — located in Egypt, it was the tallest man-made structure on Earth for over 3,800 years until the Eiffel Tower came along",
+    "correct_question": "What is the Great Pyramid of Giza?"
+  }
+}

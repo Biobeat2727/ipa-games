@@ -1,0 +1,319 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "categories": [
+        {
+          "name": "SAME NAME",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Rocky Balboa's flamboyant rival shares this name with the Greek god of music, prophecy, and archery.",
+              "correct_question": "Who is Apollo?"
+            },
+            {
+              "point_value": 200,
+              "answer": "The princess of Nintendo's Mushroom Kingdom shares this name with a fuzzy stone fruit.",
+              "correct_question": "Who is Peach?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Lisa Kudrow's delightfully eccentric Friends character shares this name with a moon of Saturn.",
+              "correct_question": "Who is Phoebe?"
+            },
+            {
+              "point_value": 400,
+              "answer": "The lasagna-loving comic-strip cat shares this surname with the 20th U.S. president.",
+              "correct_question": "What is Garfield?"
+            },
+            {
+              "point_value": 500,
+              "answer": "Prospero's daughter in Shakespeare's The Tempest shares this name with one of Uranus's moons.",
+              "correct_question": "Who is Miranda?"
+            }
+          ]
+        },
+        {
+          "name": "FOOD MAP",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "The spicy chicken wings first served at the Anchor Bar take their name from this New York city.",
+              "correct_question": "What is Buffalo?"
+            },
+            {
+              "point_value": 200,
+              "answer": "These miniature cabbage relatives became popular around—and took their name from—this Belgian capital.",
+              "correct_question": "What is Brussels?"
+            },
+            {
+              "point_value": 300,
+              "answer": "A style of mustard takes its name from this Burgundy city, once a major center of mustard making.",
+              "correct_question": "What is Dijon?"
+            },
+            {
+              "point_value": 400,
+              "answer": "This Dutch city's medieval cheese market gave its name to a famous yellow cheese.",
+              "correct_question": "What is Gouda?"
+            },
+            {
+              "point_value": 500,
+              "answer": "The soft, bloomy-rind cheese made famous in Normandy takes its name from this tiny French village.",
+              "correct_question": "What is Camembert?"
+            }
+          ]
+        },
+        {
+          "name": "ROLE CALL",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "She traded Dreamhouse life for the real world in the title role of 2023's Barbie.",
+              "correct_question": "Who is Margot Robbie?"
+            },
+            {
+              "point_value": 200,
+              "answer": "This actor turned Captain Jack Sparrow into the swaggering face of the Pirates of the Caribbean films.",
+              "correct_question": "Who is Johnny Depp?"
+            },
+            {
+              "point_value": 300,
+              "answer": "She played icy fashion editor Miranda Priestly in The Devil Wears Prada.",
+              "correct_question": "Who is Meryl Streep?"
+            },
+            {
+              "point_value": 400,
+              "answer": "This unmistakable voice belonged to both Darth Vader in the original Star Wars trilogy and Mufasa in The Lion King.",
+              "correct_question": "Who is James Earl Jones?"
+            },
+            {
+              "point_value": 500,
+              "answer": "He brought both Gollum and the ape Caesar to life through motion-capture performances.",
+              "correct_question": "Who is Andy Serkis?"
+            }
+          ]
+        },
+        {
+          "name": "ELEMENT -ARY!",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "By volume, this life-supporting gas makes up about 21% of Earth's atmosphere.",
+              "correct_question": "What is oxygen?"
+            },
+            {
+              "point_value": 200,
+              "answer": "The symbol Fe—from the Latin ferrum—belongs to this metal.",
+              "correct_question": "What is iron?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Its symbol, Na, comes from the older name natrium, not from its English name.",
+              "correct_question": "What is sodium?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Berzelius named this radioactive element after the Norse god of thunder.",
+              "correct_question": "What is thorium?"
+            },
+            {
+              "point_value": 500,
+              "answer": "The symbol W, from wolfram, belongs to this extremely high-melting metal.",
+              "correct_question": "What is tungsten?"
+            }
+          ]
+        },
+        {
+          "name": "SLOGAN HEROES",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "“Just Do It.”",
+              "correct_question": "What is Nike?"
+            },
+            {
+              "point_value": 200,
+              "answer": "“It's Finger Lickin' Good.”",
+              "correct_question": "What is KFC (or Kentucky Fried Chicken)?"
+            },
+            {
+              "point_value": 300,
+              "answer": "“The Happiest Place on Earth.”",
+              "correct_question": "What is Disneyland?"
+            },
+            {
+              "point_value": 400,
+              "answer": "“Think Different.”",
+              "correct_question": "What is Apple?"
+            },
+            {
+              "point_value": 500,
+              "answer": "“The Ultimate Driving Machine.”",
+              "correct_question": "What is BMW?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "categories": [
+        {
+          "name": "BEFORE & AFTER",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Disney's animated Simba classic meets the giant ape of Skull Island.",
+              "correct_question": "What is The Lion King Kong?"
+            },
+            {
+              "point_value": 400,
+              "answer": "The Beatles' drummer meets George Lucas's space saga.",
+              "correct_question": "What is Ringo Starr Wars?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Walter White's crime drama meets the Will Smith–Martin Lawrence buddy-cop franchise.",
+              "correct_question": "What is Breaking Bad Boys?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Jack Black's classroom comedy meets the jukebox musical packed with 1980s hair-metal hits.",
+              "correct_question": "What is School of Rock of Ages?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Joseph Heller's satirical war novel meets the Channing Tatum–Jonah Hill undercover-college sequel.",
+              "correct_question": "What is Catch-22 Jump Street?"
+            }
+          ]
+        },
+        {
+          "name": "TV HANGOUTS",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Central Perk.",
+              "correct_question": "What is Friends?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Moe's Tavern.",
+              "correct_question": "What is The Simpsons?"
+            },
+            {
+              "point_value": 600,
+              "answer": "MacLaren's Pub.",
+              "correct_question": "What is How I Met Your Mother?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Paddy's Pub.",
+              "correct_question": "What is It's Always Sunny in Philadelphia?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "The Bronze.",
+              "correct_question": "What is Buffy the Vampire Slayer?"
+            }
+          ]
+        },
+        {
+          "name": "BEFORE FAME",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Before The Hangover and Community, this comedian practiced internal medicine.",
+              "correct_question": "Who is Ken Jeong?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Before Han Solo paid the bills, this actor did it as a professional carpenter.",
+              "correct_question": "Who is Harrison Ford?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Before Fargo and Boardwalk Empire, this actor served as an FDNY firefighter.",
+              "correct_question": "Who is Steve Buscemi?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Before teaching America French cooking, she worked as a research assistant for the OSS, the CIA's World War II predecessor.",
+              "correct_question": "Who is Julia Child?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Before becoming the Barefoot Contessa, she analyzed nuclear-energy policy and budgets in the White House.",
+              "correct_question": "Who is Ina Garten?"
+            }
+          ]
+        },
+        {
+          "name": "U.S. GEOGRAPHY",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "The Grand Canyon is in this state.",
+              "correct_question": "What is Arizona?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Mount Rushmore is in this state.",
+              "correct_question": "What is South Dakota?"
+            },
+            {
+              "point_value": 600,
+              "answer": "The Allegheny and Monongahela Rivers meet to form the Ohio River in this Pennsylvania city.",
+              "correct_question": "What is Pittsburgh?"
+            },
+            {
+              "point_value": 800,
+              "answer": "This is the only U.S. state that borders both Canada and Nevada.",
+              "correct_question": "What is Idaho?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Of the four states that meet at Four Corners, this is the one whose capital is Santa Fe.",
+              "correct_question": "What is New Mexico?"
+            }
+          ]
+        },
+        {
+          "name": "WORD ORIGINS",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "This lunch staple was named for John Montagu, the 4th Earl who supposedly ate meat between bread without leaving the gaming table.",
+              "correct_question": "What is a sandwich?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Introduced by Karel Čapek's play R.U.R., this word comes from the Czech robota, meaning forced labor.",
+              "correct_question": "What is robot?"
+            },
+            {
+              "point_value": 600,
+              "answer": "This verb for organized refusal comes from the surname of an English land agent shunned in Ireland in 1880.",
+              "correct_question": "What is boycott?"
+            },
+            {
+              "point_value": 800,
+              "answer": "The name of this sturdy cotton fabric comes from the French phrase serge de Nîmes—fabric “from Nîmes.”",
+              "correct_question": "What is denim?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "This plural term for aggressive celebrity photographers comes from Paparazzo, a photographer in Fellini's La Dolce Vita.",
+              "correct_question": "What is paparazzi?"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "final_tap": {
+    "category": "PRESIDENTIAL MAP",
+    "answer": "Of the four U.S. state capitals named for men who became president—Jackson, Jefferson City, Madison, and this city—this one lies farthest west.",
+    "correct_question": "What is Lincoln, Nebraska?"
+  }
+}

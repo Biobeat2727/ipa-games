@@ -1,0 +1,490 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "categories": [
+        {
+          "name": "Fix the Quote",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Tom Hanks: \"Flavortown, we have a problem\"",
+              "correct_question": "Houston"
+            },
+            {
+              "point_value": 200,
+              "answer": "Judy Garland: \"Lions and tigers and Labradoodles, oh my!\"",
+              "correct_question": "bears"
+            },
+            {
+              "point_value": 300,
+              "answer": "Brad Pitt: \"The first rule of chess club is: you do not talk about chess club\"",
+              "correct_question": "Fight Club"
+            },
+            {
+              "point_value": 400,
+              "answer": "Patrick Swayze: \"Nobody puts Jay-Z in a corner\"",
+              "correct_question": "Baby"
+            },
+            {
+              "point_value": 500,
+              "answer": "Ice Cube, in the 1995 movie \"Friday\": \"Bye, amnesia\"",
+              "correct_question": "Felicia"
+            }
+          ],
+          "description": "Famous movie quotes with one word swapped out. Give us the real word."
+        },
+        {
+          "name": "Mascot Bios",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "A giant beverage pitcher with legs who often causes property damage",
+              "correct_question": "the Kool-Aid Man"
+            },
+            {
+              "point_value": 200,
+              "answer": "A bald housekeeper with a hoop earring and the biceps of a Greek god",
+              "correct_question": "Mr. Clean"
+            },
+            {
+              "point_value": 300,
+              "answer": "A bird, once plagued by anger management issues, who never stops quacking about insurance",
+              "correct_question": "the AFLAC duck"
+            },
+            {
+              "point_value": 400,
+              "answer": "A puffy French creature made of tires who bears an unsettling resemblance to a mummy",
+              "correct_question": "the Michelin Man"
+            },
+            {
+              "point_value": 500,
+              "answer": "A mustachioed cartoon man, currently lacking a mouth to eat the potato crisps he sells",
+              "correct_question": "(the) Pringles (guy) (Julius Pringle)"
+            }
+          ],
+          "description": "Brand mascots, described a little too honestly. Name the mascot."
+        },
+        {
+          "name": "3-Word Films",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "1994: Simba defeats Scar",
+              "correct_question": "The Lion King"
+            },
+            {
+              "point_value": 200,
+              "answer": "1998: Two Lindsay Lohans",
+              "correct_question": "The Parent Trap"
+            },
+            {
+              "point_value": 300,
+              "answer": "1985: Emilio in detention",
+              "correct_question": "The Breakfast Club"
+            },
+            {
+              "point_value": 400,
+              "answer": "1997: Wicked smart janitor",
+              "correct_question": "Good Will Hunting"
+            },
+            {
+              "point_value": 500,
+              "answer": "2001: John Nash hallucinates",
+              "correct_question": "A Beautiful Mind"
+            }
+          ],
+          "description": "A famous movie summed up in three words. Name the movie."
+        },
+        {
+          "name": "Ick Words",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "This \"M\" word meaning \"slightly wet or damp\" is the queen mother of hated words; you can use it to describe a nice pound cake",
+              "correct_question": "moist"
+            },
+            {
+              "point_value": 200,
+              "answer": "This \"C\" word can refer to a bulky sweater or a thick, hearty soup; either way, it's a hard pass",
+              "correct_question": "chunky"
+            },
+            {
+              "point_value": 300,
+              "answer": "This vile \"P\" word is the thicker, more annoying cousin of mucus; he typically comes to visit in the winter when you have a cold",
+              "correct_question": "phlegm"
+            },
+            {
+              "point_value": 400,
+              "answer": "This little orange citrus fruit has a \"K\" name that sounds positively revolting, but they're actually quite delicious",
+              "correct_question": "kumquat"
+            },
+            {
+              "point_value": 500,
+              "answer": "Real talk: use this \"S\" word to refer to your loose-fitting pants, & you can probably forget about a second date",
+              "correct_question": "slacks (sweatpants accepted)"
+            }
+          ],
+          "description": "Words people can't stand hearing. You'll know them when you hear them."
+        },
+        {
+          "name": "Outer Space",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Neil Armstrong was the first person to set foot on the Moon; a few minutes later, this man became the second",
+              "correct_question": "Buzz Aldrin"
+            },
+            {
+              "point_value": 200,
+              "answer": "The HST, this space telescope, was placed in orbit around Earth in 1990 & soon revolutionized astronomy",
+              "correct_question": "the Hubble"
+            },
+            {
+              "point_value": 300,
+              "answer": "In 2018 one of this American aerospace company's Falcon rockets placed a Tesla roadster in orbit around the Sun",
+              "correct_question": "SpaceX"
+            },
+            {
+              "point_value": 400,
+              "answer": "In November 2000 Yuri Gidzenko, Sergey Krikalev & William Shepherd became the first residents of this, staying 136 days",
+              "correct_question": "the International Space Station"
+            },
+            {
+              "point_value": 500,
+              "answer": "It took off into space for the first time on April 12, 1981",
+              "correct_question": "the Space Shuttle"
+            }
+          ],
+          "description": "Rockets, astronauts, and the final frontier."
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "categories": [
+        {
+          "name": "Spelled Rong",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "This fast food chain claims the \"A\" in its name represents \"the 'Grade-A' quality of our chicken\"",
+              "correct_question": "Chick-fil-A"
+            },
+            {
+              "point_value": 400,
+              "answer": "To create buzz, this tech company used to attach fuzzy pink mustaches to its vehicles; they certainly got Uber's attention",
+              "correct_question": "Lyft"
+            },
+            {
+              "point_value": 600,
+              "answer": "A drizzle of this bright yellow dip from Kraft may get kids to eat their veggies —though it won't improve their spelling",
+              "correct_question": "Cheez Whiz"
+            },
+            {
+              "point_value": 800,
+              "answer": "This buzzy cryptocurrency's name was inspired by a meme, which may have been inspired by a mistyping of the word \"dog\"",
+              "correct_question": "Dogecoin"
+            },
+            {
+              "point_value": 1000,
+              "answer": "When asked about this WWII film's misspelled title, Quentin Tarantino once explained, \"It's a movie thing\"",
+              "correct_question": "Inglourious Basterds"
+            }
+          ],
+          "description": "Brands, movies, and products that misspell their names on purpose."
+        },
+        {
+          "name": "Sports Movies",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Daniel LaRusso balances on one leg & lands the crane kick to win the All-Valley tournament",
+              "correct_question": "The Karate Kid"
+            },
+            {
+              "point_value": 400,
+              "answer": "After drinking some high-quality H2O, Bobby Boucher heaves a touchdown pass to defeat the Louisiana Cougars in the Bourbon Bowl",
+              "correct_question": "The Waterboy"
+            },
+            {
+              "point_value": 600,
+              "answer": "Denzel's Coach Boone leads his newly integrated Virginia high school team to the 1971 state title",
+              "correct_question": "Remember the Titans"
+            },
+            {
+              "point_value": 800,
+              "answer": "Notre Dame's scrappiest walk-on finally gets in, sacks Georgia Tech's QB on the last play & is carried off the field",
+              "correct_question": "Rudy"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Imagining it's her strict British Indian family, Jess curves a free kick around a wall of defenders & scores the winning goal",
+              "correct_question": "Bend It Like Beckham"
+            }
+          ],
+          "description": "We describe the big final moment. You name the sports movie."
+        },
+        {
+          "name": "Sci-\"Fi\"",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "The aptly-named Theodore Gill was a noted ichthyologist, a person who studies these aquatic creatures",
+              "correct_question": "fish"
+            },
+            {
+              "point_value": 400,
+              "answer": "Used in solving crimes, dactyloscopy is the science of studying these identifying marks made by your hands",
+              "correct_question": "fingerprints"
+            },
+            {
+              "point_value": 600,
+              "answer": "This technology transmits information as tiny pulses of light through thin transparent wires",
+              "correct_question": "fiber optics"
+            },
+            {
+              "point_value": 800,
+              "answer": "In humans, the 2 bones of the lower leg are the tibia & this, the third-longest bone in the body",
+              "correct_question": "the fibula"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Not to be confused with fusion, this process creates energy by splitting an atom's nucleus into fragments",
+              "correct_question": "fission"
+            }
+          ],
+          "description": "Science, and every answer starts with the letters F-I."
+        },
+        {
+          "name": "Drinks on Me",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Vodka, peach schnapps, OJ & cranberry juice—but no sand!—are the toast of the coast as this drink with a risqué name",
+              "correct_question": "sex on the beach"
+            },
+            {
+              "point_value": 400,
+              "answer": "A Highland fling has sweet vermouth, orange bitters & a maraschino cherry, but don't ye forget this potent potable, laddie",
+              "correct_question": "scotch"
+            },
+            {
+              "point_value": 600,
+              "answer": "Kuchikamizake, a precursor to this drink, was made in Japan by chewing on rice & spitting into a pot to let saliva enzymes ferment",
+              "correct_question": "sake"
+            },
+            {
+              "point_value": 800,
+              "answer": "Don't monks take a vow of poverty? Still, a 1959 rosé from this champagne maker went for nearly $85,000 at a 2008 auction",
+              "correct_question": "Dom Pérignon"
+            },
+            {
+              "point_value": 1000,
+              "answer": "With alcohol by volume over 50% & a bitter anise flavor aided by wormwood, this spirit was used as an antimalarial aid in the 1800s",
+              "correct_question": "absinthe"
+            }
+          ],
+          "description": "Booze, cocktails, and the stories behind them."
+        },
+        {
+          "name": "Port-a-Potty",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "A port-a-potty business for over 30 years, it's also a poker hand consisting of the five highest cards of one suit",
+              "correct_question": "Royal Flush"
+            },
+            {
+              "point_value": 400,
+              "answer": "A family-owned port-a-potty business since 2003, its name is \"yes yes\" in French",
+              "correct_question": "Oui Oui"
+            },
+            {
+              "point_value": 600,
+              "answer": "A break at the Indy 500, it's also the name of public toilets used in San Francisco since 2014",
+              "correct_question": "Pit Stop"
+            },
+            {
+              "point_value": 800,
+              "answer": "Finally, I've been holding it in forever; it's what the WC stands for on this port-a-potty",
+              "correct_question": "water closet"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Based in Eau Claire, WI, this port-a-potty company shares its name with the target where a skydiver lands",
+              "correct_question": "Drop Zone"
+            }
+          ],
+          "description": "Real porta-potty company names. Yes, really."
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "categories": [
+        {
+          "name": "Back in 2004",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "This social networker dropped out of Harvard to focus on the company formerly known as Facebook",
+              "correct_question": "Mark Zuckerberg"
+            },
+            {
+              "point_value": 600,
+              "answer": "Ron Chernow published a bestselling biography of this politician; it later inspired a pretty popular musical",
+              "correct_question": "Alexander Hamilton"
+            },
+            {
+              "point_value": 900,
+              "answer": "Oceanic flight 815: a bad experience for its passengers, a fascinating one for fans of this buzzy new drama series",
+              "correct_question": "Lost"
+            },
+            {
+              "point_value": 1200,
+              "answer": "We got so caught up in this Usher song that it spent 12 weeks at the top of the charts",
+              "correct_question": "\"Yeah!\""
+            },
+            {
+              "point_value": 1500,
+              "answer": "This baseball great was surpassed by his godson Barry Bonds on MLB's all-time home run list",
+              "correct_question": "Willie Mays"
+            }
+          ],
+          "description": "Everything in this category happened in 2004."
+        },
+        {
+          "name": "20th Century",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "World War II officially began on September 1, 1939 when Germany invaded this country",
+              "correct_question": "Poland"
+            },
+            {
+              "point_value": 600,
+              "answer": "\"Oh, the humanity\" when 36 lives were lost as this airship burst into flames while landing in New Jersey",
+              "correct_question": "the Hindenburg"
+            },
+            {
+              "point_value": 900,
+              "answer": "In 1974 this Cincinnati surgeon introduced the abdominal-thrust maneuver now used to save choking victims",
+              "correct_question": "Heimlich"
+            },
+            {
+              "point_value": 1200,
+              "answer": "The Hay-Pauncefote Treaty of 1901 allowed the U.S. to build & operate this waterway in Central America",
+              "correct_question": "the Panama Canal"
+            },
+            {
+              "point_value": 1500,
+              "answer": "At the Pan-American Exposition in Buffalo, this president was fatally shot, dying 8 days later",
+              "correct_question": "McKinley"
+            }
+          ],
+          "description": "Big moments from the 1900s."
+        },
+        {
+          "name": "Earth & Sky",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "If you can handle the cold, Iceland & Greenland are great locations to view the Northern Lights, a phenomenon also known by this name",
+              "correct_question": "the aurora borealis"
+            },
+            {
+              "point_value": 600,
+              "answer": "If the rainforest were your bedroom, this high layer of foliage would be the ceiling; it even has a name that's part of some beds",
+              "correct_question": "the canopy"
+            },
+            {
+              "point_value": 900,
+              "answer": "The base of the oceanic food chain, phytoplankton drift in the sea, using light to make carbs & oxygen via this process",
+              "correct_question": "photosynthesis"
+            },
+            {
+              "point_value": 1200,
+              "answer": "Unlike gas giants Jupiter & Saturn, Uranus & Neptune are classed as this 2-word type of planet",
+              "correct_question": "ice giant"
+            },
+            {
+              "point_value": 1500,
+              "answer": "Toilets in different hemispheres don't really flush in opposite directions, but this effect of the Earth's rotation on motion is legit",
+              "correct_question": "the Coriolis effect"
+            }
+          ],
+          "description": "Science of the planet and what's above it."
+        },
+        {
+          "name": "World History",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "After making the mistake of shacking up with the wrong beefcake, she became the last ruler of the Ptolemaic dynasty in Egypt",
+              "correct_question": "Cleopatra"
+            },
+            {
+              "point_value": 600,
+              "answer": "South African jazz musician Hugh Masekela wrote \"Bring Him Back Home\", about this leader imprisoned for 27 years",
+              "correct_question": "Nelson Mandela"
+            },
+            {
+              "point_value": 900,
+              "answer": "Perhaps we're all related to this Mongol emperor who pillaged & plundered from 1206 to 1227",
+              "correct_question": "Genghis Khan"
+            },
+            {
+              "point_value": 1200,
+              "answer": "In July 1588 this fleet of ships under the command of the Duke of Medina Sidonia was spotted off the English coast",
+              "correct_question": "the Spanish Armada"
+            },
+            {
+              "point_value": 1500,
+              "answer": "This ninth leader of the Aztec empire tried to pay Hernán Cortés in gold to stay away—Cortés kidnapped him",
+              "correct_question": "Montezuma"
+            }
+          ],
+          "description": "Rulers, fleets, and famous figures from around the globe."
+        },
+        {
+          "name": "Doin' It",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "In a simpler time, this phrase meant \"hang out & watch a movie\"; it's evolved to mean \"hang out, watch a movie &... you know\"",
+              "correct_question": "Netflix & chill"
+            },
+            {
+              "point_value": 600,
+              "answer": "Austin Powers may be pop culture's greatest champion of this randy British verb; it even made the title of his sequel",
+              "correct_question": "shag"
+            },
+            {
+              "point_value": 900,
+              "answer": "For absurd innuendo, nothing beats \"nudge, nudge\" or this other matching word pair, from a classic Monty Python sketch",
+              "correct_question": "wink, wink"
+            },
+            {
+              "point_value": 1200,
+              "answer": "Rapper Candyman took this footwear-themed slang for sex into the Top 10 in 1990",
+              "correct_question": "knockin' boots"
+            },
+            {
+              "point_value": 1500,
+              "answer": "In \"Othello\", Iago crudely tells Brabantio his daughter & the Moor are making this, a phrase still used for sex",
+              "correct_question": "the beast with two backs"
+            }
+          ],
+          "description": "Every answer is a slang word or phrase for, well, doin' it."
+        }
+      ]
+    }
+  ],
+  "final_tap": {
+    "category": "Chart Breakers",
+    "answer": "This trio started as a hardcore punk band before its \"Licensed to Ill\" became the first hip-hop album to reach No. 1 in the U.S.",
+    "correct_question": "Beastie Boys",
+    "description": "Tonight's Final Tap category is Chart Breakers: milestones in music history."
+  }
+}

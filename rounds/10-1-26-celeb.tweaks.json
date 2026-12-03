@@ -1,0 +1,240 @@
+{
+  "descriptions": {
+    "Ick Words": "Words people can't stand hearing. You'll know them when you hear them.",
+    "Fix the Quote": "Famous movie quotes with one word swapped out. Give us the real word.",
+    "Mascot Bios": "Brand mascots, described a little too honestly. Name the mascot.",
+    "Sci-\"Fi\"": "Science, and every answer starts with the letters F-I.",
+    "Doin' It": "Every answer is a slang word or phrase for, well, doin' it.",
+    "Port-a-Potty": "Real porta-potty company names. Yes, really.",
+    "Earth & Sky": "Science of the planet and what's above it.",
+    "Drinks on Me": "Booze, cocktails, and the stories behind them.",
+    "3-Word Films": "A famous movie summed up in three words. Name the movie.",
+    "Spelled Rong": "Brands, movies, and products that misspell their names on purpose.",
+    "Outer Space": "Rockets, astronauts, and the final frontier.",
+    "20th Century": "Big moments from the 1900s.",
+    "Back in 2004": "Everything in this category happened in 2004.",
+    "World History": "Rulers, fleets, and famous figures from around the globe.",
+    "Sports Movies": "We describe the big final moment. You name the sports movie."
+  },
+  "clues": [
+    {
+      "round": 2,
+      "category": "Earth & Sky",
+      "point_value": 600,
+      "answer": "Unlike gas giants Jupiter & Saturn, Uranus & Neptune are classed as this 2-word type of planet",
+      "why": "aired clue referenced a sculpture shown on screen"
+    },
+    {
+      "round": 2,
+      "category": "20th Century",
+      "point_value": 400,
+      "answer": "In 1974 this Cincinnati surgeon introduced the abdominal-thrust maneuver now used to save choking victims",
+      "why": "aired clue showed a photo"
+    },
+    {
+      "round": 2,
+      "category": "Doin' It",
+      "point_value": 800,
+      "answer": "Rapper Candyman took this footwear-themed slang for sex into the Top 10 in 1990",
+      "correct_question": "knockin' boots",
+      "why": "Davey: refresh"
+    },
+    {
+      "round": 2,
+      "category": "Doin' It",
+      "point_value": 1000,
+      "answer": "In \"Othello\", Iago crudely tells Brabantio his daughter & the Moor are making this, a phrase still used for sex",
+      "correct_question": "the beast with two backs",
+      "why": "Davey: refresh"
+    },
+    {
+      "round": 2,
+      "category": "Sports Movies",
+      "point_value": 400,
+      "answer": "Daniel LaRusso balances on one leg & lands the crane kick to win the All-Valley tournament",
+      "correct_question": "The Karate Kid",
+      "why": "Davey: refresh with classics"
+    },
+    {
+      "round": 2,
+      "category": "Sports Movies",
+      "point_value": 800,
+      "answer": "Denzel's Coach Boone leads his newly integrated Virginia high school team to the 1971 state title",
+      "correct_question": "Remember the Titans",
+      "why": "Davey: refresh with classics"
+    },
+    {
+      "round": 2,
+      "category": "Sports Movies",
+      "point_value": 1000,
+      "answer": "Notre Dame's scrappiest walk-on finally gets in, sacks Georgia Tech's QB on the last play & is carried off the field",
+      "correct_question": "Rudy",
+      "why": "Davey: refresh with classics"
+    }
+  ],
+  "difficulty_order": [
+    [
+      {
+        "category": "Fix the Quote",
+        "source_values": [
+          100,
+          400,
+          200,
+          300,
+          500
+        ]
+      },
+      {
+        "category": "Mascot Bios",
+        "source_values": [
+          300,
+          100,
+          200,
+          500,
+          400
+        ]
+      },
+      {
+        "category": "3-Word Films",
+        "source_values": [
+          300,
+          900,
+          1200,
+          600,
+          1500
+        ]
+      },
+      {
+        "category": "Ick Words",
+        "source_values": [
+          100,
+          200,
+          400,
+          500,
+          300
+        ]
+      },
+      {
+        "category": "Outer Space",
+        "source_values": [
+          600,
+          1500,
+          1200,
+          900,
+          300
+        ]
+      }
+    ],
+    [
+      {
+        "category": "Spelled Rong",
+        "source_values": [
+          300,
+          1200,
+          900,
+          1500,
+          600
+        ]
+      },
+      {
+        "category": "Sports Movies",
+        "source_values": [
+          400,
+          200,
+          800,
+          1000,
+          600
+        ]
+      },
+      {
+        "category": "Sci-\"Fi\"",
+        "source_values": [
+          100,
+          300,
+          500,
+          400,
+          200
+        ]
+      },
+      {
+        "category": "Drinks on Me",
+        "source_values": [
+          1200,
+          300,
+          600,
+          900,
+          1500
+        ]
+      },
+      {
+        "category": "Port-a-Potty",
+        "source_values": [
+          400,
+          200,
+          800,
+          600,
+          1000
+        ]
+      }
+    ],
+    [
+      {
+        "category": "Back in 2004",
+        "source_values": [
+          300,
+          600,
+          900,
+          1500,
+          1200
+        ]
+      },
+      {
+        "category": "20th Century",
+        "source_values": [
+          200,
+          1000,
+          400,
+          600,
+          800
+        ]
+      },
+      {
+        "category": "Earth & Sky",
+        "source_values": [
+          800,
+          400,
+          200,
+          600,
+          1000
+        ]
+      },
+      {
+        "category": "World History",
+        "source_values": [
+          400,
+          200,
+          100,
+          300,
+          500
+        ]
+      },
+      {
+        "category": "Doin' It",
+        "source_values": [
+          200,
+          400,
+          600,
+          800,
+          1000
+        ]
+      }
+    ]
+  ],
+  "final_tap": {
+    "category": "Chart Breakers",
+    "answer": "This trio started as a hardcore punk band before its \"Licensed to Ill\" became the first hip-hop album to reach No. 1 in the U.S.",
+    "correct_question": "Beastie Boys",
+    "description": "Tonight's Final Tap category is Chart Breakers: milestones in music history.",
+    "source": "https://rockhall.com/wp-content/uploads/2024/03/The_Beastie_Boys_2012.pdf"
+  }
+}

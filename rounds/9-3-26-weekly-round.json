@@ -1,0 +1,489 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "categories": [
+        {
+          "name": "TV Dads",
+          "description": "Sitcom and cartoon dads from the last sixty years. We describe the father and his show; you name the dad.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Bedrock's loudest crane operator yells \"Yabba dabba doo,\" bowls with Barney, and has a baby girl named Pebbles.",
+              "correct_question": "Who is Fred Flintstone?"
+            },
+            {
+              "point_value": 200,
+              "answer": "In Quahog, Rhode Island, this brewery employee owns a martini-drinking talking dog and brawls with a giant chicken.",
+              "correct_question": "Who is Peter Griffin?"
+            },
+            {
+              "point_value": 300,
+              "answer": "This miserable women's shoe salesman never stops bragging about four touchdowns in one game for Polk High.",
+              "correct_question": "Who is Al Bundy?"
+            },
+            {
+              "point_value": 400,
+              "answer": "This gruff Point Place, Wisconsin dad calls the teens in his basement \"dumbass\" and threatens them with his foot.",
+              "correct_question": "Who is Red Forman?"
+            },
+            {
+              "point_value": 500,
+              "answer": "Carroll O'Connor played this Queens loudmouth whose worn-out armchair now sits in the Smithsonian.",
+              "correct_question": "Who is Archie Bunker?"
+            }
+          ]
+        },
+        {
+          "name": "Leftovers",
+          "description": "Foods that exist because somebody messed up, ran out, or refused to throw something away.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Unable to find his cook in 1943, a Coahuila restaurant host threw cheese and jalapenos on fried tortilla triangles for Army wives making this dish.",
+              "correct_question": "What are nachos?"
+            },
+            {
+              "point_value": 200,
+              "answer": "Nestle gave Ruth Wakefield a dollar and, it's said, lifetime cocoa for this recipe her Toll House Inn made famous.",
+              "correct_question": "What is the chocolate chip cookie?"
+            },
+            {
+              "point_value": 300,
+              "answer": "An 11-year-old Oakland boy left soda powder and water on the porch with a stirring stick in 1905; he patented this sweet treat in 1924.",
+              "correct_question": "What is the Popsicle?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Lea & Perrins forgot a foul barrel in their cellar; 18 months later it was this tangy brown sauce that now spikes every Bloody Mary.",
+              "correct_question": "What is Worcestershire sauce?"
+            },
+            {
+              "point_value": 500,
+              "answer": "Stale wheat dough rolled flat gave the Kellogg brothers their flaking trick; switching grains produced this cereal in the red rooster box.",
+              "correct_question": "What are Corn Flakes?"
+            }
+          ]
+        },
+        {
+          "name": "Wedding Bells",
+          "description": "Where wedding customs actually came from. Ring fingers, veils, tossed bouquets, and the guy holding the rings.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Ancient Romans wore the wedding band on the fourth finger, believing a vein ran straight from it to this organ.",
+              "correct_question": "What is the heart?"
+            },
+            {
+              "point_value": 200,
+              "answer": "Guests once grabbed at a bride's clothes for luck, so brides began fleeing while tossing this item back over a shoulder.",
+              "correct_question": "What is the bouquet?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Roman brides wore a flame-colored one of these to fool evil spirits; today it is usually white, sheer and lifted at the altar.",
+              "correct_question": "What is the veil?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Tradition says newlyweds drank honey wine through one full lunar cycle, giving this sweetly named post-wedding getaway its title.",
+              "correct_question": "What is the honeymoon?"
+            },
+            {
+              "point_value": 500,
+              "answer": "By legend, Gothic grooms picked their handiest swordsman to fend off the bride's angry kin; today the job means rings and a toast.",
+              "correct_question": "What is the best man?"
+            }
+          ]
+        },
+        {
+          "name": "Night Shift",
+          "description": "Creatures, jobs, and people that run while the rest of us sleep. Nocturnal animals, pre-dawn trades, and one famous night nurse.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "These flying mammals leave their roosts at dusk and navigate by bouncing high-pitched squeaks off obstacles and insects.",
+              "correct_question": "What are bats?"
+            },
+            {
+              "point_value": 200,
+              "answer": "Long before sunrise, workers in this trade are already at it so loaves and pastries hit the counter fresh at opening.",
+              "correct_question": "What is baking?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Nightly rounds carrying a lamp through Crimean War wards earned this nursing pioneer her enduring nickname.",
+              "correct_question": "Who is Florence Nightingale?"
+            },
+            {
+              "point_value": 400,
+              "answer": "This overnight flight leaves near midnight and lands at dawn; its nickname describes how passengers look stumbling off it.",
+              "correct_question": "What is a red-eye?"
+            },
+            {
+              "point_value": 500,
+              "answer": "American miners coined this eerie name back in 1884 for the late, dark, quiet work stretch running from midnight until morning.",
+              "correct_question": "What is the graveyard shift?"
+            }
+          ]
+        },
+        {
+          "name": "Greatest Hits",
+          "description": "Every clue points at one artist's biggest seller, biggest stream, or a chart record they still hold. Sometimes we want the song, sometimes the act.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Irving Berlin wrote it; Bing Crosby's 1942 version, from the film Holiday Inn, is the best-selling single ever at 50 million copies.",
+              "correct_question": "What is \"White Christmas\"?"
+            },
+            {
+              "point_value": 200,
+              "answer": "Produced by David Guetta, this 2009 Black Eyed Peas anthem ruled the Hot 100 for 14 weeks and became iTunes' most-downloaded track.",
+              "correct_question": "What is \"I Gotta Feeling\"?"
+            },
+            {
+              "point_value": 300,
+              "answer": "In 2018 this Luis Fonsi and Daddy Yankee reggaeton smash became the first YouTube video ever to reach 5 billion views.",
+              "correct_question": "What is \"Despacito\"?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Her 1992 cover of a country ballad for \"The Bodyguard\" is the best-selling single ever by a female artist, over 12 million sold.",
+              "correct_question": "Who is Whitney Houston?"
+            },
+            {
+              "point_value": 500,
+              "answer": "In 1962 this dance-craze hit became the first single ever to return to No. 1 on the Hot 100 in a second, separate chart run.",
+              "correct_question": "What is \"The Twist\"?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "categories": [
+        {
+          "name": "Spell It Out",
+          "description": "Classic Acronyms and initialisms.  You give me the letters — and I'll read out what they actually stand for.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Christian Lambertsen coined this five-letter name in the 1950s for the tank-and-regulator gear that lets a diver breathe underwater.",
+              "correct_question": "What is SCUBA? (self-contained underwater breathing apparatus)"
+            },
+            {
+              "point_value": 400,
+              "answer": "After the 1965 Watts riots, Daryl Gates founded the LAPD's first heavily armed tactical unit, known by a four-letter name nationwide.",
+              "correct_question": "What is SWAT? (Special Weapons and Tactics)"
+            },
+            {
+              "point_value": 600,
+              "answer": "Theodore Maiman fired up the first working one, built around a ruby crystal, in 1960; its beam now scans groceries at checkout.",
+              "correct_question": "What is LASER? (light amplification by stimulated emission of radiation)"
+            },
+            {
+              "point_value": 800,
+              "answer": "NASA scientist Jack Cover finished this stun weapon in 1974 and built its name from the initials of a pulp-fiction boy inventor.",
+              "correct_question": "What is a TASER? (Thomas A. Swift's Electric Rifle)"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Coined in 2003, this name for the squiggly-letter web puzzle that proves you're not a bot hides the words 'Turing test' inside it.",
+              "correct_question": "What is CAPTCHA? (Completely Automated Public Turing test to tell Computers and Humans Apart)"
+            }
+          ]
+        },
+        {
+          "name": "As Seen On TV",
+          "description": "Infomercial products and the shouting people who sold them to us at 2 a.m. Answers are either the product or the pitchman.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "This countertop grill tilts so grease slides into a little tray, and its endorser earned far more from it than from his day job.",
+              "correct_question": "What is the George Foreman Grill?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Terracotta figures from a San Francisco gift company sprout green fuzz in two weeks, and the jingle stutters the name three times.",
+              "correct_question": "What is a Chia Pet?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Fall 2008 gave America a fleece answer to a question nobody asked: what if you wore your bathrobe backwards?",
+              "correct_question": "What is the Snuggie?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Vince Offer swore this cloth was German-made and held 20 times its weight; Consumer Reports found it managed about ten.",
+              "correct_question": "What is the ShamWow?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Black beard, blue shirt, and a voice stuck on maximum, this Florida pitchman shouted through OxiClean and Kaboom until his 2009 death.",
+              "correct_question": "Who is Billy Mays?"
+            }
+          ]
+        },
+        {
+          "name": "Stage Names",
+          "description": "Each clue gives the name on the birth certificate plus a career hook. Respond with the famous stage name.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Norma Jeane Mortenson signed with Fox in 1946 and took a new name; she became the blonde icon of \"Some Like It Hot.\"",
+              "correct_question": "Who is Marilyn Monroe?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Honolulu-born Peter Gene Hernandez sang \"Uptown Funk\" with Mark Ronson under a two-word stage name he had used since childhood.",
+              "correct_question": "Who is Bruno Mars?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Comedian Eric Marlon Bishop of Terrell, Texas, joined \"In Living Color\" and later won an Oscar playing Ray Charles.",
+              "correct_question": "Who is Jamie Foxx?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Ramon Antonio Gerardo Estevez borrowed a broadcaster's surname, then rode a boat up the Nung River in \"Apocalypse Now.\"",
+              "correct_question": "Who is Martin Sheen?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Caryn Elaine Johnson won a supporting-actress Oscar for \"Ghost,\" sang in \"Sister Act,\" and has moderated \"The View\" since 2007.",
+              "correct_question": "Who is Whoopi Goldberg?"
+            }
+          ]
+        },
+        {
+          "name": "Sequels",
+          "description": "Every answer is a film.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Thirty-six years after the 1986 original, this 2022 Tom Cruise sequel became the biggest hit of his career.",
+              "correct_question": "What is \"Top Gun: Maverick\"?"
+            },
+            {
+              "point_value": 400,
+              "answer": "A liquid-metal shape-shifter hunts John Connor while Schwarzenegger plays the good guy in this 1991 sequel, the year's top earner.",
+              "correct_question": "What is \"Terminator 2: Judgment Day\"?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Antonio Banderas debuted as Puss in Boots in this 2004 animated sequel, the top-grossing film of its year.",
+              "correct_question": "What is \"Shrek 2\"?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Disney waited 64 years to follow its 1942 orphaned-fawn classic, putting this 2006 sequel straight to video.",
+              "correct_question": "What is \"Bambi II\"?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Walter Murch's grim 1985 Disney follow-up to the 1939 MGM musical sent Fairuza Balk's Dorothy back to a ruined fairyland.",
+              "correct_question": "What is \"Return to Oz\"?"
+            }
+          ]
+        },
+        {
+          "name": "Conspiracies",
+          "description": "Famous conspiracy theories and hoaxes, plus what the evidence actually turned out to show. Answer with the theory, the place, or the critter.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "A famous 1934 photo of this long-necked Scottish celebrity was really a toy submarine wearing a putty head, a hoaxer admitted in 1994.",
+              "correct_question": "What is the Loch Ness Monster?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Shaky 1967 footage from a California creek is the best evidence for this hairy hiker; a man later said he wore the horsehide suit.",
+              "correct_question": "What is Bigfoot?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Lloyd's of London charges no extra premium to cross this Atlantic patch, where the Coast Guard says ships vanish at normal rates.",
+              "correct_question": "What is the Bermuda Triangle?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Bare feet on a 1969 Beatles crosswalk sleeve convinced fans this bandmate had secretly died in 1966 and been swapped for a lookalike.",
+              "correct_question": "Who is Paul McCartney?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Theorists claim an Illuminati bunker sits beneath this city's airport, guarded by a 32-foot blue horse with red eyes that killed its sculptor.",
+              "correct_question": "What is Denver?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "categories": [
+        {
+          "name": "Movie Flops",
+          "description": "Every clue is a movie that lost catastrophic money, blew up on set, or nearly took a studio down with it. Name the film.",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "It was 1995's priciest film ever: a $175 million post-apocalyptic epic whose floating set sank off Hawaii, nearly drowning Kevin Costner.",
+              "correct_question": "What is Waterworld?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Days into its 2019 run, Universal sent theaters a patched print to fix the effects in this Andrew Lloyd Webber musical that lost over $100M.",
+              "correct_question": "What is Cats?"
+            },
+            {
+              "point_value": 900,
+              "answer": "Johnny Depp wore a dead crow on his head in this 2013 Western that cost Disney roughly $190 million and killed a hoped-for franchise.",
+              "correct_question": "What is The Lone Ranger?"
+            },
+            {
+              "point_value": 1200,
+              "answer": "John Travolta sank $5 million of his own money into this 2000 sci-fi dud from an L. Ron Hubbard novel; it swept seven Razzies.",
+              "correct_question": "What is Battlefield Earth?"
+            },
+            {
+              "point_value": 1500,
+              "answer": "Michael Cimino's 1980 Western ran four times over budget, grossed $3.5 million, and forced Transamerica to sell off United Artists.",
+              "correct_question": "What is Heaven's Gate?"
+            }
+          ]
+        },
+        {
+          "name": "Super Animals",
+          "description": "Record-breaking bites, impossible survival, physics-defying punches. All real, all measured. Name the animal.",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "Lab tests clocked this reptile's jaws at 3,700 pounds of force, the strongest bite ever measured on any living animal.",
+              "correct_question": "What is the saltwater crocodile?"
+            },
+            {
+              "point_value": 600,
+              "answer": "No single one survives the round trip: it takes three or four generations to finish this insect's 3,000-mile relay to Mexico and back.",
+              "correct_question": "What is the monarch butterfly?"
+            },
+            {
+              "point_value": 900,
+              "answer": "A 2007 orbital experiment exposed dried, dormant specimens of this microscopic eight-legged critter to raw vacuum; many revived on Earth.",
+              "correct_question": "What is the tardigrade?"
+            },
+            {
+              "point_value": 1200,
+              "answer": "Its club strikes at 50 mph under 10,400 g of acceleration, vaporizing pockets of water that flash with light as they collapse.",
+              "correct_question": "What is the mantis shrimp?"
+            },
+            {
+              "point_value": 1500,
+              "answer": "Nearly cancer-proof and cold-blooded for a mammal, this wrinkly burrowing rodent switches to fructose to survive 18 minutes with no oxygen.",
+              "correct_question": "What is the naked mole-rat?"
+            }
+          ]
+        },
+        {
+          "name": "Jingles",
+          "description": "We print the jingle or slogan; you give us the company that has been drilling it into your skull.",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "Sing it in your head: \"Gimme a break, gimme a break, break me off a piece of that...\" Name the candy bar.",
+              "correct_question": "What is Kit Kat?"
+            },
+            {
+              "point_value": 600,
+              "answer": "A tiny old woman glared at a competitor's puny burger and barked \"Where's the beef?\" for this chain in 1984.",
+              "correct_question": "What is Wendy's?"
+            },
+            {
+              "point_value": 900,
+              "answer": "\"Plop, plop, fizz, fizz, oh what a relief it is!\" Name the tablet that has been calming stomachs since 1931.",
+              "correct_question": "What is Alka-Seltzer?"
+            },
+            {
+              "point_value": 1200,
+              "answer": "For decades these paper towels have bragged in print and on TV that they are \"the quicker picker upper.\"",
+              "correct_question": "What is Bounty?"
+            },
+            {
+              "point_value": 1500,
+              "answer": "\"Good to the last drop\" has sold this coffee for over a century; legend falsely credits Teddy Roosevelt with the line.",
+              "correct_question": "What is Maxwell House?"
+            }
+          ]
+        },
+        {
+          "name": "Unsolved",
+          "description": "Every one of these is still open. We'll give you what investigators found; you name the person, place, ship, or case.",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "In 1980 a boy digging on a Columbia River sandbar found $5,800 in rotting twenties, still rubber-banded: the only trace of this hijacker.",
+              "correct_question": "Who is D.B. Cooper?"
+            },
+            {
+              "point_value": 600,
+              "answer": "A Coast Guard cutter near Howland Island heard her fading 1937 radio calls; the huge Navy search that followed found no trace of her plane.",
+              "correct_question": "Who is Amelia Earhart?"
+            },
+            {
+              "point_value": 900,
+              "answer": "Returning in 1590, John White found the fort empty, one word cut into a palisade post, and no carved cross, the agreed signal for trouble.",
+              "correct_question": "What is the Roanoke Colony?"
+            },
+            {
+              "point_value": 1200,
+              "answer": "The FBI has dug up a horse farm and a Jersey landfill and scanned under Giants Stadium hunting this Teamster boss, gone since a 1975 lunch.",
+              "correct_question": "Who is Jimmy Hoffa?"
+            },
+            {
+              "point_value": 1500,
+              "answer": "Boarders in 1872 found this brigantine sailing herself under partial sail: ten people gone, the lifeboat missing, 1,701 alcohol barrels intact.",
+              "correct_question": "What is the Mary Celeste?"
+            }
+          ]
+        },
+        {
+          "name": "Bad Medicine",
+          "description": "Every one of these was real medicine: prescribed, advertised, sometimes trademarked. Name the substance.",
+          "questions": [
+            {
+              "point_value": 300,
+              "answer": "An 1885 ad sold toothache drops for 15 cents, naming the numbing drug inside: the one Sherlock Holmes took in a seven-percent solution.",
+              "correct_question": "What is cocaine?"
+            },
+            {
+              "point_value": 600,
+              "answer": "In 1898 Bayer trademarked this cough remedy as a non-habit-forming morphine substitute, then quietly dropped the pills by 1913.",
+              "correct_question": "What is heroin?"
+            },
+            {
+              "point_value": 900,
+              "answer": "A dollar-a-bottle 1920s tonic was just triple-distilled water spiked with this element, also a selling point in watch dials and toothpaste.",
+              "correct_question": "What is radium?"
+            },
+            {
+              "point_value": 1200,
+              "answer": "Depression-era ads coaxed wives to use this caustic household disinfectant as a daily \"feminine hygiene\" safeguard. It is still under sinks.",
+              "correct_question": "What is Lysol?"
+            },
+            {
+              "point_value": 1500,
+              "answer": "Thames-side kits from London's Royal Humane Society revived drowning victims with a rectal blast of this plant's smoke, birthing a rude idiom.",
+              "correct_question": "What is tobacco?"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "final_tap": {
+    "category": "Best Sellers",
+    "answer": "Over 50 million sold since 1966 make this Japanese nameplate the best-selling car model in history.",
+    "correct_question": "What is the Toyota Corolla?"
+  }
+}

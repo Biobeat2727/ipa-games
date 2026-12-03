@@ -1,0 +1,107 @@
+[
+  {
+    "round": 1,
+    "replace": "Alike Anatomy",
+    "from_date": "2025-01-08",
+    "category": "DON'T MAKE ME SAY IT",
+    "name": "Ick Words"
+  },
+  {
+    "round": 1,
+    "replace": "Fern Baby Fern",
+    "from_date": "2023-10-25",
+    "category": "FIX THE MOVIE QUOTE",
+    "name": "Fix the Quote"
+  },
+  {
+    "round": 1,
+    "replace": "2024 TV",
+    "from_date": "2023-10-04",
+    "category": "BLUNT BIOS OF BRAND MASCOTS",
+    "name": "Mascot Bios"
+  },
+  {
+    "round": 1,
+    "replace": "Texting",
+    "from_date": "2025-02-12",
+    "category": "SCI-\"FI\"",
+    "name": "Sci-\"Fi\""
+  },
+  {
+    "round": 1,
+    "replace": "Hot Diggity",
+    "from_date": "2026-03-13",
+    "category": "WORLD HISTORY QUIZ",
+    "name": "World History"
+  },
+  {
+    "round": 2,
+    "replace": "A Clue Too Far",
+    "from_date": "2023-10-18",
+    "category": "OTHER WORDS FOR DOIN' IT",
+    "name": "Doin' It"
+  },
+  {
+    "round": 2,
+    "replace": "HBCUs",
+    "from_date": "2025-02-26",
+    "category": "CLIMACTIC MOMENTS IN SPORTS MOVIES",
+    "name": "Sports Movies"
+  },
+  {
+    "round": 2,
+    "replace": "Over Under 100",
+    "from_date": "2024-01-16",
+    "category": "YUP, IT'S A PORT-A-POTTY",
+    "name": "Port-a-Potty"
+  },
+  {
+    "round": 2,
+    "replace": "SAT Words",
+    "from_date": "2023-01-12",
+    "category": "THE 20th CENTURY",
+    "name": "20th Century"
+  },
+  {
+    "round": 2,
+    "replace": "Banner Years",
+    "from_date": "2026-05-01",
+    "category": "A MOMENT OF SCIENCE",
+    "name": "Earth & Sky"
+  },
+  {
+    "round": 3,
+    "replace": "5 Slices of Pi",
+    "from_date": "2026-05-12",
+    "category": "DRINKS ARE ON ME!",
+    "name": "Drinks on Me"
+  },
+  {
+    "round": 3,
+    "replace": "Longer Titles",
+    "from_date": "2024-01-16",
+    "category": "3-WORD SUMMARIES OF 3-WORD FILMS",
+    "name": "3-Word Films"
+  },
+  {
+    "round": 3,
+    "replace": "Photography",
+    "from_date": "2023-12-06",
+    "category": "SPELLED RONG ON PURPOSE",
+    "name": "Spelled Rong"
+  },
+  {
+    "round": 3,
+    "replace": "Same Word x2",
+    "from_date": "2025-01-08",
+    "category": "2004, WHAT A YEAR!",
+    "name": "Back in 2004"
+  },
+  {
+    "round": 3,
+    "replace": "Which Bill?",
+    "from_date": "2022-10-30",
+    "category": "OUT OF THIS WORLD",
+    "name": "Outer Space"
+  }
+]

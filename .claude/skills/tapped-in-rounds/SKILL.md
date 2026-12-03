@@ -1,42 +1,159 @@
 ---
 name: tapped-in-rounds
-description: Weekly trivia round builder for Davey's "Tapped In!" bar trivia game. Use whenever Davey asks to build, draft, refresh, or audit a trivia round, categories, or questions for Tapped In / trivia night. Runs a category-menu → pick → research → fact-check → audit-doc + import-JSON pipeline.
+description: Weekly trivia round builder for Davey's "Tapped In!" bar trivia game. Use whenever Davey asks to build, draft, refresh, or audit a trivia round, categories, or questions for Tapped In / trivia night. Builds the board from an aired Primetime Celebrity Jeopardy! game with scripts/import_celebrity_game.py, then runs a review loop where Davey discards clues or categories and Claude swaps in pool categories or writes replacement clues in the same category context.
 ---
 
-# Tapped In! — Weekly Round Builder
+# Tapped In! — Weekly Round Builder (Celebrity Jeopardy! import)
 
-Pipeline for producing one week's game: **3 rounds × 5 categories × 5 clues, plus one Final Tap** (75 clues + the final). Past rounds live in `rounds/*.json`; the import schema is in `docs/content-format.md`.
+One week's game is **3 rounds × 5 categories × 5 clues, plus one Final Tap**. The
+board is built from a real, aired **Primetime Celebrity Jeopardy!** game rather than
+written from scratch. Aired clues are professionally written and already passed the
+show's research desk; that is the point. Claude's job is running the importer,
+walking Davey through the board, and writing replacements only for the clues he
+throws out.
 
-Files dated before the Round 3 release are two-round games. Leave them exactly as they are — they are the history the dedupe scan reads — but note the app's importer now refuses any file that does not contain rounds 1, 2 **and** 3, so a historical file cannot be re-run as-is; build a fresh Round 3 for it instead of back-filling.
+> The earlier approach (Claude writing all 75 clues to a target solve-rate grid) was
+> retired 2026-10-01 — it produced flat, AI-sounding clues. Don't fall back to it.
+> The last version is in git history and in `Claude outputs/SKILL_v4-difficulty-retired.md`.
 
-## Non-negotiable format rules
+## The tool
 
-1. **Jeopardy format, strictly.** The board shows an "answer" (a declarative clue); players respond with the "question" (e.g. "Who is Apollo?"). The single most common LLM failure is leaking the answer into the clue ("Name the red-hatted character... Answer: Mario"). Every clue must be checkable: **does the clue text contain or trivially telegraph the correct response? If yes, rewrite.**
-2. **Clue text ≤ 150 characters.** Hard cap — long clues are a slog to read aloud and lose the room. Aim for 100-130. Cut framing and setup, keep the one fact that makes it solvable. Assert this in the builder, don't eyeball it.
-3. **Category names ≤ 14 characters** including spaces and punctuation (mobile tap-handle constraint). Final Tap category names can run a little longer but keep them tight.
-4. **JSON schema** (`docs/content-format.md`): `rounds[].categories[].questions[]` with `point_value`, `answer` (the displayed clue), `correct_question` (the expected response). Each category also takes an optional `description` string — the host-read flavor line shown on the host panel and pushed to all screens during the round-start category reveal (see `src/lib/content.ts`); always include one per category. Requires the `categories.description` column (`supabase/add_category_descriptions.sql`). The `final_tap` block takes no description. Final block key is `final_tap` with `category`, `answer`, `correct_question`. The `rounds` array must hold `round: 1`, `round: 2`, and `round: 3` — nothing else, no duplicates. Values: Round 1 100–500; Round 2 200–1000 (doubled); Round 3 300–1500 in steps of 300 (tripled). The importer honors whatever numbers are in the file, so get them right here.
-5. **Difficulty ladder.** Within each category, difficulty must rise with point value. Round 1 = broad recall a general bar crowd can play; Round 2 = harder, wordplay- and deduction-friendly; Round 3 = the hardest board of the night — every team should still get the 300s, the 1500s separate the winner. Double Tap wagers can reach 1000 / 2000 / 3000 in rounds 1 / 2 / 3, so a Round 3 board is where the leaderboard flips: keep the top values genuinely hard, not obscure.
-6. **No verbatim copying** from Jeopardy!/J-Archive or trivia sites. Research real facts (existing trivia repositories and archives are fine as *inspiration and fact sources*), then write original clue text. Cite fact-check sources in the audit doc.
-7. **No repeats.** Before proposing anything, scan every file in `rounds/` (categories AND individual answers) and avoid reusing category names, gimmicks already run recently, or repeated answers.
+`scripts/import_celebrity_game.py` (Python 3, stdlib only). Clue pool:
+`data/celeb_pool.tsv`, local, with no network needed. Only `primetime` games are used, since
+syndicated celebrity games have two rounds and can't fill a three-round board.
 
-## Pipeline
+Round mapping is 1:1 on point values, so there is no re-laddering:
 
-**Step 1 — Category menu.** Read `rounds/*.json` to build the used-category/used-answer history. Propose ~30 fresh candidates (10 Round-1-flavored, 10 Round-2-flavored, 10 Round-3-flavored — the Round 3 lane leans expert: deep-cut history, science, geography, "name the year" style, multi-step deduction) plus 2–3 Final Tap ideas. Mix classic Jeopardy formats (Before & After-style wordplay, anagrams, hidden words, "everything in this category shares X") with bar-friendly pop culture, food/drink, geography, science, music, sports. All names ≤14 chars. Davey picks 5 + 5 + 5 + 1 and may shoot down / request refreshes in any lane — iterate until locked.
+| Source round | Board | Values |
+|---|---|---|
+| Jeopardy! (single) | Round 1 | 100–500 |
+| Double Jeopardy! | Round 2 | 200–1000 |
+| Triple Jeopardy! | Round 3 | 300–1500 |
+| Final Jeopardy! | `final_tap` | — |
 
-**Step 2 — Research & draft.** For each locked category, research verifiable facts (web search; primary sources preferred). Draft 5 clues on the difficulty ladder. Where judging could be ambiguous, add a host note ("accept Kentucky Fried Chicken"). Prefer researched real-world facts; invent-from-knowledge only when research isn't turning up what's needed, and fact-check those hardest.
+What the importer does automatically:
 
-**Step 3 — Verification pass.** For every clue: (a) fact-check against a source; (b) answer-leak check per rule 1; (c) dedupe against all past rounds; (d) difficulty-order sanity check; (e) category name length check. Fix or replace failures before delivering.
+- **Cuts the 6th category** per round (source games have 6, the board takes 5). It drops
+  the one with the most unrevealed clues, picture/audio/video clues, and
+  already-used answers, and reports why.
+- **Flags media clues** ("seen here", "in action", "take a look"…) that can't play on a
+  text board. They become `*** MISSING … ***` holes rather than being borrowed from
+  another category.
+- **Dedupes** against every `rounds/*.json`: repeated answers and category names are reported.
+- **Shortens category names** to 14 characters. The machine guesses usually read
+  badly, so it writes a renames worklist for Davey to fix.
+- **Uses the show's category comments** ("Each response contains…") as the category
+  `description`.
+- **Writes bare responses** ("Pete Davidson", not "Who is Pete Davidson?"). Players
+  don't answer in question form; the response is shown on the host screen for
+  judging only. `--question-form` restores "Who/What is".
+- **Validates** the output against `docs/content-format.md`: rounds 1/2/3, 5 categories
+  each, correct value ladders, names ≤14 chars, Final Tap present. It exits 1 on a schema
+  problem.
 
-**Step 4 — Deliverables.** Produce both:
-- **Markdown audit doc** — modeled on `rounds/bar-trivia-audit-2026-08.md`: per-round host script (one read-aloud intro line per category for board reveal, plus a preamble for any gimmick category), tables of value/clue/correct response, host judging notes, audit notes, and fact-check source links.
-- **Import JSON** — exact `content-format.md` schema, validated by parsing it (e.g. `python3 -c "import json; json.load(open(...))"`), rounds 1/2/3 all present, values in correct order (100s, 200s, 300s ladders respectively).
+## Workflow
 
-Save both into `rounds/` named `M-D-YY-<slug>.md/.json`. Keep the markdown and JSON in sync at all times.
+Name the round `M-D-YY-<slug>` (e.g. `10-8-26-celeb`) and keep the output **and its
+three sidecar files** together in `rounds/` so the board can be regenerated at any time:
 
-**Step 5 — Edit loop.** Davey audits and requests changes ("swap the 400 in FLAG DAY", "that 1000 is too easy"). Apply edits to BOTH the markdown and JSON so they never drift. The JSON in `rounds/` is always the current truth.
+```
+rounds/10-8-26-celeb.json           ← import this
+rounds/10-8-26-celeb.md             ← host audit doc
+rounds/10-8-26-celeb.renames.json   ← {original category: board name}
+rounds/10-8-26-celeb.swaps.json     ← categories pulled from other games
+rounds/10-8-26-celeb.tweaks.json    ← descriptions + replacement clues
+```
 
-Final Tap guidance: straight trivia beats deduction puzzles — aim for a know-it-or-gamble question where some teams know it cold and the rest can wager on instinct (e.g. "the Quarrymen became this band"). Deduction-style finals are fine occasionally but never two weeks running, and never one that feels like a repeat of an earlier gimmick.
+**1. Pick a game.**
 
-## Cadence
+```
+python scripts/import_celebrity_game.py --list
+```
 
-This runs weekly. If asked to automate the kickoff, create a scheduled task that starts Step 1 and delivers the category menu before trivia night.
+This lists every primetime game, sorted cleanest first, with counts of holes, repeat
+answers and schema issues. A "clean" game needs no clue writing. Default to the
+cleanest game not yet used (check `rounds/*-celeb.*` and the audit docs' source
+line) and tell Davey which one and why. Let him pick otherwise.
+
+**2. First build.**
+
+```
+python scripts/import_celebrity_game.py --game N --md --out rounds/M-D-YY-celeb.json
+```
+
+Read the printed report to Davey: what got cut, auto-shortened names, holes, repeats.
+
+**3. Fix category names.** Edit the generated `.renames.json` values. Each must be 14 characters
+or fewer, readable on a phone tap handle, and keep the gimmick obvious (`"N-I-A-L" AIN'T A RIVER
+IN EGYPT` → `N-I-A-L Words`). Re-run with `--renames`. Propose names and let
+Davey veto them.
+
+**4. Review the board with Davey.** Go round by round. Show each category's five clues
+and responses. Davey discards whatever he doesn't like, at two levels:
+
+- **Whole category** → swap in a complete category from another game at the same
+  value band:
+  ```
+  python scripts/import_celebrity_game.py --game N --candidates 2 --count 25
+  ```
+  This lists complete, media-free, non-repeating categories for that round. Offer 3–5 that
+  fit the board's mix. Record his pick in `.swaps.json`:
+  ```json
+  [{"round": 2, "replace": "Bacon Degrees", "from_date": "2025-04-16",
+    "category": "PATENTS", "name": "Patents"}]
+  ```
+  `replace` is the current board name, and `category` is the source name exactly as listed.
+
+- **Single clue** (weak, dated, too obscure, or a hole) → Claude writes a replacement
+  **in the same category's context**. It must match the category's gimmick, sit at roughly the
+  same difficulty as the slot (harder as value rises), and avoid duplicating another
+  answer on the board. Record it in `.tweaks.json`:
+  ```json
+  {"clues": [{"round": 2, "category": "Nature", "point_value": 600,
+              "answer": "Native to Carolina bogs, this plant snaps shut when its trigger hairs are touched twice.",
+              "correct_question": "a Venus flytrap",
+              "why": "original was a video clue"}]}
+  ```
+  `category` is the board name *after* renames and swaps.
+
+**5. Descriptions.** Every category, Final Tap included, gets a short read-aloud line in
+`.tweaks.json` → `"descriptions": {"Board Name": "…"}`. Gimmick categories must explain
+the gimmick ("Every answer contains the letters N, I, A, L in that order"). The host
+reads these at the round-start reveal. They show on the host screen only.
+
+**6. Rebuild and hand off.**
+
+```
+python scripts/import_celebrity_game.py --game N --md --out rounds/M-D-YY-celeb.json \
+  --renames rounds/M-D-YY-celeb.renames.json \
+  --swaps rounds/M-D-YY-celeb.swaps.json \
+  --tweaks rounds/M-D-YY-celeb.tweaks.json
+```
+
+It must end with `Schema OK` and no `!! HOLES`. Edits always go into the sidecar files
+and are followed by a re-run; never hand-edit the output JSON, or the next regenerate will
+wipe the edit. Davey imports the JSON from the host lobby.
+
+## Rules for clues Claude writes
+
+These apply only to replacements and hole-fills. Aired clues are taken as-is.
+
+1. **Jeopardy format.** It's a declarative clue that must not contain or telegraph the response.
+2. **≤150 characters**, aim for 100–130. It gets read aloud.
+3. **Fact-check it** against a real source and give Davey the link. The audit doc
+   states that aired clues weren't re-verified and rewrites are on us.
+4. **Recognizable answers.** A bar crowd must have heard of the answer. Hard means
+   hard to recall, never "who?".
+5. **Fit the column.** Match the category's gimmick, tone and the slot's value, and keep it
+   in the voice of the surrounding aired clues so it doesn't stick out as AI-written.
+
+## Checks before handing off
+
+- The report's **"Check the response form"** list in the `.md` only matters with
+  `--question-form`. With bare answers, skip it.
+- **Repeat answers** in the report: swap or replace the clue unless Davey okays the repeat.
+- Category names are unique on the board and none are repeats of recent weeks.
+- Final Tap: the aired Final Jeopardy is used as-is. `.tweaks.json` can set its
+  description but **cannot replace its clue** (clue overrides only target rounds 1–3).
+  If Davey rejects the final, tell him the importer needs a small change before writing a
+  replacement. Don't hand-edit the JSON.

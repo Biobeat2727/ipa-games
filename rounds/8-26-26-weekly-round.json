@@ -1,0 +1,329 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "categories": [
+        {
+          "name": "One Star",
+          "description": "Real one-star reviews left by real visitors to America's national parks. Name the park they hated.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "An unimpressed visitor to this park wrote: \"Save yourself some money, boil some water at home.\"",
+              "correct_question": "What is Yellowstone?"
+            },
+            {
+              "point_value": 200,
+              "answer": "A bored visitor to this Oregon park wrote: \"Ok yes the water is very blue. And then also the water is quite blue, not to mention that the water is very blue.\"",
+              "correct_question": "What is Crater Lake?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Hottest, lowest, and driest park in the country — and one reviewer called it the ugliest place they'd ever seen.",
+              "correct_question": "What is Death Valley?"
+            },
+            {
+              "point_value": 400,
+              "answer": "A disappointed Utah tourist griped that this park \"looks nothing like the license plate.\"",
+              "correct_question": "What is Arches?"
+            },
+            {
+              "point_value": 500,
+              "answer": "This Southern California park drew the review: \"The only thing to do here is walk around the desert.\"",
+              "correct_question": "What is Joshua Tree?"
+            }
+          ]
+        },
+        {
+          "name": "World Records",
+          "description": "Record-breakers from the Guinness books — name the holder, human or otherwise.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Guinness crowns this spotted big cat the fastest mammal on land over short distances, hitting speeds around 60 mph",
+              "correct_question": "What is a cheetah?"
+            },
+            {
+              "point_value": 200,
+              "answer": "The tallest man ever recorded, this Illinois \"Gentle Giant\" measured 8 feet 11.1 inches in 1940 — a record Guinness says may never be broken",
+              "correct_question": "Who is Robert Wadlow?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Guinness credits this deep-diving toothed whale with the loudest animal sound — clicks measured at about 230 decibels, louder than a rocket launch",
+              "correct_question": "What is the sperm whale?"
+            },
+            {
+              "point_value": 400,
+              "answer": "With over 300 million copies sold on everything from PCs to phones, Guinness lists this blocky building-and-survival game as the best-selling video game of all time",
+              "correct_question": "What is Minecraft?"
+            },
+            {
+              "point_value": 500,
+              "answer": "In 2025 this synth-pop smash by The Weeknd became the first track ever to reach five billion Spotify streams — the most-streamed song in history",
+              "correct_question": "What is \"Blinding Lights\"?"
+            }
+          ]
+        },
+        {
+          "name": "Candy Aisle",
+          "description": "Checkout-line impulse buys and Halloween haul legends. Every answer is a candy brand or the story behind one.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Since 1994, these lens-shaped fruit chews have urged you to \"Taste the Rainbow.\"",
+              "correct_question": "What are Skittles?"
+            },
+            {
+              "point_value": 200,
+              "answer": "First sold in 1941 and a WWII soldier ration, this candy-coated chocolate famously \"melts in your mouth, not in your hand.\"",
+              "correct_question": "What are M&M's?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Candy maker Frank Mars gave this nougat, caramel and peanut bar its name in 1930 in honor of his family's beloved horse.",
+              "correct_question": "What is Snickers?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Invented in Vienna in 1927 as a peppermint aimed at adult smokers trying to quit, this candy is now far more famous for the character-headed dispensers it comes in.",
+              "correct_question": "What is PEZ?"
+            },
+            {
+              "point_value": 500,
+              "answer": "This confectioner founded in Bonn in 1920 introduced the world to the gummy bear; its three-syllable name is an abbreviation of its founder's full name plus its home city.",
+              "correct_question": "What is Haribo?"
+            }
+          ]
+        },
+        {
+          "name": "Toon Town",
+          "description": "Small-screen animation, Saturday mornings through late night. Answers can be shows, characters, or the voices behind them.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "Debuting in 1969, this cowardly, snack-loving Great Dane rides in the Mystery Machine solving spooky cases with Shaggy and the gang.",
+              "correct_question": "Who is Scooby-Doo?"
+            },
+            {
+              "point_value": 200,
+              "answer": "This carrot-chomping Warner Bros. star has been coolly greeting his enemies with \"Eh, what's up, Doc?\" since 1940.",
+              "correct_question": "Who is Bugs Bunny?"
+            },
+            {
+              "point_value": 300,
+              "answer": "Mike Judge co-created this Fox series and voices its star, a strait-laced propane salesman named Hank living in Arlen, Texas.",
+              "correct_question": "What is King of the Hill?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Dubbed \"The Man of a Thousand Voices,\" this performer gave voice to Daffy Duck, Porky Pig, and Tweety; his gravestone reads \"That's All Folks!\"",
+              "correct_question": "Who is Mel Blanc?"
+            },
+            {
+              "point_value": 500,
+              "answer": "Rocky the flying squirrel and Bullwinkle the moose hail from this fictional Minnesota town.",
+              "correct_question": "What is Frostbite Falls?"
+            }
+          ]
+        },
+        {
+          "name": "Myth Busters",
+          "description": "Olympus, the Nile, and the frozen North — gods, monsters, and doomsdays from world mythology.",
+          "questions": [
+            {
+              "point_value": 100,
+              "answer": "In Greek mythology, this king of the Olympian gods rules the sky and hurls thunderbolts from his mountaintop throne.",
+              "correct_question": "Who is Zeus?"
+            },
+            {
+              "point_value": 200,
+              "answer": "Perseus lopped off the head of this Gorgon, whose snaky hairdo and stony gaze made eye contact a bad idea.",
+              "correct_question": "Who is Medusa?"
+            },
+            {
+              "point_value": 300,
+              "answer": "This jackal-headed Egyptian god presided over embalming and guided the dead — you'll spot his black canine face all over tomb walls.",
+              "correct_question": "Who is Anubis?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Odin, Thor, and Loki all die in this cataclysmic final battle of Norse mythology, after which the world burns and is reborn.",
+              "correct_question": "What is Ragnarök?"
+            },
+            {
+              "point_value": 500,
+              "answer": "For the fare of a single coin — often placed in the mouth of the dead — this grim ferryman poled souls across the River Styx into the underworld.",
+              "correct_question": "Who is Charon?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "categories": [
+        {
+          "name": "Hidden Words",
+          "description": "Every answer is a word with a smaller word hiding inside it, letters in a row. The clue defines both, and you must write BOTH words to score.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Grow out this facial hair and you're also harboring a large hibernating mammal.",
+              "correct_question": "What are beard + bear?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Launch this surprise attack from concealment and a big city vehicle full of commuters rolls right out of it.",
+              "correct_question": "What are ambush + bus?"
+            },
+            {
+              "point_value": 600,
+              "answer": "To fall straight down at high speed — with a purple stone fruit tucked up front.",
+              "correct_question": "What are plummet + plum?"
+            },
+            {
+              "point_value": 800,
+              "answer": "This eyelash-darkening cosmetic conceals the permanent mark a healed wound leaves behind.",
+              "correct_question": "What are mascara + scar?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "This criminal charge for a killing without premeditation somehow ends in eight letters of pure comedy.",
+              "correct_question": "What are manslaughter + laughter?"
+            }
+          ]
+        },
+        {
+          "name": "Broadway Bound",
+          "description": "From the Great White Way to your barstool — shows, songs, and record-breakers from musical theater.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "Lin-Manuel Miranda spent his vacation reading a biography of the \"ten-dollar Founding Father,\" then turned it into 2015's biggest Broadway smash.",
+              "correct_question": "What is Hamilton?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Defying gravity at the Gershwin Theatre since 2003, this musical tells the story of green-skinned Elphaba's college days, long before a certain Kansas farm girl dropped in.",
+              "correct_question": "What is Wicked?"
+            },
+            {
+              "point_value": 600,
+              "answer": "After 13,981 performances of a masked man haunting the Paris stage, this Andrew Lloyd Webber juggernaut ended its run in April 2023 as the longest-running Broadway show ever.",
+              "correct_question": "What is The Phantom of the Opera?"
+            },
+            {
+              "point_value": 800,
+              "answer": "This composer of Rent never saw his show become a phenomenon — he died suddenly at 35, hours before its first Off-Broadway preview in 1996; the show later won the Pulitzer Prize for Drama.",
+              "correct_question": "Who is Jonathan Larson?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "At the 2001 Tonys, this Mel Brooks musical about two schemers trying to stage a guaranteed flop walked off with a still-unbroken record of 12 awards.",
+              "correct_question": "What is The Producers?"
+            }
+          ]
+        },
+        {
+          "name": "Game of Phones",
+          "description": "Devices, dot-coms, and famous firsts from tech history. Drink every time you feel old.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "At Macworld 2007, Steve Jobs teased \"three revolutionary products\" — a widescreen music player, a mobile handset, and an internet communicator — then revealed they were all this single device.",
+              "correct_question": "What is the iPhone?"
+            },
+            {
+              "point_value": 400,
+              "answer": "This search giant's name began as an accidental misspelling of the mathematical term for a 1 followed by 100 zeros.",
+              "correct_question": "What is Google?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Before it put a phone in every pocket of the '90s, this Finnish company spent its early decades making paper, having started as a pulp mill in 1865.",
+              "correct_question": "What is Nokia?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Tom was automatically your first friend on this pioneering social network, where ranking your \"Top 8\" could end real friendships in 2006.",
+              "correct_question": "What is MySpace?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "eBay's first-ever sale, in 1995, was a broken one of these handheld gadgets — beloved by cat owners and conference speakers — bought deliberately by a collector for $14.83.",
+              "correct_question": "What is a laser pointer?"
+            }
+          ]
+        },
+        {
+          "name": "Uncorked",
+          "description": "Pour yourselves something confident. It's all wine: grapes, regions, and famous wine moments on screen.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "In a famous 2004 movie scene, wine snob Miles threatens to leave a double date if anyone orders this varietal, snarling that he is \"not drinking any\" of it.",
+              "correct_question": "What is Merlot?"
+            },
+            {
+              "point_value": 400,
+              "answer": "The crisp, steely white wines of Chablis in northern Burgundy must be made 100% from this single grape variety.",
+              "correct_question": "What is Chardonnay?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Now Argentina's signature red, this grape actually originated in southwest France, where it's still the backbone of the \"black wines\" of Cahors.",
+              "correct_question": "What is Malbec?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Fortified with grape spirit and aged in Portugal's Douro Valley, this sweet after-dinner wine takes its name from the coastal city it was traditionally shipped from.",
+              "correct_question": "What is Port?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Long considered California's own signature red, DNA testing revealed this bold, jammy grape is genetically identical to Italy's Primitivo.",
+              "correct_question": "What is Zinfandel?"
+            }
+          ]
+        },
+        {
+          "name": "Game Night",
+          "description": "Dust off the closet shelf. Every answer comes from the world of classic board and card games.",
+          "questions": [
+            {
+              "point_value": 200,
+              "answer": "In standard chess it's the only piece allowed to leap over other pieces on its way to a square.",
+              "correct_question": "What is the knight?"
+            },
+            {
+              "point_value": 400,
+              "answer": "Boardwalk, Marvin Gardens, and Ventnor Avenue on the classic Monopoly board are drawn from real locations in and around this New Jersey resort city.",
+              "correct_question": "What is Atlantic City?"
+            },
+            {
+              "point_value": 600,
+              "answer": "Steady hands only: touching the metal edges in this Milton Bradley classic sets off a buzzer while you extract \"Butterflies in the Stomach\" from red-nosed patient Cavity Sam.",
+              "correct_question": "What is Operation?"
+            },
+            {
+              "point_value": 800,
+              "answer": "Invented by an out-of-work architect during the Great Depression and first sold as \"Criss-Crosswords,\" this tile game awards 10 points each for the letters Q and Z.",
+              "correct_question": "What is Scrabble?"
+            },
+            {
+              "point_value": 1000,
+              "answer": "Critics denounced it as \"sex in a box\" when it hit shelves in 1966 — then this party game exploded after Johnny Carson played it on The Tonight Show with actress Eva Gabor.",
+              "correct_question": "What is Twister?"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "final_tap": {
+    "category": "Name That Band",
+    "answer": "Before settling on the name that made them legends, this group gigged around their hometown as the Quarrymen and, briefly, as Johnny and the Moondogs.",
+    "correct_question": "Who are The Beatles?"
+  }
+}
