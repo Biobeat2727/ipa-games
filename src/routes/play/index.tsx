@@ -1,4 +1,5 @@
 import CoasterWelcome from '../../components/CoasterWelcome'
+import { PlayerRules, rulesStep } from '../../components/RulesGuide'
 import { placesByScore, placeLabel } from '../../lib/standings'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../../lib/supabase'
@@ -206,7 +207,7 @@ export default function PlayView() {
   // order; null = inactive → whole board shown. Self-heals: cleared by the done
   // broadcast, any round change, AND any question preview/activation — so a
   // phone that missed `done` can never stay gated once play actually starts.
-  const [showingRules, setShowingRules] = useState(false)
+  const [guideStep, setGuideStep] = useState(-1)
   const [catRevealIds, setCatRevealIds] = useState<string[] | null>(null)
   // Round start / load: headers stay hidden until the host says whether there's
   // an intro (`category_reveal`). Without this the board flashed fully revealed
@@ -423,12 +424,14 @@ export default function PlayView() {
     })))
   }, [])
 
-  const settleRevealVerdict = useCallback((ids: string[] | null) => {
+  const settleRevealVerdict = useCallback((ids: string[] | null, step = -1) => {
+    setGuideStep(step)
     if (revealVerdictTimerRef.current) { clearTimeout(revealVerdictTimerRef.current); revealVerdictTimerRef.current = null }
     setRevealVerdictPending(false)
     setCatRevealIds(ids)
   }, [])
   const awaitRevealVerdict = useCallback((roomId: string) => {
+    setGuideStep(-1)
     setCatRevealIds([])
     setRevealVerdictPending(true)
     if (revealVerdictTimerRef.current) clearTimeout(revealVerdictTimerRef.current)
@@ -1308,8 +1311,7 @@ export default function PlayView() {
     })
     ch.subscribe('category_reveal', ({ data }) => {
       const { revealed_ids, done } = data as { round: number; revealed_ids: string[]; done?: boolean }
-      setShowingRules(!done && data?.guideStep >= 0)
-      settleRevealVerdict(done ? null : revealed_ids)
+      settleRevealVerdict(done ? null : revealed_ids, rulesStep(data))
     })
     ch.subscribe('round_intermission', ({ data }) => {
       // Post-game map broadcasts are for the projector, not a phone navigation command.
@@ -3221,6 +3223,12 @@ export default function PlayView() {
     )
   }
 
+  // Only replace the unopened first board. A preview or clue always takes priority.
+  if (guideStep >= 0 && catRevealIds?.length === 0 && statusToRound(room?.status) === FIRST_ROUND &&
+      !activeQuestion && !previewInfo && !room?.current_question_id && !room?.pending_question_id) {
+    return <PlayerRules step={guideStep} />
+  }
+
   if (!activeQuestion) {
     const previewIsDt = previewInfo?.doubleTapWager !== undefined
     const pointValues = [...new Set(
@@ -3261,7 +3269,7 @@ export default function PlayView() {
           ) : catRevealIds != null ? (
             // During the intros nobody can pick — don't flash "Your pick!" over
             // a board of disabled glasses
-            <p className="text-amber-300 font-black text-lg">{showingRules ? 'How to play — eyes on the big screen!' : 'Category reveal · Watch the big screen'}</p>
+            <p className="text-amber-300 font-black text-lg">Category reveal · Watch the big screen</p>
           ) : isMyTurnNow ? (
             <p className="ti-stage-heading text-yellow-400 text-2xl">
               {selectionClaiming ? 'Locking your pick…' : room?.pending_question_id ? 'Pick locked!' : 'Your pick!'}

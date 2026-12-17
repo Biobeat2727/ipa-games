@@ -1,5 +1,5 @@
 import { placesByScore, placeLabel } from '../../lib/standings'
-import { cues } from '../../components/RulesGuide'
+import { cues, PlayerRules, rulesStep } from '../../components/RulesGuide'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { cheersMembers } from '../../lib/cheers'
@@ -483,8 +483,7 @@ export default function ProjectorView() {
     })
     ch.subscribe('category_reveal', ({ data }) => {
       const { revealed_ids, done } = data as { round: number; revealed_ids: string[]; done?: boolean }
-      const step = data?.guideStep
-      setGuideStep(!done && data.round === FIRST_ROUND && Number.isInteger(step) && step >= 0 && step < cues.length ? step : -1)
+      setGuideStep(rulesStep(data))
       settleRevealVerdict(done ? null : revealed_ids)
     })
     ch.subscribe('round_intermission', ({ data }) => {
@@ -1216,19 +1215,7 @@ export default function ProjectorView() {
   const cue = cues[guideStep]
   if (cue && statusToRound(room.status) === FIRST_ROUND && catRevealIds?.length === 0 &&
       !activeQuestion && !room.current_question_id && !room.pending_question_id) {
-    return (
-      <div className="h-screen bar-bg text-white flex flex-col items-center justify-center text-center px-[6vw]">
-        <div aria-live="polite" className="relative z-10">
-          <p className="text-amber-300 font-bold tracking-widest uppercase" style={{ fontSize: 'min(2vw, 4vh)' }}>
-            How to play · {guideStep + 1} / {cues.length}
-          </p>
-          <h1 className="ti-stage-heading leading-tight text-amber-100 my-[4vh]" style={{ fontSize: 'min(6vw, 12vh)' }}>
-            {cue.title}
-          </h1>
-          <p className="text-amber-50 font-bold max-w-[26ch] mx-auto" style={{ fontSize: 'min(4vw, 7vh)' }}>{cue.line}</p>
-        </div>
-      </div>
-    )
+    return <PlayerRules step={guideStep} projector />
   }
 
   // Category grid (no active question)

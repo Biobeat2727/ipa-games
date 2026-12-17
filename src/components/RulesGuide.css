@@ -1,0 +1,57 @@
+.rg {
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  padding:clamp(16px,4svh,40px) 5vw;
+  text-align:center;
+  color:var(--paper);
+  font-size:clamp(16px,min(4.8vw,2.6svh),22px);
+}
+.rg-layout { width:min(100%,22em); display:grid; gap:1.5em; align-items:center }
+.rg-brand { margin:0 auto 1.35em; width:5.7em; height:auto }
+.rg .ti-label, .rg-caption { display:block; font:800 .75em/1.3 system-ui; letter-spacing:.12em; text-transform:uppercase }
+.rg-progress { width:11em; margin:.5em auto 1.1em; display:flex; gap:.25em }
+.rg-progress span { height:.25em; border-radius:2em; flex:1 }
+.rg h1 { font-size:1.9em; line-height:1.06; text-wrap:balance }
+.rg-line { font-size:1.08em; font-weight:550; line-height:1.38; margin-top:.65em; text-wrap:pretty }
+.rg-demo { min-width:0; pointer-events:none; user-select:none }
+.rg-caption { display:flex; align-items:center; gap:1em; color:var(--shade); margin-bottom:.75em }
+.rg-caption::before, .rg-caption::after { content:''; flex:1; height:1px; background:var(--seam) }
+.rg-panel {
+  display:flex; flex-direction:column; justify-content:center; gap:.65em;
+  background-color:var(--panel); border:1px solid var(--seam);
+  border-radius:1.1em; padding:1em; min-height:12.75em;
+}
+.rg-choice { display:flex; align-items:center; gap:.7em; padding:.5em; font:900 1.18em/1.12 var(--display); text-align:left; border:1px solid var(--seam); border-radius:.7em; background:#160f0b88 }
+.rg-choice .ti-medal { --seal-size:2.45em }
+.rg-choice .ti-label { font-size:.57em; margin-bottom:.28em }
+.rg-clue { display:flex; flex-direction:column; justify-content:center; gap:.5em; flex:1 }
+.rg-clue b { line-height:1.2; font-size:1.18em; text-wrap:balance }
+.rg-clue .ti-stage-heading { font-size:1.4em }
+.rg-clue strong,.rg-result strong { color:var(--honey); font:bold 1.2em/1.1 ui-monospace,monospace }
+.rg .ti-buzzer { display:grid; place-items:center; min-height:2.6em; font-size:1.5em; border-radius:.55em; touch-action:auto }
+.rg .ti-buzzer::before { inset:6px; border-radius:.4em }
+.rg .ti-live::before { inset:0 0 10px; border-radius:inherit; outline-offset:-7px }
+.rg-clock,.rg-result { display:flex; align-items:center; justify-content:space-between; font-weight:850 }
+.rg-clock { color:var(--honey) }
+.rg-clock b { color:var(--paper); font-size:1.4em }
+.rg-track { background:var(--honey); border-radius:.25em; height:.28em; margin-top:-.5em }
+.rg-answer,.rg-send,.rg-result { background-color:#ffffff09; border:1px solid var(--seam); border-radius:.65em; padding:.7em }
+.rg-answer { text-align:left; border-color:var(--honey); font-weight:500 }
+.rg-answer span { border-right:2px solid var(--honey); margin-left:2px }
+.rg .rg-send { background:var(--honey); font-weight:900 }
+.rg-result.text-green-400 strong,.rg-result.text-red-400 strong,.rg-out strong { color:inherit }
+.rg-out { color:var(--shade) }
+.rg-double { color:var(--honey); font-size:1.88em; line-height:1.2; font-weight:950; letter-spacing:-.03em }
+@media(max-height:660px) {
+  .rg:not(.rg-wide) .rg-brand { display:none }
+  .rg-layout { gap:1em }
+  .rg:not(.rg-wide) h1 { font-size:1.65em }
+}
+.rg-wide { min-height:100vh; font-size:min(2.32vw,3.9vh); text-align:left; padding:4vh 5vw }
+.rg-wide .rg-layout { width:100%; grid-template-columns:minmax(0,1fr) 45%; gap:5vw }
+.rg-wide .rg-brand { margin:0 0 1.1em; width:5em }
+.rg-wide .rg-progress { margin-left:0 }
+.rg-wide h1 { font-size:2.16em }
+.rg-wide .rg-line { font-size:1.18em }
+.rg-wide .rg-demo { text-align:center }

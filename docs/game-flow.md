@@ -80,7 +80,7 @@ calculation, Double Tap floors — comes from `src/lib/rounds.ts` (`REGULAR_ROUN
 `supabase/add_round_three_2_game_logic.sql`.
 
 ## Round Phase (Rounds 1, 2 & 3)
-- **Optional rules** — After Start Game, use Show rules on projector before revealing the first Round 1 category. End rules returns to the unopened board. Without category descriptions, use To the board to release the first round. See [the walkthrough](thursday-playthrough.md).
+- **Optional rules** — After Start Game, use **Show rules on projector and phones** before revealing the first Round 1 category. Next and Back change the public slide on both displays. End rules returns to the unopened board. Without category descriptions, use To the board to release the first round. See [the walkthrough](thursday-playthrough.md).
 - **Optional category intros first**: when the round's categories have `description`
   text, the host's right panel auto-opens a step-through intro at round start —
   each click broadcasts `category_reveal` and pops the next category name onto the

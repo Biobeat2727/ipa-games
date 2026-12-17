@@ -12,6 +12,9 @@
 | `game` | All in-game states below |
 
 ### In-game player states
+
+**How to play** — Before the first category, joined phones follow the host’s slide on the projector. Seven slides pair a spoken host script with public examples of team selection, the gray WAIT state, the red buzzer, answer entry, scoring, Double Tap and Final Tap. The examples have no interactive controls and never send game events. Presenter notes and controls stay on the host. Rejoining requests the current slide. Ending the guide restores the board.
+
 0. **Round splash** — full-screen `ROUND 2` / `ROUND 3` + tagline for ~2.6s when a
    later round opens (text from `roundDefinition(n).splash` in `src/lib/rounds.ts`)
 0b. **Round intermission** — score-history map after each of Rounds 1, 2, 3 (eyebrow
