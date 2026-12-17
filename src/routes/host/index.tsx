@@ -12,6 +12,7 @@ import Game from './Game'
 import MailingListExport from '../../components/MailingListExport'
 import TeamManagePanel from '../../components/TeamManagePanel'
 import BlockedList from '../../components/BlockedList'
+import Wordmark from '../../components/Wordmark'
 import { useEmptyTeamSweep } from '../../lib/useEmptyTeamSweep'
 
 type Phase = 'checking' | 'sign_in' | 'access_denied' | 'no_room' | 'creating' | 'lobby' | 'game' | 'error'
@@ -398,7 +399,7 @@ export default function HostView() {
 
   if (phase === 'checking') {
     return (
-      <div className="min-h-screen bg-gray-950 text-white flex items-center justify-center">
+      <div className="ti-host min-h-screen text-white flex items-center justify-center">
         <p className="text-gray-400 text-lg animate-pulse">Checking for active room…</p>
       </div>
     )
@@ -406,11 +407,11 @@ export default function HostView() {
 
   if (phase === 'sign_in') {
     return (
-      <div className="min-h-screen bg-gray-950 text-white flex items-center justify-center p-6">
-        <form onSubmit={handleSignIn} className="w-full max-w-sm bg-gray-900 rounded-2xl p-6 space-y-5">
+      <div className="ti-host min-h-screen text-white flex items-center justify-center p-6">
+        <form onSubmit={handleSignIn} className="w-full max-w-sm ti-panel space-y-5">
           <div>
-            <h1 className="text-3xl font-black text-yellow-400">Tapped In!</h1>
-            <p className="text-gray-400 text-sm mt-1">Host sign in</p>
+            <h1><Wordmark className="mx-auto h-24" /></h1>
+            <p className="text-center ti-title mt-4">Host sign in</p>
           </div>
           <div>
             <label htmlFor="host-email" className="block text-sm font-semibold text-gray-300 mb-2">Email</label>
@@ -451,7 +452,7 @@ export default function HostView() {
 
   if (phase === 'access_denied') {
     return (
-      <div className="min-h-screen bg-gray-950 text-white flex flex-col items-center justify-center gap-4 p-6 text-center">
+      <div className="ti-host min-h-screen text-white flex flex-col items-center justify-center gap-4 p-6 text-center">
         <h1 className="text-2xl font-black text-yellow-400">Host access not enabled</h1>
         <p className="max-w-md text-gray-400">This account is signed in, but it has not been approved to host games.</p>
         <button onClick={() => void handleSignOut()} className="text-yellow-400 underline">Sign in with another account</button>
@@ -461,7 +462,7 @@ export default function HostView() {
 
   if (phase === 'creating') {
     return (
-      <div className="min-h-screen bg-gray-950 text-white flex items-center justify-center">
+      <div className="ti-host min-h-screen text-white flex items-center justify-center">
         <p className="text-gray-400 text-lg animate-pulse">Setting up room…</p>
       </div>
     )
@@ -469,7 +470,7 @@ export default function HostView() {
 
   if (phase === 'error') {
     return (
-      <div className="min-h-screen bg-gray-950 text-white flex flex-col items-center justify-center gap-4">
+      <div className="ti-host min-h-screen text-white flex flex-col items-center justify-center gap-4">
         <p className="text-red-400">{error}</p>
         <button onClick={() => void handleSignOut()} className="text-yellow-400 underline text-sm">Return to sign in</button>
       </div>
@@ -478,9 +479,9 @@ export default function HostView() {
 
   if (phase === 'no_room') {
     return (
-      <div className="min-h-screen bg-gray-950 text-white flex flex-col items-center justify-center gap-6">
-        <h1 className="text-3xl font-black text-yellow-400">Tapped In!</h1>
-        <p className="text-gray-500 text-sm">No active lobby found for today.</p>
+      <div className="ti-host min-h-screen text-white flex flex-col items-center justify-center gap-6">
+        <h1><Wordmark className="h-[132px]" /></h1>
+        <p className="ti-title text-center">Ready to host?</p>
         <button
           onClick={handleCreateRoom}
           className="px-10 py-4 rounded-2xl text-xl font-black bg-yellow-400 text-gray-950"
@@ -505,13 +506,15 @@ export default function HostView() {
   const canStart = teams.length >= 2 && !!summary && roundsMissing.length === 0
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white p-6">
+    <div className="ti-host min-h-screen text-white px-4 py-6">
       <div className="max-w-xl mx-auto">
 
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="ti-host-top flex items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-white">Tapped In! — Host</h1>
+            <h1 className="flex items-center gap-4 mb-2 text-xl font-bold text-white">
+              <Wordmark className="h-12" /> Host lobby
+            </h1>
             <p className="text-gray-400 text-sm mt-0.5">
               Players join at <span className="text-white font-medium">tappedin.lol</span>
             </p>
@@ -520,7 +523,7 @@ export default function HostView() {
         </div>
 
         {/* Content */}
-        <div className="bg-gray-900 rounded-2xl p-5 mb-4">
+        <div className="ti-panel mb-4">
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold text-gray-300">
               {summary
@@ -533,7 +536,7 @@ export default function HostView() {
             </p>
             <button
               onClick={() => { setShowImport(v => !v); setImportError('') }}
-              className="text-xs text-yellow-400 hover:text-yellow-300 transition-colors ml-4 shrink-0"
+              className="ti-import text-sm text-yellow-400 hover:text-yellow-300 transition-colors ml-2 shrink-0"
             >
               {showImport ? 'Cancel' : summary ? 'Replace' : 'Import JSON'}
             </button>
@@ -546,7 +549,7 @@ export default function HostView() {
                 onChange={e => setJsonInput(e.target.value)}
                 placeholder="Paste your content JSON here…"
                 rows={8}
-                className="w-full bg-gray-800 text-gray-200 text-xs font-mono rounded-xl p-3 outline-none focus:ring-2 focus:ring-yellow-400 resize-none"
+                className="w-full bg-gray-800 text-gray-200 text-base font-mono rounded-xl p-3 outline-none focus:ring-2 focus:ring-yellow-400 resize-none"
               />
               {importError && <p className="text-red-400 text-xs">{importError}</p>}
               <button
@@ -561,9 +564,9 @@ export default function HostView() {
         </div>
 
         {/* Teams */}
-        <div className="bg-gray-900 rounded-2xl p-6 mb-6">
+        <div className="ti-panel mb-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-semibold text-gray-300">Teams</h2>
+            <h2 className="font-semibold">Teams</h2>
             <span className="text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded-full">
               {teams.length} joined
             </span>

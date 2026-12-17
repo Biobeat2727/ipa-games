@@ -1,0 +1,234 @@
+/* Shared Tapped In palette. Keep state colors (ready, correct, error) independent. */
+:root {
+  --honey: #f9ad36;
+  --paper: #fff1d9;
+  --shade: #c9bbaf;
+  --ink: #110e0c;
+  --panel: #211b18;
+  --seam: #514338;
+  --display: Georgia, 'Noto Serif', serif;
+  --stage: radial-gradient(ellipse 96% 440px at 28% 0%, #43281780, transparent), var(--ink);
+}
+@theme inline {
+  --font-sans: system-ui, sans-serif;
+  --font-display: var(--display);
+  --color-gray-950: var(--ink);
+  --color-gray-900: var(--panel);
+  --color-gray-800: #302822;
+  --color-gray-700: var(--seam);
+  --color-gray-600: #79695d;
+  --color-gray-500: #b7a99b;
+  --color-gray-400: var(--shade);
+  --color-gray-300: #dfd2c4;
+  --color-gray-200: #f2e5d5;
+  --color-yellow-400: var(--honey);
+  --color-yellow-300: #ffca72;
+  --color-yellow-500: #eb9d29;
+  --color-amber-400: var(--honey);
+  --color-amber-300: #ffca72;
+  --color-amber-100: var(--paper);
+  --color-amber-950: #382012;
+  --text-xs: .875rem;
+  --text-xs--line-height: 1.3;
+  --text-sm: .9375rem;
+  --text-sm--line-height: 1.38;
+}
+
+@layer base {
+  body { font-family:system-ui,sans-serif; color:var(--paper) }
+  button:not(:disabled), select { cursor:pointer }
+  :focus-visible { outline:3px solid var(--paper); outline-offset:3px }
+  input:not([type=checkbox]), textarea { caret-color:var(--honey) }
+}
+@layer components {
+  .ti-title {
+    font-family:var(--display);
+    font-weight:900;
+    line-height:1.1;
+    letter-spacing:-.026em;
+    color:var(--paper);
+    overflow-wrap:anywhere;
+  }
+  .ti-label {
+    text-transform:uppercase;
+    font-size:.85rem;
+    font-weight:800;
+    letter-spacing:.115em;
+    color:var(--honey);
+  }
+  .ti-medal {
+    position:relative;
+    display:grid;
+    flex:none;
+    place-items:center;
+    width:var(--seal-size,3.5rem);
+    aspect-ratio:1;
+    color:var(--honey);
+    transform:rotate(-6deg);
+  }
+  .ti-medal > svg { width:100%; height:100%; display:block }
+  .ti-medal > span {
+    position:absolute;
+    color:#382012;
+    font:900 calc(var(--seal-size,3.5rem)*.49)/1 var(--display);
+    text-align:center;
+    transform:rotate(6deg);
+  }
+  .ti-choice {
+    display:flex; gap:1rem; align-items:center;
+    padding:clamp(.9rem,2.8svh,1.5rem) 1rem;
+    width:100%; text-align:left;
+    border:1px solid var(--seam);
+    border-radius:16px;
+    background:var(--panel);
+    transition:background .15s,border-color .15s,transform .15s;
+  }
+  .ti-choice strong { display:block; font:900 1.5rem/1.15 var(--display); color:var(--paper); letter-spacing:-.025em }
+  .ti-choice small { display:block; font-size:1rem; line-height:1.35; margin-top:.25rem; color:var(--shade) }
+  .ti-choice::after {
+    content:""; display:block; margin-left:auto; margin-right:5px;
+    flex:none; width:10px; height:10px; border-top:2px solid var(--honey); border-right:2px solid var(--honey);
+    transform:rotate(45deg)
+  }
+  .ti-choice:active { transform:scale(.985) }
+  .ti-choice:focus-visible,.ti-choice:hover { border-color:var(--honey); background:#30251d }
+
+}
+
+@layer utilities {
+  /* Gray 600/700 still belong on borders. Text needs a lighter tone on dark panels. */
+  .text-gray-600, .text-gray-700 { color:#bcafa3 }
+  .text-white { color:var(--paper) }
+  .border-gray-800 { border-color:var(--seam) }
+  .placeholder\:text-gray-600::placeholder { color:#afa091 }
+}
+.ti-entry { padding:clamp(16px,4vw,28px); min-height:100svh }
+.ti-entry .ti-title { font-size:clamp(1.78rem,7vw,2.1rem); text-wrap:balance; margin-bottom:.65rem }
+.ti-entry h1:has(img) { margin-bottom:clamp(16px,4.8svh,42px) }
+.ti-entry h1 img { height:clamp(64px,14svh,126px) }
+.ti-entry input,.ti-host input:not([type=checkbox]),.ti-host textarea {
+  background:var(--panel); color:var(--paper);
+  border:1px solid #756456; border-radius:12px;
+}
+.ti-host input:not([type=checkbox]),.ti-host textarea { background:var(--ink) }
+.ti-entry input:focus,.ti-host input:focus,.ti-host textarea:focus { border-color:var(--honey) }
+.ti-entry button,.ti-host button { min-height:44px }
+.ti-entry .ti-medal { --seal-size:3.9rem }
+.ti-entry .ti-roster .ti-medal { --seal-size:2.4rem }
+.ti-entry .ti-roster { padding-top:0 }
+.ti-entry .ti-roster h1 { margin:0 auto 16px }
+.ti-entry .ti-roster h1 img { height:72px }
+.ti-entry .ti-roster .glass-card:hover { border-color:var(--honey) }
+.ti-entry .ti-roster .glass-card { font-size:1.05rem }
+.ti-entry .ti-wait { max-width:26rem }
+.ti-entry .ti-wait .ti-title { font-size:clamp(2rem,9vw,3rem) }
+.ti-entry input + .btn-beer { margin-top:2px }
+.ti-entry .ti-title:has(~ .ti-choice) { margin-bottom:1.55rem }
+.ti-score {
+  color:var(--paper); background:var(--panel); border:1px solid var(--seam);
+  border-radius:12px; font-variant-numeric:tabular-nums;
+}
+.ti-score p:last-child { color:var(--shade) }
+.ti-scores { background:var(--stage); color:var(--paper) }
+.ti-scores .ti-title { font-size:2rem }
+.ti-scores .ti-row { border-bottom:1px solid var(--seam) }
+.ti-scores .ti-row[aria-current] { border:1px solid #f9ad3677; border-radius:12px; color:var(--honey); background:#f9ad3617 }
+.ti-scores .ti-row > :last-child { font-weight:800; font-variant-numeric:tabular-nums }
+.ti-end-round .ti-title { font-size:clamp(1.6rem,7vw,2rem) }
+.ti-end-round .ti-medal { --seal-size:5.2rem; margin:0 auto 6px }
+.ti-end-round .ti-medal > span { font-size:1.58rem; letter-spacing:-.07em }
+.ti-host,.ti-console { background:var(--stage); color:var(--paper); font-variant-numeric:tabular-nums }
+.ti-host .ti-title { font-size:1.9rem }
+.ti-host .ti-host-top { border-bottom:1px solid var(--seam); padding-bottom:16px;margin-bottom:20px }
+.ti-host .ti-host-top h1 { font:900 clamp(1.5rem,4vw,2rem)/1.1 var(--display); letter-spacing:-.025em }
+.ti-host .ti-panel { background:var(--panel); border:1px solid var(--seam); border-radius:16px; padding:clamp(14px,3vw,22px) }
+.ti-host .ti-panel h2 { font:900 1.4rem/1.1 var(--display); color:var(--paper) }
+.ti-host .ti-panel > ul > li+li { border-top:1px solid #ffffff12; margin-top:0 }
+.ti-host .ti-panel > ul button { font-size:1rem }
+.ti-host .ti-panel > ul button[title^="Remove "] { min-width:36px }
+.ti-host .ti-import { padding:8px 14px; background:#f9ad3615; border:1px solid #f9ad3655; border-radius:12px; font-weight:700 }
+.ti-console .ti-title { font-size:1.4rem }
+.ti-console .ti-console-tools { flex-wrap:wrap; gap:8px 16px }
+.ti-console .ti-console-tools > div { flex-wrap:wrap; gap:6px 12px }
+.ti-console .ti-console-tools button { min-height:30px }
+.ti-console .ti-console-tools button:disabled { cursor:default }
+.ti-console .ti-clue-label { font:900 1.13rem/1.2 var(--display); color:var(--paper); overflow-wrap:anywhere }
+.ti-console .ti-clue-list { font-variant-numeric:tabular-nums }
+.ti-console .ti-clue-list button { font-size:.9375rem }
+.ti-console .ti-clue-list button.line-through { color:#a49487 }
+.ti-stage-heading { font-family:var(--display); letter-spacing:-.025em; font-weight:900; text-wrap:balance }
+.ti-scan { color:var(--paper); font:900 clamp(1.45rem,min(3.7vw,5.1vh),3.6rem)/1.1 var(--display); letter-spacing:-.025em }
+.ti-projector-lobby .ti-medal { --seal-size:1.35em }
+.ti-projector-lobby .ti-projector-team { border-radius:.7em; background:var(--panel) }
+.ti-projector-lobby .ti-projector-qr { background:var(--panel); border:2px solid var(--honey); border-radius:24px }
+.ti-projector-lobby .ti-address { color:var(--honey); font-weight:750 }
+@media (max-width:360px), (max-height:580px) {
+  .ti-entry .ti-choice { gap:10px; padding:14px 10px }
+  .ti-entry .ti-choice .ti-medal { --seal-size:3rem }
+  .ti-choice strong { font-size:1.32rem }
+  .ti-choice small { font-size:.94rem }
+  .ti-entry h1 img { height:64px }
+  .ti-entry .ti-title { font-size:1.65rem }
+  .ti-entry h1:has(img) { margin-bottom:14px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ti-choice { animation:slide-up-in .28s ease-out backwards }
+  .ti-choice+.ti-choice { animation-delay:.06s }
+  .ti-end-round .ti-medal { animation:ti-land .32s ease-out both }
+  @keyframes ti-land { from { opacity:0; transform:rotate(8deg) scale(1.12) } }
+}
+
+.ti-round-chart { background:#141316; border:1px solid var(--seam); border-radius:16px; padding:10px 4px }
+.ti-round-chart svg text { font-size:47px; fill:var(--shade) }
+.ti-round-chart svg line { stroke:var(--seam) }
+.ti-buzzer {
+  position:relative; width:100%; display:block; overflow:hidden;
+  min-height:clamp(150px,26vh,250px); touch-action:none; user-select:none;
+  -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
+  border-radius:24px; font:900 clamp(2.5rem,12vw,3.5rem)/1 system-ui,sans-serif;
+  letter-spacing:.025em;
+}
+.ti-buzzer::before { content:""; position:absolute; inset:10px; border-radius:17px; border:2px solid currentColor; opacity:.24; pointer-events:none }
+.ti-waiting { color:#d7d0c7; background:#403b38 }
+/* Recess the red face on press without moving the hit area or the ripple origin. */
+.ti-live {
+  isolation:isolate;
+  background:#740f17;
+  box-shadow:0 5px 0 #390d0e, 0 9px 18px #0005;
+  color:#fff9ef;
+  text-shadow:0 3px 1px #7d1019;
+  padding-bottom:10px;
+}
+.ti-live::before {
+  z-index:-1;
+  inset:0 0 10px;
+  opacity:1;
+  border:2px solid #ff6b60;
+  border-radius:inherit;
+  background:linear-gradient(180deg,#f0443c 0%,#da2029 42%,#b51020 100%);
+  box-shadow:inset 0 3px 1px #ffaca166, inset 0 -6px 8px #88081d59;
+  outline:2px solid #fff1d937;
+  outline-offset:-11px;
+}
+.ti-live:active, .ti-live:disabled { padding:6px 0 4px; text-shadow:0 1px 1px #7d1019 }
+.ti-live:active::before, .ti-live:disabled::before { transform:translateY(6px); filter:brightness(.86) }
+.ti-finish { display:grid; grid-template-rows:25vh 1fr 12vh; align-items:center; padding:2vh 3vw; gap:1.5vh; font-variant-numeric:tabular-nums }
+.ti-finish header { display:flex; align-items:center; justify-content:center; gap:2.4vw; text-align:left }
+.ti-finish .ti-medal { --seal-size:min(17vh,14vw) }
+.ti-finish .ti-medal > span { font-size:min(6vh,5vw); letter-spacing:-.05em }
+.ti-finish h1 { line-height:1.02; overflow-wrap:anywhere; letter-spacing:-.035em }
+.ti-finish .ti-label { font-size:2.3vh }
+.ti-total { color:var(--honey); font-size:3.8vh; font-weight:850 }
+.ti-finish-grid { width:100%; max-height:100%; margin:auto; display:grid; gap:.75vh 1.2vw; grid-auto-rows:minmax(0,1fr); align-self:center }
+.ti-finish-grid li {
+  display:grid; grid-template-columns:2.4em 1fr auto; align-items:center; gap:.36em;
+  padding:.3em .8em .3em .25em; line-height:1.23; background:var(--panel); border:1px solid var(--seam); border-radius:.55em;
+  font-weight:800; animation:slide-up-in .25s ease-out backwards;
+}
+.ti-finish-grid strong { text-align:left }
+.ti-finish-grid .ti-first { border-color:var(--honey); background:#f9ad3617 }
+.ti-finish footer { border-top:1px solid var(--seam); padding-top:1.2vh; width:100%; display:flex; gap:3vw; justify-content:center; align-items:center }
+.ti-finish footer > div { display:flex; gap:1.6vw; align-items:center }
+.ti-finish footer > div > div { margin:0 }
+.ti-finish footer p { font-size:min(1.6vw,2.6vh) !important }
+.ti-finish footer img { height:5.6vh !important }

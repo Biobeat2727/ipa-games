@@ -5,7 +5,7 @@
 | Phase | Screen |
 |---|---|
 | `checking` | Spinner: "Finding game…" |
-| `no_lobby` | "Tapped In!" + "Waiting for host to open a lobby…" (auto-polls every 3s) |
+| `no_lobby` | Coaster welcome, local practice clue, next Thursday at 5 PM Pacific, single-event calendar download and opt-in trivia list. Auto-polls every 3s and hands off to team selection. |
 | `join_lobby` | Lobby card with open time + **Join Lobby** button |
 | `select_team` | Nickname input, team list (join existing), create new team form |
 | `lobby` | Joined team name, teammate list, "Waiting for host to start…" |
@@ -16,7 +16,7 @@
    later round opens (text from `roundDefinition(n).splash` in `src/lib/rounds.ts`)
 0b. **Round intermission** — score-history map after each of Rounds 1, 2, 3 (eyebrow
    "Round N in the books", title, personal rank, standings, footer announcing Round 2 /
-   Round 3 / Final Tap respectively) and the end-of-game recap; survives refresh via
+   Round 3 / Final Tap respectively). Survives refresh via
    `sessionStorage`
 1. **Board** — category grid (view only unless your turn); tap/glass visual theme (see below); the board shown is the one for `statusToRound(room.status)` — rounds 1, 2 and 3 each have their own
 2. **Your pick** — category grid is interactive; select a question
@@ -33,7 +33,11 @@
 13. **Final Tap: question** — clue + 90s timer + response input
 14. **Final Tap: reviewing** — "Response submitted, awaiting results…"
 15. **Eliminated** — "Thanks for playing!" + leaderboard (teams finishing Round 3 at 0 or below); set to `done` sub-phase
-16. **Game over** — final leaderboard + winner (`fjSubPhase === 'done'`)
+16. **Game over** — once final scores arrive, each phone opens on its own team’s
+   score graph. Players can switch to the standings and back independently of the
+   projector. The choice survives refresh in the same tab for that room. Feedback
+   and the tip link stay available on either view. A missing score history offers
+   a shortcut to standings. During Final Tap, eliminated teams still wait for results.
 
 **Answer screens with the keyboard up** (Your turn, Double Tap answer, Final Tap question):
 all three size to `visualViewport` height. The clue is a `FitClue` (`src/components/FitClue.tsx`):

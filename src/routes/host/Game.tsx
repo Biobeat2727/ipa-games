@@ -3,6 +3,7 @@ import { supabase } from '../../lib/supabase'
 import { ablyClient, serverNow } from '../../lib/ably'
 import { clearHostSession } from '../../lib/session'
 import type { Buzz, FinalPhase, Question, Room, ScoreSnapshot, Team, Wager } from '../../lib/types'
+import { RulesGuide } from '../../components/RulesGuide'
 import ScoreHistoryChart from '../../components/ScoreHistoryChart'
 import { compareCategoryOrder } from '../../lib/categoryOrder'
 import { useWakeLock } from '../../lib/useWakeLock'
@@ -12,6 +13,7 @@ import TeamManagePanel from '../../components/TeamManagePanel'
 import BlockedList from '../../components/BlockedList'
 import MailingListExport from '../../components/MailingListExport'
 import {
+  FIRST_ROUND,
   FINAL_TAP_LABEL,
   REGULAR_ROUNDS,
   doubleTapMaxWager,
@@ -146,6 +148,7 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
   // Round-start category reveal (Jeopardy-style). Only activates when the
   // round's categories carry descriptions; null = inactive.
   const [catRevealRound, setCatRevealRound] = useState<number | null>(null)
+  const [guideStep, setGuideStep] = useState(-1)
   const [catRevealCount, setCatRevealCount] = useState(0)
 
   const [debugTimingMode, setDebugTimingMode] = useState(false)
@@ -1654,8 +1657,8 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
   }
 
   // ── Round-start category reveal ───────────────────────────
-  // Opens automatically when a round begins IF that round's categories have
-  // descriptions and nothing has been played yet. sessionStorage remembers a
+  // The first round also offers the rules before play, even without descriptions.
+  // Later rounds only need an intro if there are descriptions. sessionStorage remembers a
   // finished/skipped intro (and mid-intro progress) so a same-tab refresh
   // resumes instead of re-blanking boards; a question in flight always wins.
   //
@@ -1665,7 +1668,7 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
   function introDecision(round: number): 'open' | 'skip' | 'unknown' {
     const cats = categories.filter(c => c.round === round)
     if (cats.length === 0) return 'unknown' // board still loading
-    if (!cats.some(c => c.description)) return 'skip'
+    if (round !== FIRST_ROUND && !cats.some(c => c.description)) return 'skip'
     if (sessionStorage.getItem(`catRevealDone:${roomId}:${round}`)) return 'skip'
     if (cats.some(c => c.questions.some(q => q.is_answered))) return 'skip' // mid-round refresh
     // A question already previewed/active means the round has really started —
@@ -1697,13 +1700,9 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
       parseInt(sessionStorage.getItem(`catRevealProg:${roomId}:${round}`) ?? '0', 10) || 0,
       cats.length
     )
+    setGuideStep(-1)
     setCatRevealRound(round)
     setCatRevealCount(resumed)
-    broadcastRef.current?.publish('category_reveal', {
-      round,
-      revealed_ids: cats.slice(0, resumed).map(c => c.id),
-      done: false,
-    })
   }, [room.status, categories]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const catRevealCats = catRevealRound != null
@@ -1720,6 +1719,7 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
     if (catRevealRound === round) {
       broadcastRef.current?.publish('category_reveal', {
         round,
+        guideStep,
         revealed_ids: catRevealCats.slice(0, catRevealCount).map(c => c.id),
         done: false,
       })
@@ -1733,15 +1733,10 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
   // to a fully-revealed board) re-blanks and re-gates within one beat.
   useEffect(() => {
     if (catRevealRound == null) return
-    const timer = setInterval(() => {
-      broadcastRef.current?.publish('category_reveal', {
-        round: catRevealRound,
-        revealed_ids: catRevealCats.slice(0, catRevealCount).map(c => c.id),
-        done: false,
-      })
-    }, 5000)
+    replyRevealSyncRef.current()
+    const timer = setInterval(() => replyRevealSyncRef.current(), 5000)
     return () => clearInterval(timer)
-  }, [catRevealRound, catRevealCount]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [catRevealRound, catRevealCount, guideStep])
 
   // Every broadcast carries the FULL revealed set (idempotent) so a client that
   // missed an earlier event heals on the next one.
@@ -1750,11 +1745,6 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
     const next = Math.min(catRevealCount + 1, catRevealCats.length)
     setCatRevealCount(next)
     sessionStorage.setItem(`catRevealProg:${roomId}:${catRevealRound}`, String(next))
-    broadcastRef.current?.publish('category_reveal', {
-      round: catRevealRound,
-      revealed_ids: catRevealCats.slice(0, next).map(c => c.id),
-      done: false,
-    })
   }
 
   function finishCategoryReveal() {
@@ -1908,7 +1898,7 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
   // ── Render ───────────────────────────────────────────────
 
   return (
-    <div className="h-screen bg-gray-950 text-white flex overflow-hidden">
+    <div className="ti-console h-screen flex overflow-hidden">
 
       {/* ── Failed host action ───────────────────────────── */}
       {actionError && (
@@ -1944,8 +1934,8 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
 
         {/* Scores */}
         <div className="shrink-0 bg-gray-900 border-b border-gray-800 px-4 py-3">
-          <div className="flex items-center justify-between mb-2">
-            <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Scoreboard</p>
+          <div className="ti-console-tools flex items-center justify-between mb-2">
+            <p className="ti-title">Scoreboard</p>
             <div className="flex items-center gap-3">
               <button
                 onClick={toggleCheers}
@@ -2108,7 +2098,7 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
         </div>
 
         {/* Question list */}
-        <div className="flex-1 overflow-y-auto p-4">
+        <div className="ti-clue-list flex-1 overflow-y-auto p-4">
           {roundLists.map(r => (
               <div key={r.def.status} className="mb-6">
                 <p className={`text-xs uppercase tracking-widest mb-3 font-semibold ${
@@ -2118,9 +2108,9 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
                 {r.cats.map(cat => (
                   <div key={cat.id} className="mb-4">
                     <div className="mb-1.5">
-                      <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">{cat.name}</p>
+                      <p className="ti-clue-label">{cat.name}</p>
                       {cat.description && (
-                        <p className="text-[11px] text-gray-600 leading-snug mt-0.5">{cat.description}</p>
+                        <p className="text-xs text-gray-400 leading-snug mt-0.5">{cat.description}</p>
                       )}
                     </div>
                     <div className="space-y-1">
@@ -2164,6 +2154,10 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
           // (a question somehow in flight always outranks the intro panel, so
           // judging can never be hidden behind it)
           <div className="flex-1 flex flex-col gap-4 p-5 overflow-y-auto">
+            {catRevealRound === FIRST_ROUND && catRevealCount === 0 && (
+              <RulesGuide step={guideStep} onChange={setGuideStep} />
+            )}
+            <div hidden={guideStep >= 0} className="space-y-4">
             <div className="text-center">
               <p className="text-xs text-gray-500 uppercase tracking-widest mb-1">
                 Round {catRevealRound} — Category Intros
@@ -2191,7 +2185,7 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
                 )
               })}
             </div>
-            {catRevealCount < catRevealCats.length ? (
+            {catRevealCount < catRevealCats.length && catRevealCats.some(c => c.description) ? (
               <button
                 onClick={revealNextCategory}
                 className="w-full py-4 rounded-2xl text-xl font-black bg-yellow-400 text-gray-950 hover:bg-yellow-300 transition-colors"
@@ -2206,7 +2200,7 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
                 To the board →
               </button>
             )}
-            {catRevealCount < catRevealCats.length && (
+            {catRevealCount < catRevealCats.length && catRevealCats.some(c => c.description) && (
               <ConfirmAction
                 onConfirm={finishCategoryReveal}
                 prompt="Skip the rest of the intros?"
@@ -2216,6 +2210,7 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
                 Skip intros — show the whole board
               </ConfirmAction>
             )}
+            </div>
           </div>
         ) : intermissionSnapshots ? (
           // ── Score map — round intermission or end-of-game recap ──
@@ -2226,8 +2221,8 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
                   : activeRound !== null ? `${roundLabel(activeRound)} Complete`
                   : 'Round Complete'}
               </p>
-              <p className="text-xl font-black text-white">Score History</p>
-              <p className="text-gray-500 text-xs mt-1">Players are seeing this on their phones</p>
+              <p className="ti-title">Score history</p>
+              <p className="text-gray-500 text-xs mt-1">{room.status === 'finished' ? 'Players choose their own view on their phones' : 'Players are seeing this on their phones'}</p>
             </div>
             <div className="flex-1 min-h-0">
               <ScoreHistoryChart
@@ -2583,7 +2578,7 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
           })() : (
             <div className="flex-1 flex flex-col items-center justify-center gap-6 p-8">
               <p className="text-xs text-gray-500 uppercase tracking-widest">Game Over</p>
-              <p className="text-3xl font-black text-yellow-400">{sortedTeams[0]?.name} wins!</p>
+              <p className="ti-stage-heading text-3xl text-yellow-400">{sortedTeams[0]?.name} wins!</p>
               <div className="w-full space-y-2">
                 {sortedTeams.map((team, i) => (
                   <div key={team.id} className="flex items-center gap-3 bg-gray-900 rounded-xl px-4 py-3">
@@ -2599,7 +2594,7 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
                 onClick={showFinalScoreMap}
                 className="w-full py-3 rounded-xl text-sm font-bold bg-gray-800 text-yellow-400 hover:bg-gray-700 transition-colors"
               >
-                📈 Show Score Map
+                📈 Show Score Map on Projector
               </button>
               <MailingListExport />
               {newGameConfirm ? (
@@ -3075,7 +3070,7 @@ export default function Game({ roomId, initialRoom, teams: initialTeams, onTeamR
               // ── Buzz queue ──────────────────────────────
               <div className="bg-gray-900 rounded-2xl p-5 flex-1 border border-gray-800 flex flex-col">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Buzz Queue</h3>
+                  <h3 className="ti-label">Buzz queue</h3>
                   <div className="flex items-center gap-2">
                     {buzzes.length > 0 && (
                       <button

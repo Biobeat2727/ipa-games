@@ -17,7 +17,7 @@ export default defineConfig({
       devOptions: { enabled: false },
       // Additive (globPatterns would REPLACE the defaults): keeps the join QR
       // available even if the network hiccups at the venue.
-      includeAssets: ['qr-join.png'],
+      includeAssets: ['qr-join.png', 'tapped-in-logo.svg'],
       workbox: {
         skipWaiting: true,
         clientsClaim: true,
@@ -31,7 +31,7 @@ export default defineConfig({
         short_name: 'Tapped In',
         start_url: '/play',
         display: 'standalone',
-        theme_color: '#1a1a2e',
+        theme_color: '#110e0c',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },

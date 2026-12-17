@@ -1,3 +1,5 @@
+import { placesByScore, placeLabel } from '../../lib/standings'
+import { cues } from '../../components/RulesGuide'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { cheersMembers } from '../../lib/cheers'
@@ -10,7 +12,8 @@ import ScoreHistoryChart, { getTeamColor } from '../../components/ScoreHistoryCh
 import { TipJarProjector, VenueFooter } from '../../components/TipJar'
 import { BeerGlass, TapHeader, tapHeaderRevealFor } from '../../components/TapCategoryColumn'
 import { compareCategoryOrder } from '../../lib/categoryOrder'
-import { Bubbles, PintHero } from '../../components/Barware'
+import { InitialSeal, SealFace } from '../../components/GameSeal'
+import Wordmark from '../../components/Wordmark'
 import { findCurrentActiveRoom, findMostRecentFinishedRoomToday } from '../../lib/roomDiscovery'
 import {
   FINAL_TAP_LABEL,
@@ -67,6 +70,7 @@ export default function ProjectorView() {
   // missing (bad deploy), via the img's onError. Do NOT add a timeout here: the
   // lobby mounts long after this component does, so any mount-time timer fires
   // before the <img> exists and marks a perfectly good QR as failed.
+  const [guideStep, setGuideStep] = useState(-1)
   const [qrState, setQrState]                     = useState<'loading' | 'ok' | 'failed'>('loading')
   const [feedbackTeam, setFeedbackTeam]           = useState<string | null>(null)
   const [currentTurnTeamId, setCurrentTurnTeamId] = useState<string | null>(null)
@@ -369,6 +373,7 @@ export default function ProjectorView() {
     if (!room?.id) return
     const ch = ablyClient.channels.get(`room:${room.id}`)
 
+    setGuideStep(-1)
     ch.subscribe('question_preview', ({ data }) => {
       const p = data as { questionId: string; categoryName: string; pointValue: number | null; startTs: number; doubleTapWager?: number; doubleTapPending?: boolean }
       if (p.doubleTapPending) {
@@ -478,6 +483,8 @@ export default function ProjectorView() {
     })
     ch.subscribe('category_reveal', ({ data }) => {
       const { revealed_ids, done } = data as { round: number; revealed_ids: string[]; done?: boolean }
+      const step = data?.guideStep
+      setGuideStep(!done && data.round === FIRST_ROUND && Number.isInteger(step) && step >= 0 && step < cues.length ? step : -1)
       settleRevealVerdict(done ? null : revealed_ids)
     })
     ch.subscribe('round_intermission', ({ data }) => {
@@ -728,9 +735,8 @@ export default function ProjectorView() {
   if (phase === 'waiting') {
     return (
       <div className="min-h-screen bar-bg text-white flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
-        <Bubbles count={14} />
         <div className="relative z-10 flex flex-col items-center">
-          <h1 className="neon-title font-black mb-4" style={{ fontSize: 'clamp(3rem, 8vw, 6rem)' }}>Tapped In!</h1>
+          <h1 className="mb-4"><Wordmark className="h-[34vh]" /></h1>
           <p className="text-amber-200/70 animate-pulse" style={{ fontSize: 'clamp(1rem, 2vw, 1.5rem)' }}>
             Waiting for host to create a lobby…
           </p>
@@ -756,7 +762,7 @@ export default function ProjectorView() {
     )
   }
 
-  // Lobby — same bar mood as the phone join screens: warm dark, bubbles, neon sign
+  // Lobby — coaster wordmark, one join QR, team names on either side.
   if (room.status === 'lobby') {
     // Fixed, not window.location.origin: /qr-join.png is pre-generated for this
     // exact URL, so the printed address must always agree with what the QR encodes
@@ -772,29 +778,18 @@ export default function ProjectorView() {
     const leftTeams  = joinOrder.filter((_, i) => i % 2 === 0)
     const rightTeams = joinOrder.filter((_, i) => i % 2 === 1)
     const rowsPerSide = Math.max(leftTeams.length, 5)
-    const chipFontSize = `clamp(0.65rem, min(2.2vw, ${(66 / (rowsPerSide * 2.6)).toFixed(2)}vh), 2rem)`
+    const chipFontSize = `clamp(0.65rem, min(2.2vw, ${(56 / (rowsPerSide * 2.6)).toFixed(2)}vh), 2rem)`
     const teamColumn = (side: 'left' | 'right', list: typeof teams) => (
       <div className={`flex-1 min-w-0 h-full flex flex-col justify-center overflow-hidden ${side === 'left' ? 'items-end' : 'items-start'}`}
         style={{ fontSize: chipFontSize, gap: '0.45em' }}>
         {list.map(team => (
-          <div key={team.id} className="glass-card rounded-2xl flex items-center max-w-full"
+          <div key={team.id} className="ti-projector-team glass-card flex items-center max-w-full"
             style={{
               padding: '0.4em 0.8em', gap: '0.6em',
               flexDirection: side === 'left' ? 'row-reverse' : 'row',
               animation: `${side === 'left' ? 'slide-in-left' : 'slide-in-right'} 0.4s ease-out both`,
             }}>
-            <span
-              className="rounded-full shrink-0 flex items-center justify-center font-black text-amber-950"
-              style={{
-                width: '1.6em',
-                height: '1.6em',
-                fontSize: '0.8em',
-                background: 'linear-gradient(145deg, #fcd34d 0%, #f59e0b 60%, #c2650a 100%)',
-                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.4)',
-              }}
-            >
-              {team.name.charAt(0).toUpperCase()}
-            </span>
+            <InitialSeal name={team.name} />
             <p className="font-bold leading-tight truncate min-w-0">{team.name}</p>
             <span className="rounded-full bg-green-400 animate-pulse shrink-0" style={{ width: '0.35em', height: '0.35em' }} />
           </div>
@@ -802,27 +797,22 @@ export default function ProjectorView() {
       </div>
     )
     return (
-      <div className="h-screen bar-bg text-white flex flex-col items-center justify-center text-center relative overflow-hidden px-8"
+      <div className="ti-projector-lobby h-screen bar-bg text-white flex flex-col items-center justify-center text-center relative overflow-hidden px-8"
         style={{ paddingTop: 'clamp(0.75rem, 2.5vh, 2rem)', paddingBottom: 'clamp(0.75rem, 2.5vh, 2rem)' }}>
-        <Bubbles count={20} />
         {/* Every vertical size is vh-aware so the whole stack compresses to fit
             the screen — the projector must never scroll or clip */}
         <div className="relative z-10 flex flex-col items-center w-full h-full min-h-0"
           style={{ gap: 'clamp(0.5rem, 1.8vh, 1.5rem)' }}>
-          <h1 className="neon-title font-black tracking-tight"
-            style={{ fontSize: 'clamp(2.25rem, min(8vw, 10vh), 7rem)', animation: 'slide-up-in 0.5s ease-out both' }}>
-            Tapped In!
-          </h1>
-          <p className="text-amber-400/90 uppercase tracking-[0.4em]"
-            style={{ fontSize: 'clamp(0.9rem, min(2vw, 2.6vh), 1.5rem)', animation: 'slide-up-in 0.5s ease-out 0.12s both' }}>
-            {qrState === 'failed' ? 'Grab your phone — type the address below' : 'Grab your phone — scan to join'}
+          <Wordmark className="h-[min(23vh,14vw)]" />
+          <p className="ti-scan">
+            {qrState === 'failed' ? 'Join at the address below' : 'Scan to join the game'}
           </p>
           <div className="flex-1 min-h-0 w-full flex items-center justify-center"
             style={{ gap: 'clamp(1rem, 2.5vw, 2.5rem)' }}>
           {teamColumn('left', leftTeams)}
           <div className="shrink-0 flex flex-col items-center"
             style={{ gap: 'clamp(0.5rem, 1.8vh, 1.5rem)' }}>
-          <div className="glass-card rounded-3xl p-4"
+          <div className="ti-projector-qr p-3"
             style={{ animation: 'slide-up-in 0.5s ease-out 0.24s both' }}>
             {qrState === 'failed' ? (
               // No QR — make typing the URL the obvious path. Deliberately a WIDE
@@ -851,16 +841,15 @@ export default function ProjectorView() {
             )}
           </div>
           {qrState !== 'failed' && (
-            <p className="font-semibold text-amber-100/90"
+            <p className="ti-address"
               style={{ fontSize: 'clamp(1rem, min(3vw, 3.2vh), 2.25rem)', animation: 'slide-up-in 0.5s ease-out 0.36s both' }}>
               {joinUrl}
             </p>
           )}
           {teams.length === 0 && (
             <div className="flex flex-col items-center" style={{ animation: 'slide-up-in 0.5s ease-out 0.45s both' }}>
-              <PintHero className="w-14 h-22 mb-4 opacity-80" />
               <p className="text-amber-100/60" style={{ fontSize: 'clamp(1rem, 2.5vw, 1.75rem)' }}>
-                Waiting for the first team to grab a table…
+                Waiting for teams to join…
               </p>
             </div>
           )}
@@ -1031,12 +1020,14 @@ export default function ProjectorView() {
       (a, b) => (scores.get(b.id) ?? b.score) - (scores.get(a.id) ?? a.score)
     )
     const winner = finalSorted[0]
-    // Nobody can scroll a projector: above 8 teams the standings go two-column
-    // with tighter rows and the banner slims down so everything fits h-screen.
-    const compact = finalSorted.length > 8
+    const finalScore = (team: Team) => scores.get(team.id) ?? team.score
+    const place = placesByScore(finalSorted.map(finalScore))
+    const tied = finalSorted.length > 1 && finalScore(winner) === finalScore(finalSorted[1])
+    const headline = tied ? 'Tie for first!' : (winner?.name ?? '—')
+    const columns = finalSorted.length > 16 ? 3 : finalSorted.length > 5 ? 2 : 1
+    const rows = Math.max(Math.ceil(finalSorted.length / columns), 1)
     return (
-      <div className={`h-screen bar-bg text-white flex flex-col items-center justify-center px-8 text-center relative overflow-hidden ${compact ? 'py-4' : 'py-8'}`}>
-        <Bubbles count={14} />
+      <div className="ti-finish h-screen bar-bg text-white text-center relative overflow-hidden">
         <Confetti
           active={confettiActive}
           onDone={() => {
@@ -1047,52 +1038,29 @@ export default function ProjectorView() {
             }
           }}
         />
-        {/* Compact mode folds the Winner label into the name line — the label row
-            was the difference between fitting 15 teams and clipping both edges */}
-        {!compact && (
-          <p className="relative z-10 text-amber-200/70 uppercase tracking-widest mb-4" style={{ fontSize: 'clamp(1.25rem, 3vw, 2.5rem)', animation: 'slide-up-in 0.5s ease-out both' }}>
-            🏆 Winner 🏆
-          </p>
-        )}
-        <p className="relative z-10 font-black text-yellow-400 leading-none mb-2"
-          style={{ fontSize: compact ? 'clamp(2.5rem, 7vw, 5rem)' : 'clamp(3.5rem, 14vw, 10rem)', animation: 'pop-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both' }}>
-          {compact ? `🏆 ${winner?.name ?? '—'}` : (winner?.name ?? '—')}
-        </p>
-        <AnimatedScore
-          value={scores.get(winner?.id ?? '') ?? winner?.score ?? 0}
-          className={`relative z-10 font-mono font-black text-yellow-300 block ${compact ? 'mb-6' : 'mb-12'}`}
-          style={{ fontSize: compact ? 'clamp(1.5rem, 3.5vw, 3rem)' : 'clamp(2rem, 6vw, 5rem)' }}
-        />
-        <p className={`relative z-10 text-yellow-300 ${compact ? 'mb-4' : 'mb-12'}`} style={{ fontSize: 'clamp(1rem, 2vw, 1.75rem)', marginTop: compact ? '-1.5rem' : '-3rem' }}>pts</p>
-        {/* Past 16 teams even two columns run off the top of the screen → three */}
-        <div className={`relative z-10 w-full ${compact ? `grid gap-1.5 ${finalSorted.length > 16 ? 'grid-cols-3 max-w-7xl' : 'grid-cols-2 max-w-5xl'}` : 'space-y-3 max-w-2xl'}`}>
+        <header>
+          <div className="ti-medal"><SealFace /><span>1st</span></div>
+          <div>
+            <p className="ti-label">{tied ? 'Top score' : 'Winner'}</p>
+            <h1 className="ti-stage-heading" style={{ fontSize: headline.length > 20 ? 'min(4vw, 6vh)' : 'min(6vw, 8vh)' }}>{headline}</h1>
+            <p className="ti-total"><AnimatedScore value={winner ? finalScore(winner) : 0} /> pts</p>
+          </div>
+        </header>
+        <ol className="ti-finish-grid" style={{
+          gridTemplateColumns: 'repeat(' + columns + ', minmax(0, 1fr))',
+          fontSize: 'min(' + (columns === 3 ? 1.45 : columns === 2 ? 1.9 : 2.6) + 'vw, ' + (43 / rows) + 'vh, 4vh)',
+          maxWidth: columns === 1 ? '64vw' : '100%',
+        }}>
           {finalSorted.map((team, i) => (
-            <div key={team.id} className={`flex items-center rounded-2xl ${compact ? 'gap-3 px-5 py-2' : 'gap-4 px-8 py-5'} ${
-              i === 0 ? 'bg-yellow-400/10 border-2 border-yellow-400/60' : 'glass-card'
-            }`}
-              style={{ animation: `slide-up-in 0.5s ease-out ${0.6 + i * (compact ? 0.06 : 0.15)}s both` }}>
-              <span className={`shrink-0 text-right ${compact ? 'w-9' : 'w-12'}`}
-                style={{ fontSize: compact ? 'clamp(1rem, 1.8vw, 1.5rem)' : 'clamp(1.25rem, 3vw, 2rem)' }}>
-                {i < 3 ? ['🥇', '🥈', '🥉'][i] : <span className="text-gray-600 font-mono">{i + 1}</span>}
-              </span>
-              <span className="font-bold flex-1 text-left truncate" style={{ fontSize: compact ? 'clamp(1rem, 1.8vw, 1.5rem)' : 'clamp(1.25rem, 3vw, 2rem)' }}>
-                {team.name}
-              </span>
-              <AnimatedScore
-                value={scores.get(team.id) ?? team.score}
-                className={`font-mono font-black tabular-nums ${
-                  (scores.get(team.id) ?? team.score) < 0 ? 'text-red-400' : 'text-yellow-400'
-                }`}
-                style={{ fontSize: compact ? 'clamp(1rem, 1.8vw, 1.5rem)' : 'clamp(1.25rem, 3vw, 2rem)' }}
-              />
-            </div>
+            <li key={team.id} className={place(finalScore(team)) === 1 ? 'ti-first' : ''}
+              style={{ animationDelay: Math.min(i, 10) * 35 + 'ms' }}>
+              <span>{placeLabel(place(finalScore(team)))}</span>
+              <strong className="truncate">{team.name}</strong>
+              <AnimatedScore value={finalScore(team)} className={finalScore(team) < 0 ? 'text-red-400' : 'text-yellow-400'} />
+            </li>
           ))}
-        </div>
-        <div className={`relative z-10 ${compact ? 'mt-4 space-y-1.5' : 'mt-10 space-y-4'}`}
-          style={{ animation: 'slide-up-in 0.5s ease-out 1.4s both' }}>
-          <TipJarProjector />
-          <VenueFooter projector dense={compact} />
-        </div>
+        </ol>
+        <footer><TipJarProjector /><VenueFooter projector dense /></footer>
       </div>
     )
   }
@@ -1165,6 +1133,7 @@ export default function ProjectorView() {
       ? null
       : roundDefinition(statusToRound(room.status) ?? FIRST_ROUND)
     const colorIds = sortedTeams.map(t => t.id)
+    const place = placesByScore(sortedTeams.map(t => scores.get(t.id) ?? t.score))
     // The chart is the star: a one-line header, then the chart takes the whole
     // left of the screen and the standings ride in a narrow sidebar that doubles
     // as the color legend. (The old stacked layout — big title over chart over
@@ -1180,7 +1149,7 @@ export default function ProjectorView() {
             style={{ fontSize: 'clamp(0.9rem, 1.5vw, 1.25rem)', animation: 'slide-up-in 0.4s ease-out both' }}>
             {mapRound ? mapRound.intermission.eyebrow : 'The whole game, every swing'}
           </p>
-          <p className="font-black text-yellow-400 leading-none"
+          <p className="ti-stage-heading text-yellow-400 leading-none"
             style={{ fontSize: 'clamp(2rem, 4.5vw, 4rem)', animation: 'pop-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both' }}>
             {mapRound ? mapRound.intermission.title : '🍻 The Final Pour'}
           </p>
@@ -1210,7 +1179,7 @@ export default function ProjectorView() {
                   <span className="inline-block rounded-full shrink-0"
                     style={{ width: '0.75em', height: '0.75em', background: getTeamColor(team.id, colorIds) }} />
                   <span className="shrink-0 text-gray-400 tabular-nums" style={{ minWidth: '1.6em' }}>
-                    {i < 3 ? ['🥇', '🥈', '🥉'][i] : `#${i + 1}`}
+                    {placeLabel(place(scores.get(team.id) ?? team.score))}
                   </span>
                   <span className="flex-1 min-w-0 truncate font-semibold text-gray-200">{team.name}</span>
                   <AnimatedScore
@@ -1243,6 +1212,25 @@ export default function ProjectorView() {
     )
   }
 
+  // Only the first round's unopened board can give way to the host's rules.
+  const cue = cues[guideStep]
+  if (cue && statusToRound(room.status) === FIRST_ROUND && catRevealIds?.length === 0 &&
+      !activeQuestion && !room.current_question_id && !room.pending_question_id) {
+    return (
+      <div className="h-screen bar-bg text-white flex flex-col items-center justify-center text-center px-[6vw]">
+        <div aria-live="polite" className="relative z-10">
+          <p className="text-amber-300 font-bold tracking-widest uppercase" style={{ fontSize: 'min(2vw, 4vh)' }}>
+            How to play · {guideStep + 1} / {cues.length}
+          </p>
+          <h1 className="ti-stage-heading leading-tight text-amber-100 my-[4vh]" style={{ fontSize: 'min(6vw, 12vh)' }}>
+            {cue.title}
+          </h1>
+          <p className="text-amber-50 font-bold max-w-[26ch] mx-auto" style={{ fontSize: 'min(4vw, 7vh)' }}>{cue.line}</p>
+        </div>
+      </div>
+    )
+  }
+
   // Category grid (no active question)
   if (!activeQuestion && categories.length > 0) {
     const boardRoundLabel = roundLabel(statusToRound(room.status) ?? FIRST_ROUND)
@@ -1261,11 +1249,10 @@ export default function ProjectorView() {
     const hiddenTeamCount = sortedTeams.length - stripTeams.length
     return (
       <div className="h-screen bar-bg text-white flex flex-col overflow-hidden p-3 gap-2 relative">
-        <Bubbles count={16} />
         {/* Score bar */}
         <div className="relative z-10 flex items-center justify-between shrink-0 px-3 py-1">
           <div>
-            <p className="text-yellow-400 font-mono font-bold uppercase tracking-widest"
+            <p className="ti-stage-heading text-yellow-400"
               style={{ fontSize: 'clamp(0.9rem, 2vw, 1.25rem)' }}>
               {boardRoundLabel}
             </p>
@@ -1397,7 +1384,6 @@ export default function ProjectorView() {
 
     return (
       <div className="h-screen bar-bg text-white flex flex-col overflow-hidden relative">
-        <Bubbles count={10} />
         {/* Timer bar — runs for the team currently responding */}
         <div className="relative z-10 h-3 bg-black/40 w-full shrink-0">
           {firstPending && (

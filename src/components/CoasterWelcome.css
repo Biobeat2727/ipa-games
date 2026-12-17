@@ -1,0 +1,48 @@
+.coaster {
+  width:min(100%,414px);
+  min-height:100svh;
+  margin:auto;
+  padding:24px 20px max(28px,env(safe-area-inset-bottom));
+  background:var(--stage);
+  color:var(--paper);
+  line-height:1.42;
+}
+.coaster header { display:flex; justify-content:space-between; align-items:center; gap:8px }
+.coaster header img { width:112px; height:auto }
+.coaster header span { font-size:14px; color:var(--shade) }
+.coaster header span::before { content:''; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--honey); margin-right:7px }
+.coaster .weekly { margin:19px 0 10px; color:var(--honey); font-weight:750 }
+.coaster h1 { font:900 35px/1.06 var(--display); letter-spacing:-.035em; margin-bottom:10px; text-wrap:balance }
+.coaster > p, .coaster .signup > p { color:#dfd2c4 }
+.coaster section {
+  margin:22px 0; padding:17px 16px 18px; border-radius:19px; border:1px solid #70523a;
+  background:linear-gradient(145deg,#33251d,var(--panel)); box-shadow:inset 0 3px var(--honey);
+}
+.coaster section > div:first-child { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.coaster small { display:block; text-align:center; margin-top:12px; color:var(--shade); font-size:14px }
+.coaster section div small { margin:0 }
+.coaster h2 { font:700 23px/1.2 var(--display); text-wrap:pretty; letter-spacing:-.015em; margin:15px 0 19px }
+.coaster .ti-live { min-height:75px; font-size:28px; border-radius:16px }
+.coaster .ti-live::before { outline-offset:-7px }
+.coaster h3 { font:700 24px/1.15 var(--display); margin-bottom:7px }
+.coaster .signup > p { font-size:15px; margin-bottom:13px }
+.coaster .signup .date { color:var(--honey); font-weight:750; margin-bottom:5px }
+.coaster .primary, .coaster section input { padding:12px; border-radius:12px; font-size:16px }
+.coaster .primary { font-weight:800; width:100%; background:var(--honey); color:var(--ink) }
+.coaster section input { background:var(--ink); width:100%; min-width:0; border:1px solid #796152 }
+.coaster section form { display:flex; gap:8px }
+.coaster section .primary { width:auto }
+.coaster .link { display:block; color:var(--honey); text-decoration:underline; text-underline-offset:4px; font-weight:600; margin:8px auto 0; padding:8px; font-size:15px }
+.coaster .outcome { background:var(--ink); border-radius:12px; padding:13px }
+.coaster .outcome strong { font-size:19px; color:var(--honey) }
+.coaster details { border-top:1px solid var(--seam); margin-top:22px }
+.coaster summary { cursor:pointer; padding:16px 0 8px; font-weight:700 }
+.coaster ol { list-style:decimal; padding-left:24px; color:#e7dace }
+.coaster li { padding:4px }
+.coaster li::marker { color:var(--honey); font-weight:800 }
+.coaster .note { margin-top:10px; font-size:14px; color:var(--shade) }
+@media(max-width:370px) {
+  .coaster { padding:18px 14px 28px }
+  .coaster h1 { font-size:30px }
+  .coaster h2 { font-size:21px }
+}

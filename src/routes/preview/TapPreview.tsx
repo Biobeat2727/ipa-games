@@ -82,6 +82,7 @@ export default function TapPreview() {
         </div>
         <div key={teamCount} style={{ height: '70vh' }} className="max-w-5xl mx-auto">
           <ScoreHistoryChart
+            compact
             snapshots={snapshots}
             teamNames={teamNames}
             teamIds={teamIds}

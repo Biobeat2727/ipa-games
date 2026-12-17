@@ -21,14 +21,17 @@
 ## Player Join Flow
 
 ```
-checking → no_lobby → join_lobby → select_team → lobby → game
+checking → no_lobby → choose_mode → join_lobby → select_team → lobby → game
+                                 ↘ solo_name → lobby → game
 ```
 
 | Phase | Description |
 |---|---|
 | `checking` | Auto-resolves to active room on mount |
 | `no_lobby` | No active room found; polls DB every 3s until one appears |
-| `join_lobby` | Active room found; shows lobby card with open time + "Join Lobby" button |
+| `choose_mode` | Choose With a team or On my own |
+| `solo_name` | A single public name creates a team of one |
+| `join_lobby` | Enter a personal nickname, then load the list with Choose a team |
 | `select_team` | Team list; player picks existing team or creates new one |
 | `lobby` | Joined a team; waiting for host to start |
 | `game` | All in-game screens |
@@ -54,6 +57,7 @@ the team there instead), and once the game is over.
 ---
 
 ## Lobby Phase
+- The projector shows the standalone coaster lettering, join QR and team list. Rules stay hidden until the game has started.
 - Teams join and choose names in real-time
 - Host sees team list + player counts; can remove teams (see "Kick (one team)" above)
 - Host imports content (JSON) — rounds 1, 2, and 3 must all be present and non-empty
@@ -76,6 +80,7 @@ calculation, Double Tap floors — comes from `src/lib/rounds.ts` (`REGULAR_ROUN
 `supabase/add_round_three_2_game_logic.sql`.
 
 ## Round Phase (Rounds 1, 2 & 3)
+- **Optional rules** — After Start Game, use Show rules on projector before revealing the first Round 1 category. End rules returns to the unopened board. Without category descriptions, use To the board to release the first round. See [the walkthrough](thursday-playthrough.md).
 - **Optional category intros first**: when the round's categories have `description`
   text, the host's right panel auto-opens a step-through intro at round start —
   each click broadcasts `category_reveal` and pops the next category name onto the
@@ -160,7 +165,7 @@ calculation, Double Tap floors — comes from `src/lib/rounds.ts` (`REGULAR_ROUN
 | `wager_locked` | "Wager locked, waiting for others…" |
 | `question` | Clue + 90s timer + response input. |
 | `reviewing` | "Response submitted, awaiting results…" |
-| `done` | Final leaderboard + winner. |
+| `done` | Final leaderboard with shared places for equal scores. Equal leaders see a tie. |
 
 ### Flow
 1. Host calls `startFinalJeopardy()`:

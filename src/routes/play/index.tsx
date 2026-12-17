@@ -1,3 +1,5 @@
+import CoasterWelcome from '../../components/CoasterWelcome'
+import { placesByScore, placeLabel } from '../../lib/standings'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { ablyClient, serverNow, getClockOffsetMs } from '../../lib/ably'
@@ -14,15 +16,15 @@ import AnimatedScore from '../../components/AnimatedScore'
 import Confetti from '../../components/Confetti'
 import ScoreOverlay from '../../components/ScoreOverlay'
 import ScoreHistoryChart, { getTeamColor } from '../../components/ScoreHistoryChart'
-import { TipJar, VenueFooter } from '../../components/TipJar'
-import FeedbackForm from '../../components/FeedbackForm'
-import MailingListSignup from '../../components/MailingListSignup'
+import { TipJar } from '../../components/TipJar'
+import PlayerResults from '../../components/PlayerResults'
 import { BeerGlass, TapHeader, tapHeaderRevealFor } from '../../components/TapCategoryColumn'
 import { compareCategoryOrder } from '../../lib/categoryOrder'
 import { useVisualViewportHeight } from '../../lib/useVisualViewportHeight'
 import FitClue from '../../components/FitClue'
 import { useWakeLock } from '../../lib/useWakeLock'
-import { Bubbles, PintHero, CheersPints, SoloPint } from '../../components/Barware'
+import { InitialSeal, PlayerSeal, SealFace } from '../../components/GameSeal'
+import Wordmark from '../../components/Wordmark'
 import { QUIPS } from '../../lib/quips'
 import { playerRequest } from '../../lib/playerRecovery'
 import { findCurrentActiveRoom, findMostRecentFinishedRoomToday, getLocalDayStartIso } from '../../lib/roomDiscovery'
@@ -204,6 +206,7 @@ export default function PlayView() {
   // order; null = inactive → whole board shown. Self-heals: cleared by the done
   // broadcast, any round change, AND any question preview/activation — so a
   // phone that missed `done` can never stay gated once play actually starts.
+  const [showingRules, setShowingRules] = useState(false)
   const [catRevealIds, setCatRevealIds] = useState<string[] | null>(null)
   // Round start / load: headers stay hidden until the host says whether there's
   // an intro (`category_reveal`). Without this the board flashed fully revealed
@@ -211,10 +214,6 @@ export default function PlayView() {
   // if the host never answers (host offline).
   const [revealVerdictPending, setRevealVerdictPending] = useState(false)
   const revealVerdictTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  // Podium standings start collapsed to the podium places so the tip jar,
-  // feedback box and venue links are reachable without scrolling past 15 rows
-  const [showAllStandings, setShowAllStandings] = useState(false)
-
   // Answer screens size to this so the phone keyboard can't bury the submit button
   const viewportHeight = useVisualViewportHeight()
   useWakeLock() // keep phones from locking mid-round (beta-test finding)
@@ -676,7 +675,13 @@ export default function PlayView() {
   // the chart from sessionStorage as long as the room hasn't moved on to the next
   // phase; discard the saved copy the moment it has.
   useEffect(() => {
-    if (phase !== 'game' || !room?.id || intermissionSnapshots) return
+    if (phase !== 'game' || !room?.id) return
+    if (room.status === 'finished') {
+      sessionStorage.removeItem('intermission')
+      if (intermissionSnapshots) setIntermissionSnapshots(null)
+      return
+    }
+    if (intermissionSnapshots) return
     const saved = sessionStorage.getItem('intermission')
     if (!saved) return
     try {
@@ -1303,9 +1308,12 @@ export default function PlayView() {
     })
     ch.subscribe('category_reveal', ({ data }) => {
       const { revealed_ids, done } = data as { round: number; revealed_ids: string[]; done?: boolean }
+      setShowingRules(!done && data?.guideStep >= 0)
       settleRevealVerdict(done ? null : revealed_ids)
     })
     ch.subscribe('round_intermission', ({ data }) => {
+      // Post-game map broadcasts are for the projector, not a phone navigation command.
+      if (roomRef.current?.status === 'finished') return
       const { snapshots } = data as { snapshots: ScoreSnapshot[] }
       setIntermissionSnapshots(snapshots)
       setIntermissionSelectedId(undefined) // fresh chart re-defaults to my team
@@ -1609,15 +1617,20 @@ export default function PlayView() {
     return () => clearTimeout(id)
   }, [buzzResult])
 
+  // Broadcast and persistence can both deliver the same final scores.
+  const celebratedRoom = useRef<string | undefined>()
   // Game over: the winning team's phones get confetti + a victory buzz
   useEffect(() => {
     if (fjSubPhase !== 'done' || fjFinalScores.length === 0) return
     const winner = [...fjFinalScores].sort((a, b) => b.score - a.score)[0]
-    if (winner && winner.id === myTeamRef.current?.id) {
+    if (fjFinalScores.some(t => t.id === myTeamRef.current?.id && t.score === winner.score)) {
+      if (celebratedRoom.current === room?.id) return
+      celebratedRoom.current = room?.id
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
       setShowConfetti(true)
       navigator.vibrate?.([100, 50, 100, 50, 300])
     }
-  }, [fjSubPhase, fjFinalScores])
+  }, [fjSubPhase, fjFinalScores, room?.id])
 
   // Fallback: restore the persisted buzzer-open time. If an old room lacks one,
   // fail closed instead of granting a fresh 25-second window after refresh.
@@ -1860,22 +1873,21 @@ export default function PlayView() {
     }
   }
 
-  async function handleJoinLobby() {
-    if (!room) return
-    const { data: teamData } = await supabase
-      .from('teams').select().eq('room_id', room.id).order('created_at', { ascending: true })
-    setTeams(teamData ?? [])
-    setPhase('select_team')
-  }
-
-  // Load the team list before either branch: the team path needs it to show
-  // joinable teams, the solo path needs it to spot a duplicate name.
-  async function loadTeamsThen(next: Phase) {
-    if (!room) return
+  // Fetch once, just before we need team names. A failed lookup must never
+  // masquerade as an empty lobby and invite duplicate teams.
+  async function loadTeamsThen(next: 'select_team' | 'solo_name') {
+    if (!room || loading) return
+    setLoading(true)
     setError('')
-    const { data: teamData } = await supabase
+    const { data, error } = await supabase
       .from('teams').select().eq('room_id', room.id).order('created_at', { ascending: true })
-    setTeams(teamData ?? [])
+    setLoading(false)
+    if (roomRef.current?.id !== room.id || phaseRef.current !== phase) return
+    if (error) {
+      setError('Couldn’t load teams. Check your connection and try again.')
+      return
+    }
+    setTeams(data ?? [])
     setPhase(next)
   }
 
@@ -2360,7 +2372,7 @@ export default function PlayView() {
   const scoreChip = (
     <button
       onClick={() => setShowScoreOverlay(true)}
-      className={`absolute top-4 right-4 bg-[#17120b]/90 border border-amber-500/20 shadow-lg shadow-black/40 rounded-2xl px-3 py-2 text-right z-10 ${scoreChipPulse ? 'score-chip-pulse' : ''}`}
+      className={`ti-score absolute top-4 right-4 px-3 py-2 text-right z-10 ${scoreChipPulse ? 'score-chip-pulse' : ''}`}
     >
       {myTeam && (
         <p className="text-gray-500 text-xs leading-tight truncate max-w-[6rem]">{myTeam.name}</p>
@@ -2368,7 +2380,7 @@ export default function PlayView() {
       <p className="text-yellow-400 font-mono font-black text-sm tabular-nums leading-tight">
         <AnimatedScore value={myScore} /> pts
       </p>
-      <p className="text-gray-700 text-xs leading-tight">all scores ›</p>
+      <p className="text-xs leading-tight">All scores ›</p>
     </button>
   )
 
@@ -2376,14 +2388,14 @@ export default function PlayView() {
 
   if (phase === 'checking') {
     return (
-      <div className="min-h-screen bar-bg text-white flex flex-col items-center justify-center p-6">
-        <PintHero className="w-16 h-24 mb-6 opacity-90" />
+      <div className="ti-entry min-h-screen bar-bg text-white flex flex-col items-center justify-center p-6">
+        <Wordmark className="h-20 mb-6" />
         <p role="status" className="text-amber-200/70 text-lg animate-pulse">
           {recoverySlow ? 'Reconnecting to your game…' : 'Finding game…'}
         </p>
         {recoverySlow && (
           <div className="mt-5 max-w-xs text-center">
-            <p className="text-amber-100/70 text-sm">We’re still trying. You don’t need to refresh.</p>
+            <p className="text-amber-100/70 text-base">We’re still trying. You don’t need to refresh.</p>
             <button
               onClick={() => retryRecoveryRef.current()}
               className="mt-5 w-full rounded-xl bg-amber-400 px-5 py-3 font-bold text-gray-950"
@@ -2403,34 +2415,21 @@ export default function PlayView() {
     )
   }
 
-  if (phase === 'no_lobby') {
-    return (
-      <div className="min-h-screen bar-bg text-white flex flex-col items-center justify-center p-6 text-center">
-        <Bubbles />
-        <div className="relative z-10 flex flex-col items-center">
-          <PintHero className="w-20 h-32 mb-5" />
-          <h1 className="neon-title text-5xl font-black mb-4 tracking-tight">Tapped In!</h1>
-          <p className="text-amber-100/70 animate-pulse">Waiting for host to open a lobby…</p>
-          <p className="text-gray-600 text-sm mt-2">This page will update automatically.</p>
-          <QuipCycler />
-        </div>
-      </div>
-    )
-  }
+  if (phase === 'no_lobby') return <CoasterWelcome />
 
   // Team-or-Solo choice. Split out because a single "nickname" box followed by a
   // separate "team name" box read as the same question asked twice, and players
   // regularly filled one in expecting it to be the other.
   if (blockedHere && room && (phase === 'choose_mode' || phase === 'solo_name' || phase === 'join_lobby' || phase === 'select_team')) {
     return (
-      <div className="min-h-screen bar-bg text-white flex flex-col items-center justify-center p-6 text-center">
+      <div className="ti-entry min-h-screen bar-bg text-white flex flex-col items-center justify-center p-6 text-center">
         <div className="w-full max-w-sm glass-card rounded-2xl p-6">
           <p className="text-4xl mb-3">🚫</p>
           <p className="text-2xl font-black text-red-300 mb-2">You've been removed from this game</p>
-          <p className="text-gray-400 text-sm mb-6">If you think this is a mistake, talk to the host.</p>
+          <p className="text-gray-400 text-base mb-6">If you think this is a mistake, talk to the host.</p>
           <button
             onClick={() => { setBlockedHere(false); setError('') }}
-            className="w-full py-3 rounded-xl text-sm font-semibold text-amber-200 border border-amber-500/40 hover:bg-amber-500/10 transition-colors"
+            className="w-full py-3 rounded-xl text-base font-semibold text-amber-200 border border-amber-500/40 hover:bg-amber-500/10 transition-colors"
           >
             The host let me back in
           </button>
@@ -2441,50 +2440,29 @@ export default function PlayView() {
 
   if (phase === 'choose_mode' && room) {
     return (
-      <div className="min-h-screen bar-bg text-white flex flex-col items-center justify-center p-6 text-center">
-        <Bubbles />
+      <div className="ti-entry min-h-screen bar-bg text-white flex flex-col items-center justify-center p-6 text-center">
         <div className="relative z-10 w-full max-w-sm flex flex-col items-center">
-          <PintHero className="w-16 h-24 mb-4" />
-          <h1 className="neon-title text-5xl font-black mb-6 tracking-tight">Tapped In!</h1>
+          <h1 className="mb-4 min-[360px]:mb-6"><Wordmark className="h-[min(17svh,119px)]" /></h1>
           {/* No "tonight's game" card: only one game runs at a time, so naming it
               told players nothing and pushed the second choice off short screens. */}
           {kickedNotice && (
-            <p className="w-full mb-4 px-4 py-3 rounded-xl bg-red-500/10 border border-red-400/40 text-red-200 text-sm leading-snug">
+            <p className="w-full mb-4 px-4 py-3 rounded-xl bg-red-500/10 border border-red-400/40 text-red-200 text-base leading-snug">
               {kickedNotice} You can join again below.
             </p>
           )}
-          <p className="text-amber-300 font-black text-lg mb-4">How are you playing?</p>
+          <p className="ti-title">How are you playing?</p>
+          {loading && <p role="status">Checking team names…</p>}
+          {error && <p role="alert" className="text-red-300 mb-3">{error}</p>}
 
-          {/* Two different pours so the choice reads at a glance, not just from the
-              label. Equal min-height keeps them balanced even though only one
-              carries a subtitle. */}
-          <button
-            onClick={() => loadTeamsThen('join_lobby')}
-            className="active:scale-[0.99] w-full rounded-2xl px-5 py-6 mb-3 flex flex-col items-center justify-center gap-2 border-2 transition-all"
-            style={{
-              minHeight: '11rem',
-              borderColor: 'rgba(251,191,36,0.55)',
-              background: 'linear-gradient(180deg, rgba(251,191,36,0.14), rgba(251,191,36,0.04))',
-              animation: 'slide-up-in 0.4s ease-out 0.1s both',
-            }}
-          >
-            <CheersPints className="w-24 h-14" from="#fde68a" to="#d97706" />
-            <p className="font-black text-2xl text-amber-100">With a team</p>
-            <p className="text-amber-200/70 text-sm">Play with friends!</p>
+          <button disabled={loading} onClick={() => { setError(''); setPhase('join_lobby') }}
+            className="ti-choice mb-3">
+            <PlayerSeal />
+            <span><strong>With a team</strong><small>Join your table or start a team</small></span>
           </button>
-
-          <button
-            onClick={() => loadTeamsThen('solo_name')}
-            className="active:scale-[0.99] w-full rounded-2xl px-5 py-6 flex flex-col items-center justify-center gap-2 border-2 transition-all"
-            style={{
-              minHeight: '11rem',
-              borderColor: 'rgba(45,212,191,0.5)',
-              background: 'linear-gradient(180deg, rgba(45,212,191,0.12), rgba(45,212,191,0.03))',
-              animation: 'slide-up-in 0.4s ease-out 0.18s both',
-            }}
-          >
-            <SoloPint className="w-12 h-14" from="#99f6e4" to="#0d9488" />
-            <p className="font-black text-2xl text-teal-100">On my own</p>
+          <button disabled={loading} onClick={() => loadTeamsThen('solo_name')}
+            className="ti-choice">
+            <PlayerSeal solo />
+            <span><strong>On my own</strong><small>Play as a team of one</small></span>
           </button>
         </div>
       </div>
@@ -2494,26 +2472,25 @@ export default function PlayView() {
   // Solo: ONE name, which becomes both the team on the projector and the nickname.
   if (phase === 'solo_name' && room) {
     return (
-      <div className="min-h-screen bar-bg text-white flex flex-col items-center justify-center p-6 text-center">
-        <Bubbles />
+      <div className="ti-entry min-h-screen bar-bg text-white flex flex-col items-center justify-center p-6 text-center">
         <div className="relative z-10 w-full max-w-sm flex flex-col items-center">
-          <PintHero className="w-16 h-24 mb-4" />
-          <h1 className="neon-title text-4xl font-black mb-2 tracking-tight">Playing solo</h1>
-          <p className="text-gray-400 text-sm mb-8 leading-snug">
+          <Wordmark className="h-24 mb-6" />
+          <h1 className="ti-title">Playing solo</h1>
+          <p className="text-gray-400 text-base mb-8 leading-snug">
             This is the name everyone sees on the big screen.
           </p>
           <input
             type="text"
             autoComplete="off" autoCorrect="off" autoCapitalize="words" spellCheck={false}
-            placeholder="Your name"
+            aria-label="Your name" placeholder="Your name"
             value={soloName}
             onChange={e => { setSoloName(e.target.value); if (error) setError('') }}
             onKeyDown={e => e.key === 'Enter' && soloName.trim() && handleSoloJoin()}
-            className="w-full bg-white/5 border border-white/10 text-white rounded-xl px-4 py-3 mb-4 outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent text-center text-lg placeholder:text-gray-600"
+            className="w-full bg-white/5 border border-white/10 text-white rounded-xl px-4 py-3 mb-4 outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent text-center text-lg placeholder:text-gray-400"
             autoFocus
             maxLength={24}
           />
-          {error && <p className="text-red-400 text-sm mb-4 leading-snug">{error}</p>}
+          {error && <p className="text-red-400 text-base mb-4 leading-snug">{error}</p>}
           <button
             onClick={handleSoloJoin}
             disabled={loading || !soloName.trim()}
@@ -2523,7 +2500,7 @@ export default function PlayView() {
           </button>
           <button
             onClick={() => { setError(''); setPhase('choose_mode') }}
-            className="text-gray-500 text-sm py-2 hover:text-amber-300 transition-colors"
+            className="text-gray-300 text-base py-2 hover:text-amber-300 transition-colors"
           >
             &lsaquo; Back
           </button>
@@ -2534,38 +2511,37 @@ export default function PlayView() {
 
   if (phase === 'join_lobby' && room) {
     return (
-      <div className="min-h-screen bar-bg text-white flex flex-col items-center justify-center p-6 text-center">
-        <Bubbles />
+      <div className="ti-entry min-h-screen bar-bg text-white flex flex-col items-center justify-center p-6 text-center">
         <div className="relative z-10 w-full flex flex-col items-center">
-          <PintHero className="w-16 h-24 mb-4" />
-          <h1 className="neon-title text-5xl font-black mb-8 tracking-tight">Tapped In!</h1>
+          <h1 className="mb-4"><Wordmark className="h-[134px]" /></h1>
           {/* Spelling out that this is step 1 of 2, and what the OTHER name is for,
               is the whole point: the two boxes used to look like the same question. */}
-          <p className="text-amber-300 font-black text-lg mb-1">First, your name</p>
-          <p className="text-gray-400 text-sm mb-4 leading-snug max-w-sm">
-            Just so your teammates know who you are. You&rsquo;ll name the team on the next screen.
+          <p className="ti-title">First, your name</p>
+          <p className="text-gray-400 text-base mb-4 leading-snug max-w-sm">
+            Use your nickname. Next, join your table or create its team.
           </p>
           <input
             type="text"
             autoComplete="off" autoCorrect="off" autoCapitalize="words" spellCheck={false}
-            placeholder="Your name"
+            aria-label="Your name" placeholder="Your name"
             value={nickname}
             onChange={e => setNickname(e.target.value)}
-            onKeyDown={e => e.key === 'Enter' && nickname.trim() && handleJoinLobby()}
-            className="w-full max-w-sm bg-white/5 border border-white/10 text-white rounded-xl px-4 py-3 mb-4 outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent text-center text-lg placeholder:text-gray-600"
+            onKeyDown={e => e.key === 'Enter' && nickname.trim() && loadTeamsThen('select_team')}
+            className="w-full max-w-sm bg-white/5 border border-white/10 text-white rounded-xl px-4 py-3 mb-4 outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent text-center text-lg placeholder:text-gray-400"
             autoFocus
             maxLength={24}
           />
+          {error && <p role="alert" className="text-red-300 mb-3">{error}</p>}
           <button
-            onClick={handleJoinLobby}
-            disabled={!nickname.trim()}
+            onClick={() => loadTeamsThen('select_team')}
+            disabled={loading || !nickname.trim()}
             className="btn-beer w-full max-w-sm py-4 rounded-2xl text-xl font-black"
           >
-            Next &rsaquo;
+            {loading ? 'Loading teams…' : 'Choose a team'}
           </button>
           <button
             onClick={() => { setError(''); setPhase('choose_mode') }}
-            className="text-gray-500 text-sm py-2 mt-3 hover:text-amber-300 transition-colors"
+            className="text-gray-300 text-base py-2 mt-3 hover:text-amber-300 transition-colors"
           >
             &lsaquo; Back
           </button>
@@ -2576,31 +2552,31 @@ export default function PlayView() {
 
   if (phase === 'select_team') {
     return (
-      <div className="min-h-screen bar-bg text-white flex flex-col p-6">
-        <div className="relative z-10 max-w-sm mx-auto w-full pt-10">
-          <h1 className="neon-title text-center text-4xl font-black mb-1">Tapped In!</h1>
-          <p className="text-center text-amber-300 font-black text-lg mb-1">Now pick your team</p>
-          <p className="text-center text-gray-500 text-sm mb-6">
-            Start a new one, or tap a team a friend already made.
+      <div className="ti-entry min-h-screen bar-bg text-white flex flex-col p-6">
+        <div className="ti-roster relative z-10 max-w-sm mx-auto w-full">
+          <h1 className="mb-3"><Wordmark className="mx-auto h-[74px]" /></h1>
+          <p className="ti-title text-center">Pick your team</p>
+          <p className="text-center text-gray-300 text-base mb-6">
+            One person creates the team. Everyone else taps its name below.
           </p>
           {!showCreate ? (
             <button
               onClick={() => setShowCreate(true)}
               className="w-full border-2 border-dashed border-amber-400/60 text-amber-300 rounded-xl px-4 py-3 font-bold mb-6 hover:bg-amber-400/10 active:bg-amber-400/15 transition-colors"
             >
-              + Create New Team
+              + Create a team
             </button>
           ) : (
             <div className="space-y-2 mb-6">
               <input
                 type="text"
                 autoComplete="off" autoCorrect="off" autoCapitalize="words" spellCheck={false}
-                placeholder="Team name"
+                aria-label="Team name" placeholder="Team name"
                 value={newTeamName}
                 onChange={e => { setNewTeamName(e.target.value); if (error) setError('') }}
                 onKeyDown={e => e.key === 'Enter' && handleCreateTeam()}
                 autoFocus
-                className="w-full bg-white/5 border border-white/10 text-white rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent placeholder:text-gray-600"
+                className="w-full bg-white/5 border border-white/10 text-white rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent placeholder:text-gray-400"
               />
               <button
                 onClick={handleCreateTeam}
@@ -2613,7 +2589,7 @@ export default function PlayView() {
           )}
           {teams.length > 0 && (
             <>
-              <p className="text-amber-400/80 text-sm uppercase tracking-wider font-black mb-3">Join a team</p>
+              <p className="ti-label mb-3">Join a team</p>
               <div className="space-y-2 mb-4">
                 {teams.map((team, i) => (
                   <button
@@ -2621,25 +2597,20 @@ export default function PlayView() {
                     onClick={() => joinTeam(team)}
                     disabled={loading}
                     className="w-full glass-card hover:border-amber-400/40 active:scale-[0.99] rounded-xl px-4 py-3.5 text-left font-semibold transition-all flex items-center gap-3"
-                    style={{ animation: `slide-up-in 0.35s ease-out ${i * 0.06}s both` }}
+                    style={{ animation: `slide-up-in 0.35s ease-out ${Math.min(i, 5) * 0.04}s both` }}
                   >
-                    <span
-                      className="w-9 h-9 rounded-full shrink-0 flex items-center justify-center font-black text-amber-950"
-                      style={{ background: 'linear-gradient(145deg, #fcd34d 0%, #f59e0b 60%, #c2650a 100%)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.4)' }}
-                    >
-                      {team.name.charAt(0).toUpperCase()}
-                    </span>
-                    <span className="flex-1 truncate">{team.name}</span>
-                    <span className="text-amber-500/60 text-lg">›</span>
+                    <InitialSeal name={team.name} />
+                    <span className="flex-1 break-words min-w-0">{team.name}</span>
+                    <span className="text-amber-400 text-lg">›</span>
                   </button>
                 ))}
               </div>
             </>
           )}
-          {error && <p className="text-red-400 text-sm text-center mt-4">{error}</p>}
+          {error && <p className="text-red-400 text-base text-center mt-4">{error}</p>}
           <button
             onClick={() => { setError(''); setShowCreate(false); setPhase('choose_mode') }}
-            className="w-full text-gray-500 text-sm py-2 mt-2 hover:text-amber-300 transition-colors"
+            className="w-full text-gray-300 text-base py-2 mt-2 hover:text-amber-300 transition-colors"
           >
             &lsaquo; Back
           </button>
@@ -2650,32 +2621,32 @@ export default function PlayView() {
 
   if (phase === 'lobby') {
     return (
-      <div className="min-h-screen bar-bg text-white flex flex-col items-center justify-center p-6 text-center">
-        <Bubbles />
-        <div className="relative z-10 flex flex-col items-center w-full">
+      <div className="ti-entry min-h-screen bar-bg text-white flex flex-col items-center justify-center p-6 text-center">
+        <div className="ti-wait relative z-10 flex flex-col items-center w-full">
+          <Wordmark className="h-20 mb-6" />
           <span className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full bg-green-400/10 border border-green-400/30">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
             <span className="text-green-300 text-xs font-bold uppercase tracking-wider">You're in</span>
           </span>
           <p className="text-gray-500 text-xs uppercase tracking-widest mb-1">Playing for</p>
-          <h2 className="text-4xl font-black text-yellow-400 mb-2">{myTeam?.name}</h2>
-          <p className="text-gray-500 text-sm mb-10">Waiting for the host to start the game…</p>
+          <h2 className="ti-title">{myTeam?.name}</h2>
+          <p className="text-gray-300 text-base mb-5">You’ll join automatically when the host starts.</p>
           {teammates.length > 0 && (
             <div className="glass-card rounded-2xl px-6 py-5 w-full max-w-xs">
               <p className="text-amber-400/80 text-xs uppercase tracking-[0.2em] mb-3">At the table</p>
               <div className="flex flex-wrap justify-center gap-2">
                 {teammates.map(p => (
-                  <span key={p.id} className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-white">
+                  <span key={p.id} className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-base font-medium text-white">
                     {p.nickname ?? 'Anonymous'}
                   </span>
                 ))}
               </div>
             </div>
           )}
-          <button onClick={handleLeave} disabled={loading} className="mt-8 px-5 py-2 text-sm font-medium text-yellow-400 border border-yellow-500 rounded-lg hover:bg-yellow-500 hover:text-black transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+          <button onClick={handleLeave} disabled={loading} className="mt-8 px-5 py-2 text-base font-medium text-yellow-400 border border-yellow-500 rounded-lg hover:bg-yellow-500 hover:text-black transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
             {loading ? 'Leaving…' : 'Leave Team'}
           </button>
-          {error && <p className="text-red-400 text-sm text-center mt-3">{error}</p>}
+          {error && <p className="text-red-400 text-base text-center mt-3">{error}</p>}
           <QuipCycler />
         </div>
       </div>
@@ -2878,111 +2849,17 @@ export default function PlayView() {
     )
   }
 
-  if (fjSubPhase === 'done' && !intermissionSnapshots) {
-    const finalStandings = [...fjFinalScores].sort((a, b) => b.score - a.score)
-    const winner   = finalStandings[0]
-    const myFinIdx = finalStandings.findIndex(t => t.id === myTeam?.id)
-    const myEntry  = myFinIdx >= 0 ? finalStandings[myFinIdx] : null
-    const iWon     = winner != null && winner.id === myTeam?.id
-    const medals   = ['🥇', '🥈', '🥉']
+  // The finished recap wins over stale intermissions, including on a reconnect.
+  // Eliminated teams also enter 'done' early, before any final scores exist.
+  if (fjSubPhase === 'done' && fjFinalScores.length > 0) {
     return (
-      <div className="relative min-h-screen bar-bg text-white flex flex-col items-center justify-center p-6 text-center overflow-y-auto">
+      <>
         {scoreOverlayEl}
         <Confetti active={showConfetti} onDone={() => setShowConfetti(false)} />
-        {iWon ? (
-          <>
-            <p className="text-6xl mb-4" style={{ animation: 'trophy-float 2.5s ease-in-out infinite' }}>🏆</p>
-            <p className="text-gray-500 text-xs uppercase tracking-widest mb-2"
-              style={{ animation: 'slide-up-in 0.4s ease-out both' }}>Game Over</p>
-            <p className="text-5xl font-black text-yellow-400 mb-2 leading-tight"
-              style={{ animation: 'pop-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both' }}>
-              Champions!
-            </p>
-            <p className="text-gray-300 font-semibold mb-8"
-              style={{ animation: 'slide-up-in 0.4s ease-out 0.4s both' }}>
-              {winner.name} takes the night 🍻
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="text-gray-500 text-xs uppercase tracking-widest mb-2"
-              style={{ animation: 'slide-up-in 0.4s ease-out both' }}>Game Over</p>
-            <p className="text-3xl font-black text-yellow-400 mb-4"
-              style={{ animation: 'pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both' }}>
-              {winner?.name ?? '?'} wins!
-            </p>
-            {myEntry && (
-              <div className="mb-6" style={{ animation: 'slide-up-in 0.5s ease-out 0.3s both' }}>
-                <p className="text-gray-500 text-xs uppercase tracking-widest mb-0.5">You finished</p>
-                <p className="text-5xl font-black text-white leading-none">{ordinal(myFinIdx + 1)}</p>
-              </div>
-            )}
-          </>
-        )}
-        {finalStandings.length > 0 && (() => {
-          // Collapsed: the three podium places, plus your own row if you missed
-          // them — so you never have to expand just to find your own result.
-          const podium  = finalStandings.slice(0, 3)
-          const myPinned = !showAllStandings && myFinIdx >= 3 ? finalStandings[myFinIdx] : null
-          const shown   = showAllStandings ? finalStandings : podium
-          const hiddenCount = finalStandings.length - podium.length - (myPinned ? 1 : 0)
-
-          const row = (t: typeof finalStandings[number], rank: number, delay: number) => (
-            <div key={t.id}
-              className={`flex items-center gap-3 rounded-xl px-4 py-3 ${t.id === myTeam?.id ? 'bg-yellow-400/10 border border-yellow-400/30' : 'glass-card'}`}
-              style={{ animation: `slide-up-in 0.4s ease-out ${delay}s both` }}>
-              <span className="w-6 text-center shrink-0">
-                {rank < 3 ? medals[rank] : <span className="text-gray-600 font-mono text-sm">{rank + 1}</span>}
-              </span>
-              <span className="flex-1 font-semibold text-left truncate">{t.name}</span>
-              <span className={`font-mono font-black text-sm ${t.score < 0 ? 'text-red-400' : 'text-yellow-400'}`}>{t.score.toLocaleString()}</span>
-            </div>
-          )
-
-          return (
-            <div className="w-full max-w-xs space-y-2 mb-6">
-              {shown.map((t, i) => row(t, i, 0.5 + i * 0.1))}
-              {myPinned && (
-                <>
-                  <p className="text-gray-700 text-center text-xs leading-none">···</p>
-                  {row(myPinned, myFinIdx, 0.8)}
-                </>
-              )}
-              {!showAllStandings && hiddenCount > 0 && (
-                <button
-                  onClick={() => setShowAllStandings(true)}
-                  className="w-full py-2.5 rounded-xl text-xs font-bold text-amber-300/80 hover:text-amber-300 border border-amber-400/20 hover:border-amber-400/40 transition-colors"
-                  style={{ animation: 'slide-up-in 0.4s ease-out 0.85s both' }}
-                >
-                  Show all {finalStandings.length} teams ▾
-                </button>
-              )}
-              {showAllStandings && (
-                <button
-                  onClick={() => setShowAllStandings(false)}
-                  className="w-full py-2.5 rounded-xl text-xs font-bold text-gray-500 hover:text-gray-300 transition-colors"
-                >
-                  Show less ▴
-                </button>
-              )}
-            </div>
-          )
-        })()}
-        {myEntry && !iWon && (
-          <p className="text-gray-400 text-sm">Your final score: <span className="text-white font-black">{myEntry.score.toLocaleString()}</span></p>
-        )}
-        <MailingListSignup roomId={room?.id} teamName={myTeam?.name}
-          style={{ marginTop: '1.5rem', animation: 'slide-up-in 0.4s ease-out 0.75s both' }} />
-        <TipJar style={{ marginTop: '1rem', width: '100%', maxWidth: '20rem', animation: 'slide-up-in 0.4s ease-out 0.8s both' }} />
-        <div className="w-full flex justify-center" style={{ marginTop: '1rem', animation: 'slide-up-in 0.4s ease-out 0.85s both' }}>
-          <FeedbackForm roomId={room?.id} teamId={myTeam?.id} teamName={myTeam?.name} />
-        </div>
-        <VenueFooter style={{ marginTop: '1.5rem', animation: 'slide-up-in 0.4s ease-out 0.9s both' }} />
-        <button onClick={handleLeave} disabled={loading} className="mt-6 px-5 py-2 text-sm font-medium text-yellow-400 border border-yellow-500 rounded-lg hover:bg-yellow-500 hover:text-black transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-          {loading ? 'Leaving…' : 'Leave'}
-        </button>
-        {error && <p className="text-red-400 text-sm text-center mt-3">{error}</p>}
-      </div>
+        <PlayerResults key={room?.id} roomId={room?.id} team={myTeam}
+          scores={fjFinalScores} history={room?.score_snapshots}
+          onLeave={handleLeave} leaving={loading} error={error} />
+      </>
     )
   }
 
@@ -3000,20 +2877,19 @@ export default function PlayView() {
     const leader    = standings[0]
     const myEntry   = myIdx >= 0 ? standings[myIdx] : null
     const gap       = myEntry && leader ? leader.score - myEntry.score : 0
-    const medals    = ['🥇', '🥈', '🥉']
+    const place = placesByScore(standings.map(t => t.score))
     // End-of-game recap vs. the intermission after a regular round. The round's
     // own copy (title, "what's next" line) comes from the central round model.
     const isFinalMap = fjSubPhase === 'done' || room?.status === 'finished'
     const mapRound   = isFinalMap ? null : roundDefinition(statusToRound(room?.status) ?? FIRST_ROUND)
     return (
-      <div className="min-h-screen bar-bg text-white flex flex-col p-5 overflow-y-auto">
+      <div className="ti-end-round min-h-screen bar-bg text-white flex flex-col p-5 overflow-y-auto">
         <div className="text-center mb-3 shrink-0">
           <p className="text-xs text-gray-500 uppercase tracking-widest mb-1"
             style={{ animation: 'slide-up-in 0.4s ease-out both' }}>
             {mapRound ? mapRound.intermission.eyebrow : 'The whole game, every swing'}
           </p>
-          <p className="text-3xl font-black text-yellow-400"
-            style={{ animation: 'pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both' }}>
+          <p className="ti-title">
             {mapRound ? mapRound.intermission.title : '🍻 The Final Pour'}
           </p>
         </div>
@@ -3022,8 +2898,7 @@ export default function PlayView() {
         {myEntry && (
           <div className="text-center mb-3 shrink-0"
             style={{ animation: 'slide-up-in 0.5s ease-out 0.3s both' }}>
-            <p className="text-gray-500 text-xs uppercase tracking-widest mb-0.5">You're in</p>
-            <p className="text-5xl font-black text-white leading-none mb-1">{ordinal(myIdx + 1)}</p>
+            <div className="ti-medal"><SealFace /><span>{ordinal(place(myEntry.score))}</span></div>
             <p className="text-sm font-semibold">
               {myIdx === 0 ? (
                 standings.length > 1 && standings[1].score === myEntry.score
@@ -3038,8 +2913,9 @@ export default function PlayView() {
           </div>
         )}
 
-        <div className="shrink-0" style={{ height: '38vh', animation: 'slide-up-in 0.5s ease-out 0.45s both' }}>
+        <div className="ti-round-chart shrink-0" style={{ height: 'clamp(235px, 38vh, 90vw)', animation: 'slide-up-in 0.5s ease-out 0.45s both' }}>
           <ScoreHistoryChart
+            compact recap
             snapshots={intermissionSnapshots}
             teamNames={teamNameMap}
             teamIds={teamIds}
@@ -3048,9 +2924,11 @@ export default function PlayView() {
           />
         </div>
 
+        <p className="mt-3 text-center text-sm text-gray-300">Tap a team to follow its line.</p>
         <div className="mt-3 space-y-2 shrink-0">
           {standings.map((t, i) => (
             <button key={t.id}
+              aria-pressed={t.id === chartSelectedId}
               onClick={() => toggleChartTeam(t.id)}
               className={`w-full flex items-center gap-3 rounded-xl px-4 py-3 text-left ${
                 t.id === myTeam?.id ? 'bg-yellow-400/10 border border-yellow-400/30' : 'glass-card'
@@ -3061,7 +2939,7 @@ export default function PlayView() {
                 boxShadow: t.id === chartSelectedId ? `inset 0 0 0 2px ${getTeamColor(t.id, teamIds)}` : undefined,
               }}>
               <span className="w-6 text-center shrink-0">
-                {i < 3 ? medals[i] : <span className="text-gray-600 font-mono text-sm">{i + 1}</span>}
+                {placeLabel(place(t.score))}
               </span>
               <span className="w-2.5 h-2.5 rounded-full shrink-0"
                 style={{ background: getTeamColor(t.id, teamIds) }} />
@@ -3237,14 +3115,14 @@ export default function PlayView() {
       <>
         {scoreChip}
         <div className="max-w-sm mx-auto w-full flex-1 min-h-0 flex flex-col">
-          {/* Jeopardy-style: the picked tile fills the orange screen. Category + value
+          {/* Jeopardy-style: the picked tile fills the question screen. Category + value
               while the host reads; the clue takes over the same space when the buzzer
               opens. This region gets whatever room is above the bar + button group,
               which is pinned to the bottom, so a long clue shrinks its type (FitClue,
               16px floor) and never moves the button. */}
           {armed ? (
             <>
-              <p className="shrink-0 pt-16 text-center text-amber-300/80 text-xs uppercase tracking-[0.2em] truncate">
+              <p className="shrink-0 pt-20 text-center ti-label truncate">
                 {categoryName}{categoryName && pointValue != null && ' · '}{pointValue != null && `$${pointValue}`}
               </p>
               <FitClue text={clue} label="" showLabel={false} plain min={16} max={36}
@@ -3253,8 +3131,8 @@ export default function PlayView() {
             </>
           ) : (
             <div className="flex-1 min-h-0 mb-4 pt-12 flex flex-col items-center justify-center text-center overflow-hidden">
-              <p className="text-amber-300/80 text-xs uppercase tracking-[0.2em] mb-6">Category</p>
-              <p className="font-black text-white leading-tight mb-3"
+              <p className="ti-label mb-4">Category</p>
+              <p className="ti-stage-heading text-white leading-tight mb-3"
                 style={{ fontSize: 'clamp(1.75rem, 7vw, 3rem)' }}>
                 {categoryName}
               </p>
@@ -3263,7 +3141,7 @@ export default function PlayView() {
               )}
               {/* No clue text yet: it stays hidden until the host opens the buzzer,
                   so teams have to listen to the host read it */}
-              <p className="text-amber-100/60 text-sm animate-pulse">Listen up — the buzzer opens when the host finishes reading</p>
+              <p className="text-amber-100 text-base font-semibold">Tap once when WAIT changes to TAP IN!</p>
             </div>
           )}
 
@@ -3272,13 +3150,13 @@ export default function PlayView() {
           {showWindowBar && (
             <div className="shrink-0 mb-4">
               <div className="flex justify-between items-center mb-1">
-                <p className="text-xs text-amber-100/50 uppercase tracking-wider">Buzz window</p>
-                <span className={`inline-block font-mono font-black text-lg tabular-nums ${!armed ? 'text-amber-100/30' : buzzTimerLow ? 'text-red-400' : 'text-white'}`}
+                <p className="ti-label">Buzz window</p>
+                <span className={`inline-block font-mono font-black text-lg tabular-nums ${!armed ? 'text-gray-400' : buzzTimerLow ? 'text-red-400' : 'text-white'}`}
                   style={buzzTimerLow ? { animation: 'timer-pulse 0.8s ease-in-out infinite' } : undefined}>
                   {armed ? buzzWindowRemaining : 25}s
                 </span>
               </div>
-              <div className="w-full h-2 bg-black/30 rounded-full overflow-hidden">
+              <div className="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
                 <div
                   className={`h-full w-full origin-left transition-[transform,background-color] duration-1000 ease-linear ${!armed ? 'bg-white/20' : buzzTimerLow ? 'bg-red-500' : 'bg-yellow-400'}`}
                   style={{ transform: `scaleX(${Math.max(0, Math.min(1, (buzzWindowPct) / 100))})` }}
@@ -3297,7 +3175,7 @@ export default function PlayView() {
                 </p>
               )}
               {!armed && !buzzLockedOut && preBuzzTaps > 0 && (
-                <p className="text-amber-400 text-sm font-semibold">Easy — early taps lock your team out</p>
+                <p className="text-amber-400 text-sm font-semibold">3 taps in 1.5s lock out your team</p>
               )}
             </div>
             {buzzLockedOut ? (
@@ -3312,105 +3190,27 @@ export default function PlayView() {
                 Buzz window closed
               </div>
             ) : !armed ? (
-              // Pre-armed: same tap + button, unlit. Taps here feed the anti-spam
-              // counter (3 in 1.5s locks the team out) instead of buzzing.
-              <div className="flex flex-col items-center" style={{ filter: 'grayscale(1)', opacity: 0.45 }}>
-                <div aria-hidden className="w-10 h-10 rounded-full z-10 mb-[-4px]"
-                  style={{
-                    background: 'radial-gradient(circle at 35% 30%, #f5e6c8, #b8863b 55%, #6b4a1f 100%)',
-                    boxShadow: '0 2px 5px rgba(0,0,0,0.55), inset 0 -2px 4px rgba(0,0,0,0.25)',
-                  }}
-                />
-                <div aria-hidden className="w-3.5 h-6 rounded-sm"
-                  style={{
-                    background: 'linear-gradient(180deg, #a3a3a3 0%, #525252 100%)',
-                    boxShadow: 'inset 0 0 2px rgba(255,255,255,0.35)',
-                  }}
-                />
-                <button
-                  type="button"
-                  aria-disabled
-                  onPointerDown={handlePreBuzzTap}
-                  className="relative w-full rounded-3xl font-black text-5xl tracking-wide text-white/70 select-none"
-                  style={{
-                    minHeight: 'clamp(150px, 26vh, 250px)',
-                    touchAction: 'none',
-                    WebkitTapHighlightColor: 'transparent',
-                    WebkitUserSelect: 'none',
-                    background: 'linear-gradient(180deg, #f87171 0%, #dc2626 45%, #991b1b 100%)',
-                    boxShadow: 'inset 0 2px 0 rgba(255,255,255,0.25), inset 0 -4px 8px rgba(0,0,0,0.35)',
-                  }}
-                >
-                  TAP IN!
-                </button>
-              </div>
+              // Keep separate buttons: a press started during WAIT cannot submit on release.
+              <button key="wait" type="button" aria-disabled onPointerDown={handlePreBuzzTap}
+                className="ti-buzzer ti-waiting">WAIT</button>
             ) : (
-              // Armed. Mounting lit fades up from the pre-armed grey, so the open reads
-              // as the buzzer switching on rather than a new screen.
-              <div className="flex flex-col items-center transition-transform active:translate-y-[3px] active:scale-[0.98]"
-                style={{ animation: 'buzzer-ignite 0.35s ease-out' }}>
-                {/* Tap handle — same brass knob + steel neck as the board's tap wall,
-                    so pulling the tap IS the buzz. Decorative; the button below is the target. */}
-                <div
-                  aria-hidden
-                  className="w-10 h-10 rounded-full z-10 mb-[-4px]"
-                  style={{
-                    background: 'radial-gradient(circle at 35% 30%, #f5e6c8, #b8863b 55%, #6b4a1f 100%)',
-                    boxShadow: '0 2px 5px rgba(0,0,0,0.55), inset 0 -2px 4px rgba(0,0,0,0.25)',
-                  }}
-                />
-                <div
-                  aria-hidden
-                  className="w-3.5 h-6 rounded-sm"
-                  style={{
-                    background: 'linear-gradient(180deg, #a3a3a3 0%, #525252 100%)',
-                    boxShadow: 'inset 0 0 2px rgba(255,255,255,0.35)',
-                  }}
-                />
-                <div className="relative w-full">
-                  {/* Glow lives on its own layer animating opacity (composited) — the old
-                      box-shadow keyframe animation repainted the big button every frame,
-                      a suspect in the iOS "bar hangs" reports */}
+              <button key="live" type="button" onPointerDown={handleBuzzPointerDown} onClick={handleBuzzClick}
+                disabled={buzzing} className="ti-buzzer ti-live">
+                {ripples.map(r => (
                   <span
-                    aria-hidden
-                    className="absolute inset-0 rounded-3xl pointer-events-none"
+                    key={r.id}
+                    className="absolute rounded-full bg-white pointer-events-none"
                     style={{
-                      boxShadow: '0 0 55px 10px rgba(220, 38, 38, 0.7)',
-                      animation: 'glow-pulse 1.6s ease-in-out infinite',
+                      left: r.x - 24,
+                      top: r.y - 24,
+                      width: 48,
+                      height: 48,
+                      animation: 'buzz-ripple 0.9s ease-out forwards',
                     }}
                   />
-                  <button
-                    onPointerDown={handleBuzzPointerDown}
-                    onClick={handleBuzzClick}
-                    disabled={buzzing}
-                    className="relative overflow-hidden w-full rounded-3xl font-black text-5xl tracking-wide text-white disabled:opacity-60 select-none"
-                    style={{
-                      minHeight: 'clamp(150px, 26vh, 250px)',
-                      touchAction: 'none',
-                      WebkitTapHighlightColor: 'transparent',
-                      WebkitUserSelect: 'none',
-                      background: 'linear-gradient(180deg, #f87171 0%, #dc2626 45%, #991b1b 100%)',
-                      boxShadow: 'inset 0 2px 0 rgba(255,255,255,0.25), inset 0 -4px 8px rgba(0,0,0,0.35)',
-                      textShadow: '0 2px 4px rgba(0,0,0,0.4)',
-                    }}
-                  >
-                    {ripples.map(r => (
-                      <span
-                        key={r.id}
-                        className="absolute rounded-full bg-white pointer-events-none"
-                        style={{
-                          left: r.x - 24,
-                          top: r.y - 24,
-                          width: 48,
-                          height: 48,
-                          animation: 'buzz-ripple 0.9s ease-out forwards',
-                        }}
-                      />
-                    ))}
-                    {buzzing ? '…' : 'TAP IN!'}
-                  </button>
-                </div>
-              </div>
+                ))}
+                {buzzing ? '…' : 'TAP IN!'}
+              </button>
             )}
           </div>
         </div>
@@ -3439,7 +3239,7 @@ export default function PlayView() {
         {/* Round 2 / Round 3 opener splash — fires in sync with the projector */}
         {playerRoundSplash !== null && (
           <div className="fixed inset-0 z-[90] bg-gray-950/95 flex flex-col items-center justify-center pointer-events-none text-center p-6">
-            <p className="text-6xl font-black text-yellow-400 mb-3"
+            <p className="ti-stage-heading text-6xl text-yellow-400 mb-3"
               style={{ animation: 'round-splash-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both' }}>
               {roundDefinition(playerRoundSplash).splash}
             </p>
@@ -3458,9 +3258,9 @@ export default function PlayView() {
           ) : catRevealIds != null ? (
             // During the intros nobody can pick — don't flash "Your pick!" over
             // a board of disabled glasses
-            <p className="text-amber-300 font-black text-lg">🍺 Category reveal — eyes on the big screen!</p>
+            <p className="text-amber-300 font-black text-lg">{showingRules ? 'How to play — eyes on the big screen!' : 'Category reveal · Watch the big screen'}</p>
           ) : isMyTurnNow ? (
-            <p className="text-yellow-400 font-black text-xl animate-pulse">
+            <p className="ti-stage-heading text-yellow-400 text-2xl">
               {selectionClaiming ? 'Locking your pick…' : room?.pending_question_id ? 'Pick locked!' : 'Your pick!'}
             </p>
           ) : turnTeamName ? (
@@ -3592,8 +3392,8 @@ export default function PlayView() {
                   <p className="text-amber-400 font-black text-sm">🍺 DOUBLE TAP! — {previewInfo.doubleTapWager} pts wagered</p>
                 </div>
               )}
-              <p className="text-amber-300/80 text-xs uppercase tracking-[0.2em] mb-6">Category</p>
-              <p className="font-black text-white leading-tight mb-3"
+              <p className="ti-label mb-4">Category</p>
+              <p className="ti-stage-heading text-white leading-tight mb-3"
                 style={{ fontSize: 'clamp(1.75rem, 7vw, 3rem)' }}>
                 {previewInfo.categoryName}
               </p>
@@ -3612,7 +3412,7 @@ export default function PlayView() {
                     : "🔒 Too many early taps — your team is locked out of this one"}
                 </p>
               ) : preBuzzTaps > 0 ? (
-                <p className="text-amber-400 text-xs font-semibold mt-3">Easy — tapping before the buzzer opens will lock your team out</p>
+                <p className="text-amber-400 text-xs font-semibold mt-3">3 early taps in 1.5 seconds lock out your team</p>
               ) : null}
               <QuipCycler />
               {/* Anti-spam catcher. Only taps landing where the buzz button WILL be
@@ -3713,7 +3513,7 @@ export default function PlayView() {
     )
   }
 
-  // Non-DT answer phase: this team buzzed (me or a teammate), now has 10s to type response
+  // Non-DT answer phase: this team buzzed (me or a teammate), has a shared 15s answer window
   if (timerPayload?.team_id === myTeam?.id && !responseSubmitted && !isDt) {
     const ansTimer    = timeRemaining ?? 15
     const ansTimerPct = (ansTimer / 15) * 100
@@ -3791,7 +3591,7 @@ export default function PlayView() {
             <p className="text-gray-400 text-lg mb-6">in the queue</p>
           </>
         ) : (
-          <p className="text-2xl font-black text-white mb-6">Buzzed in!</p>
+          <p className="ti-stage-heading text-3xl text-white mb-6">Buzzed in!</p>
         )}
         {responseText ? (
           <div className="glass-card rounded-2xl px-6 py-4 max-w-xs">

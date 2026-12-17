@@ -1,9 +1,13 @@
+import { placesByScore } from '../lib/standings'
 import { useState } from 'react'
 import type { ScoreSnapshot } from '../lib/types'
 
 export type { ScoreSnapshot }
 
 interface Props {
+  compact?: boolean
+  /** Phone recap shows the exact selected score in its own HTML row. */
+  recap?: boolean
   snapshots: ScoreSnapshot[]
   teamNames: Map<string, string>
   /** All team IDs that should appear — needed so we can add Start (0) for everyone */
@@ -66,7 +70,7 @@ function niceStep(raw: number): number {
 // path instead of being re-sorted on top. Re-sorting keyed SVG children moves DOM nodes,
 // which restarts their CSS intro animations — the whole chart would blank and redraw on
 // every tap. Same reason `drew` freezes the intro styles once the animation finishes.
-export default function ScoreHistoryChart({ snapshots, teamNames, teamIds, highlightTeamId, selectedTeamId, onSelectTeam, hideDetailBar }: Props) {
+export default function ScoreHistoryChart({ snapshots, teamNames, teamIds, highlightTeamId, selectedTeamId, onSelectTeam, hideDetailBar, recap = false, compact = false }: Props) {
   const [internalSelectedId, setInternalSelectedId] = useState<string | null>(highlightTeamId ?? null)
   const controlled = selectedTeamId !== undefined
   const selectedId = controlled ? selectedTeamId : internalSelectedId
@@ -96,10 +100,10 @@ export default function ScoreHistoryChart({ snapshots, teamNames, teamIds, highl
   // ── Geometry (viewBox units; SVG scales to fit its container) ──
   const S = steps.length
   const W = 1000
-  const PAD_L = 92  // room for the y-axis point labels
-  const PAD_R = 118 // room for the final-score labels at the line ends
-  const PAD_T = 26
-  const PAD_B = 40
+  const PAD_L = recap ? Math.max(150, 22 + 29 * Math.max(maxV.toLocaleString().length, minV.toLocaleString().length)) : compact ? 164 : 122  // room for the y-axis point labels
+  const PAD_R = recap ? 28 : compact ? 168 : 136 // room for the final-score labels at the line ends
+  const PAD_T = recap ? 36 : 26
+  const PAD_B = recap ? 82 : compact ? 60 : 40
   const H = 640
   const plotR = W - PAD_R
   const plotB = H - PAD_B
@@ -109,11 +113,7 @@ export default function ScoreHistoryChart({ snapshots, teamNames, teamIds, highl
 
   const finalScores = steps[S - 1]
 
-  // Final ranking (for the detail bar ordinal), ties broken stably by team order
-  const finalRank = new Map(
-    [...teamIds].sort((a, b) => (finalScores.get(b) ?? 0) - (finalScores.get(a) ?? 0))
-      .map((id, i) => [id, i])
-  )
+  const place = placesByScore(teamIds.map(id => finalScores.get(id) ?? 0))
 
   // Y gridlines on friendly values between the extremes; the exact max/min get their
   // own labels at the very top/bottom, and gridline labels too close to them yield.
@@ -121,7 +121,7 @@ export default function ScoreHistoryChart({ snapshots, teamNames, teamIds, highl
   const gridTicks: number[] = []
   // `v === 0 ? 0 : v` normalizes JS negative zero (Math.ceil of a negative fraction)
   for (let v = Math.ceil(minV / step) * step; v <= maxV + 1e-9; v += step) gridTicks.push(v === 0 ? 0 : v)
-  const EDGE_GAP = 34
+  const EDGE_GAP = compact ? 50 : 34
   const labeledTicks = gridTicks.filter(v =>
     yOf(v) > PAD_T + EDGE_GAP && yOf(v) < plotB - EDGE_GAP
   )
@@ -138,7 +138,7 @@ export default function ScoreHistoryChart({ snapshots, teamNames, teamIds, highl
   // Right-edge final score labels sit at each line's end y — nudged apart so teams
   // that finish close together stay readable.
   const scoreLabelY: Map<string, number> = (() => {
-    const MIN_GAP = 30
+    const MIN_GAP = compact ? 40 : 30
     const entries = teamIds
       .map(id => ({ id, y: yOf(finalScores.get(id) ?? 0) }))
       .sort((a, b) => a.y - b.y)
@@ -175,7 +175,6 @@ export default function ScoreHistoryChart({ snapshots, teamNames, teamIds, highl
 
   const selName  = selectedId ? (teamNames.get(selectedId) ?? '?') : null
   const selScore = selectedId ? (finalScores.get(selectedId) ?? 0) : 0
-  const selPos   = selectedId ? (finalRank.get(selectedId) ?? 0) : 0
   const selColor = selectedId ? getTeamColor(selectedId, teamIds) : '#6b7280'
 
   return (
@@ -189,18 +188,18 @@ export default function ScoreHistoryChart({ snapshots, teamNames, teamIds, highl
               strokeDasharray={v === 0 ? undefined : '3 8'} />
           ))}
           {labeledTicks.map(v => (
-            <text key={v} x={PAD_L - 14} y={yOf(v) + 8} fill="#4b5563" fontSize={22}
+            <text key={v} x={PAD_L - 14} y={yOf(v) + 8} fill="#94a3b8" fontSize={compact ? 34 : 22}
               fontWeight={600} textAnchor="end" fontFamily="ui-monospace, monospace">
               {v.toLocaleString()}
             </text>
           ))}
 
           {/* The y-axis extremes: highest and lowest score held at any point */}
-          <text x={PAD_L - 14} y={PAD_T + 8} fill="#9ca3af" fontSize={24} fontWeight={800}
+          <text x={PAD_L - 14} y={PAD_T + 8} fill="#9ca3af" fontSize={compact ? 36 : 24} fontWeight={800}
             textAnchor="end" fontFamily="ui-monospace, monospace">
             {maxV.toLocaleString()}
           </text>
-          <text x={PAD_L - 14} y={plotB + 8} fill="#9ca3af" fontSize={24} fontWeight={800}
+          <text x={PAD_L - 14} y={plotB + 8} fill="#9ca3af" fontSize={compact ? 36 : 24} fontWeight={800}
             textAnchor="end" fontFamily="ui-monospace, monospace">
             {minV.toLocaleString()}
           </text>
@@ -210,18 +209,18 @@ export default function ScoreHistoryChart({ snapshots, teamNames, teamIds, highl
             <line key={i} x1={x(i)} y1={plotB + 6} x2={x(i)} y2={plotB + 14}
               stroke="#374151" strokeWidth={2} />
           ))}
-          <text x={PAD_L} y={H - 8} fill="#6b7280" fontSize={22} fontWeight={700}
+          <text x={PAD_L} y={H - 8} fill="#94a3b8" fontSize={compact ? 34 : 22} fontWeight={700}
             style={{ letterSpacing: '0.15em' }}>
             START
           </text>
-          <text x={plotR} y={H - 8} fill="#6b7280" fontSize={22} fontWeight={700}
+          <text x={plotR} y={H - 8} fill="#94a3b8" fontSize={compact ? 34 : 22} fontWeight={700}
             textAnchor="end" style={{ letterSpacing: '0.15em' }}>
             FINAL
           </text>
 
           {/* X-axis question numbers — where each swing happened during the round */}
-          {xTickSteps.map(i => (
-            <text key={i} x={x(i)} y={H - 8} fill="#4b5563" fontSize={20} fontWeight={600}
+          {!compact && xTickSteps.map(i => (
+            <text key={i} x={x(i)} y={H - 8} fill="#94a3b8" fontSize={20} fontWeight={600}
               textAnchor="middle" fontFamily="ui-monospace, monospace">
               {snapshots[i - 1]?.label ?? `#${i}`}
             </text>
@@ -263,10 +262,11 @@ export default function ScoreHistoryChart({ snapshots, teamNames, teamIds, highl
             />
           ))}
 
-          {/* Final scores down the right edge, nudged apart when teams finish close */}
-          {teamIds.map(id => (
-            <text key={id} x={plotR + 18} y={(scoreLabelY.get(id) ?? yOf(finalScores.get(id) ?? 0)) + 9}
-              fill={getTeamColor(id, teamIds)} fontSize={26}
+          {/* On phones, label only the highlighted line. The standings list
+              supplies all values without tiny, overlapping numbers. */}
+          {!recap && teamIds.filter(id => !compact || id === selectedId).map(id => (
+            <text key={id} x={plotR + 18} y={(compact ? yOf(finalScores.get(id) ?? 0) : scoreLabelY.get(id) ?? 0) + 9}
+              fill={getTeamColor(id, teamIds)} fontSize={compact ? 36 : 26}
               fontWeight={id === selectedId ? 800 : 700}
               fontFamily="ui-monospace, monospace"
               style={dotStyle({ cursor: 'pointer' })}
@@ -296,7 +296,7 @@ export default function ScoreHistoryChart({ snapshots, teamNames, teamIds, highl
             <span className="rounded-full shrink-0"
               style={{ width: 'clamp(10px, 1.2vw, 16px)', height: 'clamp(10px, 1.2vw, 16px)', background: selColor }} />
             <span className="font-black shrink-0" style={{ color: selColor, fontSize: 'clamp(0.9rem, 1.8vw, 1.4rem)' }}>
-              {ordinal(selPos + 1)}
+              {ordinal(place(selScore))}
             </span>
             <span className="font-bold text-white truncate" style={{ fontSize: 'clamp(0.9rem, 1.8vw, 1.4rem)' }}>
               {selName}

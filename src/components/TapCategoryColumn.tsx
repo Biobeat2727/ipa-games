@@ -238,9 +238,9 @@ export function TapHeader({ categoryName, reveal = 'shown' }: { categoryName: st
       <div
         className="relative w-full text-center rounded-lg px-2 py-3"
         style={{
-          background: 'linear-gradient(180deg, #92400e 0%, #78350f 55%, #451a03 100%)',
-          border: '1px solid rgba(0,0,0,0.4)',
-          boxShadow: '0 2px 0 rgba(255,255,255,0.08) inset, 0 3px 6px rgba(0,0,0,0.4)',
+          background: 'var(--panel)',
+          border: '1px solid var(--seam)',
+          boxShadow: 'inset 0 3px var(--honey)',
           // The revealing sign pops over its neighbors; overflow stays visible
           // for the scaled-up frame, and z-index lifts it above the board.
           overflow: reveal === 'revealing' ? 'visible' : 'hidden',
@@ -248,12 +248,12 @@ export function TapHeader({ categoryName, reveal = 'shown' }: { categoryName: st
           animation: reveal === 'revealing' ? 'cat-reveal-pop 1s cubic-bezier(0.34, 1.4, 0.5, 1) both' : undefined,
         }}
       >
-        <div className="absolute inset-x-0 top-0 h-[3px] bg-white/10" />
+        <div className="absolute inset-x-0 top-0 h-[3px] bg-amber-400/10" />
         {/* The real name always occupies the layout (invisible while hidden) so
             the header row doesn't jump taller when a two-line name reveals */}
         <p
           ref={textRef}
-          className="relative font-black uppercase leading-tight text-amber-50"
+          className="relative font-bold uppercase leading-tight text-amber-100"
           style={{
             fontSize: fontScale === 1 ? SIGN_BASE_FONT : `calc(${SIGN_BASE_FONT} * ${fontScale.toFixed(3)})`,
             letterSpacing: '0.02em',

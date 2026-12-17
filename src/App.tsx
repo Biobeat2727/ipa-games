@@ -1,12 +1,14 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import PlayView from './routes/play'
-import HostView from './routes/host'
-import ProjectorView from './routes/projector'
-import TapPreview from './routes/preview/TapPreview'
-import ScoreMapReplay from './routes/preview/ScoreMapReplay'
 import ErrorBoundary from './components/ErrorBoundary'
 import ConnectionBanner from './components/ConnectionBanner'
+import Wordmark from './components/Wordmark'
+
+const HostView = lazy(() => import('./routes/host'))
+const ProjectorView = lazy(() => import('./routes/projector'))
+const TapPreview = lazy(() => import('./routes/preview/TapPreview'))
+const ScoreMapReplay = lazy(() => import('./routes/preview/ScoreMapReplay'))
 
 // A phone held sideways. Reads the device's orientation, not the viewport's
 // shape: with interactive-widget=resizes-content the on-screen keyboard shrinks
@@ -52,28 +54,35 @@ function PlayWithLandscapeGuard() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/play" element={
-        <ErrorBoundary>
-          <ConnectionBanner />
-          <PlayWithLandscapeGuard />
-        </ErrorBoundary>
-      } />
-      <Route path="/host" element={
-        <ErrorBoundary>
-          <ConnectionBanner />
-          <HostView />
-        </ErrorBoundary>
-      } />
-      <Route path="/projector" element={
-        <ErrorBoundary>
-          <ConnectionBanner />
-          <ProjectorView />
-        </ErrorBoundary>
-      } />
-      <Route path="/preview" element={<TapPreview />} />
-      <Route path="/preview/score-map" element={<ScoreMapReplay />} />
-      <Route path="*" element={<Navigate to="/play" replace />} />
-    </Routes>
+    <Suspense fallback={
+      <div role="status" className="min-h-screen flex flex-col items-center justify-center gap-5 p-6 text-amber-100">
+        <Wordmark className="h-[100px]" />
+        Opening…
+      </div>
+    }>
+      <Routes>
+        <Route path="/play" element={
+          <ErrorBoundary>
+            <ConnectionBanner />
+            <PlayWithLandscapeGuard />
+          </ErrorBoundary>
+        } />
+        <Route path="/host" element={
+          <ErrorBoundary>
+            <ConnectionBanner />
+            <HostView />
+          </ErrorBoundary>
+        } />
+        <Route path="/projector" element={
+          <ErrorBoundary>
+            <ConnectionBanner />
+            <ProjectorView />
+          </ErrorBoundary>
+        } />
+        <Route path="/preview" element={<TapPreview />} />
+        <Route path="/preview/score-map" element={<ScoreMapReplay />} />
+        <Route path="*" element={<Navigate to="/play" replace />} />
+      </Routes>
+    </Suspense>
   )
 }
