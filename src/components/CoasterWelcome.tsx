@@ -40,7 +40,13 @@ function googleCalendar({ start, end }: GameTime) {
     action: 'TEMPLATE', text: title, details: instructions,
     dates: stamp(start) + '/' + stamp(end), stz: timeZone, etz: timeZone,
   })
-  return 'https://calendar.google.com/calendar/r/eventedit?' + params
+  const web = 'https://calendar.google.com/calendar/r/eventedit?' + params
+  // Android Chrome can hand a direct, user-tapped intent link to Google Calendar.
+  // Keep the same event in the fallback if no app accepts the template.
+  const app = 'intent://www.google.com/calendar/render?' + params.toString().replace(/\+/g, '%20')
+    + '#Intent;scheme=https;package=com.google.android.calendar;action=android.intent.action.VIEW;'
+    + 'S.browser_fallback_url=' + encodeURIComponent(web) + ';end'
+  return { web, app }
 }
 
 function downloadCalendar(game: GameTime) {
@@ -93,6 +99,8 @@ function PracticeClue() {
 export default function CoasterWelcome() {
   const [game, setGame] = useState(() => nextGame(new Date()))
   const [signup, setSignup] = useState(false)
+  const android = /Android/i.test(navigator.userAgent)
+  const calendar = googleCalendar(game)
   useEffect(() => {
     const refresh = () => {
       const next = nextGame(new Date())
@@ -116,11 +124,15 @@ export default function CoasterWelcome() {
         <p className="date">{game.caption}</p>
         <h3>Join the next game</h3>
         <p>Scan this coaster again on game night. No app to download.</p>
-        <a className="primary" href={googleCalendar(game)} target="_blank" rel="noopener noreferrer">
+        <a className="primary" href={android ? calendar.app : calendar.web}
+          target={android ? undefined : '_blank'} rel="noopener noreferrer">
           Open in Google Calendar
         </a>
         <details className="calendar-options">
-          <summary>Other calendars</summary>
+          <summary>{android ? 'More calendar options' : 'Other calendars'}</summary>
+          {android && <a className="link" href={calendar.web} target="_blank" rel="noopener noreferrer">
+            Open Google Calendar in browser
+          </a>}
           <p>For Apple Calendar, Outlook, or another calendar, open the file to review and save the event.</p>
           <button className="link" onClick={() => downloadCalendar(game)}>Download calendar file (.ics)</button>
         </details>
