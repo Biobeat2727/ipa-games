@@ -23,20 +23,33 @@ export function nextGame(now: Date) {
   // Friday 00:00 UTC is Thursday 4 or 5 PM Pacific. Check the target week's offset.
   const midnight = day + (offset + 1) * 86400000
   const start = new Date(midnight + (17 - localParts(new Date(midnight)).hour) * 3600000)
-  return { start, caption: (offset === 0 ? 'Today' : dateLabel.format(start)) + ' · 5 PM Pacific' }
+  const end = new Date(start.getTime() + 2 * 60 * 60 * 1000)
+  return { start, end, caption: (offset === 0 ? 'Today' : dateLabel.format(start)) + ' · 5–7 PM Pacific' }
 }
 
 function stamp(d: Date) {
   return d.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z/, 'Z')
 }
 
-function saveGame() {
-  const start = stamp(nextGame(new Date()).start)
+type GameTime = ReturnType<typeof nextGame>
+const title = 'Tapped In! Live Trivia'
+const instructions = 'Scan the coaster to join the game. https://tappedin.lol/'
+
+function googleCalendar({ start, end }: GameTime) {
+  const params = new URLSearchParams({
+    action: 'TEMPLATE', text: title, details: instructions,
+    dates: stamp(start) + '/' + stamp(end), stz: timeZone, etz: timeZone,
+  })
+  return 'https://calendar.google.com/calendar/r/eventedit?' + params
+}
+
+function downloadCalendar(game: GameTime) {
+  const start = stamp(game.start)
   const event = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Tapped In//Trivia//EN',
     'BEGIN:VEVENT', 'UID:trivia-' + start + '@tappedin.lol', 'DTSTAMP:' + stamp(new Date()),
-    'DTSTART:' + start, 'SUMMARY:Tapped In! Live Trivia',
-    'DESCRIPTION:Scan the coaster to join the game.', 'URL:https://tappedin.lol/',
+    'DTSTART:' + start, 'DTEND:' + stamp(game.end), 'SUMMARY:' + title,
+    'DESCRIPTION:' + instructions, 'URL:https://tappedin.lol/',
     'END:VEVENT', 'END:VCALENDAR', '',
   ].join('\r\n')
   const link = document.createElement('a')
@@ -78,10 +91,13 @@ function PracticeClue() {
 }
 
 export default function CoasterWelcome() {
-  const [caption, setCaption] = useState(() => nextGame(new Date()).caption)
+  const [game, setGame] = useState(() => nextGame(new Date()))
   const [signup, setSignup] = useState(false)
   useEffect(() => {
-    const refresh = () => setCaption(nextGame(new Date()).caption)
+    const refresh = () => {
+      const next = nextGame(new Date())
+      setGame(prev => prev.caption === next.caption && prev.start.getTime() === next.start.getTime() ? prev : next)
+    }
     const timer = window.setInterval(refresh, 15000)
     document.addEventListener('visibilitychange', refresh)
     return () => {
@@ -97,10 +113,17 @@ export default function CoasterWelcome() {
       <p>Tapped In! is live trivia. Play solo or team up with your table. Your phone is your buzzer.</p>
       <PracticeClue />
       <div className="signup">
-        <p className="date">{caption}</p>
+        <p className="date">{game.caption}</p>
         <h3>Join the next game</h3>
         <p>Scan this coaster again on game night. No app to download.</p>
-        <button className="primary" onClick={saveGame}>Add to calendar</button>
+        <a className="primary" href={googleCalendar(game)} target="_blank" rel="noopener noreferrer">
+          Open in Google Calendar
+        </a>
+        <details className="calendar-options">
+          <summary>Other calendars</summary>
+          <p>For Apple Calendar, Outlook, or another calendar, open the file to review and save the event.</p>
+          <button className="link" onClick={() => downloadCalendar(game)}>Download calendar file (.ics)</button>
+        </details>
         {!signup ? <button className="link" onClick={() => setSignup(true)}>Get trivia updates by email</button>
           : <MailingListSignup style={{ margin: '12px auto 0', maxWidth: 'none' }} />}
       </div>

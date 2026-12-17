@@ -5,7 +5,7 @@
 | Phase | Screen |
 |---|---|
 | `checking` | Spinner: "Finding game…" |
-| `no_lobby` | Coaster welcome, local practice clue, next Thursday at 5 PM Pacific, single-event calendar download and opt-in trivia list. Auto-polls every 3s and hands off to team selection. |
+| `no_lobby` | Coaster welcome, local practice clue, next Thursday at 5 PM Pacific, Google Calendar event link (5–7 PM Pacific) with an optional .ics download under Other calendars and opt-in trivia list. Auto-polls every 3s and hands off to team selection. |
 | `join_lobby` | Lobby card with open time + **Join Lobby** button |
 | `select_team` | Nickname input, team list (join existing), create new team form |
 | `lobby` | Joined team name, teammate list, "Waiting for host to start…" |

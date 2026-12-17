@@ -29,6 +29,12 @@
 .coaster .signup .date { color:var(--honey); font-weight:750; margin-bottom:5px }
 .coaster .primary, .coaster section input { padding:12px; border-radius:12px; font-size:16px }
 .coaster .primary { font-weight:800; width:100%; background:var(--honey); color:var(--ink) }
+.coaster a.primary { display:block; text-align:center; text-decoration:none }
+.coaster a.primary:hover { background:#ffbf5c }
+.coaster .calendar-options { margin:8px 0 0; border:0; text-align:center; font-size:15px; color:var(--shade) }
+.coaster .calendar-options summary { padding:10px; min-height:44px }
+.coaster .calendar-options p { margin:4px 0 }
+.coaster .calendar-options + .link { margin-top:0; min-height:44px }
 .coaster section input { background:var(--ink); width:100%; min-width:0; border:1px solid #796152 }
 .coaster section form { display:flex; gap:8px }
 .coaster section .primary { width:auto }
