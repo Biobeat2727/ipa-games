@@ -2477,12 +2477,13 @@ export default function PlayView() {
           <Wordmark className="h-24 mb-6" />
           <h1 className="ti-title">Playing solo</h1>
           <p className="text-gray-400 text-base mb-8 leading-snug">
-            This is the name everyone sees on the big screen.
+            This is the nickname everyone sees on the big screen.
           </p>
           <input
             type="text"
-            autoComplete="off" autoCorrect="off" autoCapitalize="words" spellCheck={false}
-            aria-label="Your name" placeholder="Your name"
+            id="trivia-solo-handle" name="trivia-solo-handle"
+            autoComplete="nickname" autoCorrect="off" autoCapitalize="words" spellCheck={false}
+            aria-label="Your nickname for solo play" placeholder="Your name"
             value={soloName}
             onChange={e => { setSoloName(e.target.value); if (error) setError('') }}
             onKeyDown={e => e.key === 'Enter' && soloName.trim() && handleSoloJoin()}
@@ -2516,14 +2517,15 @@ export default function PlayView() {
           <h1 className="mb-4"><Wordmark className="h-[134px]" /></h1>
           {/* Spelling out that this is step 1 of 2, and what the OTHER name is for,
               is the whole point: the two boxes used to look like the same question. */}
-          <p className="ti-title">First, your name</p>
+          <p className="ti-title">First, your nickname</p>
           <p className="text-gray-400 text-base mb-4 leading-snug max-w-sm">
-            Use your nickname. Next, join your table or create its team.
+            Next, join your table or create its team.
           </p>
           <input
             type="text"
-            autoComplete="off" autoCorrect="off" autoCapitalize="words" spellCheck={false}
-            aria-label="Your name" placeholder="Your name"
+            id="trivia-player-handle" name="trivia-player-handle"
+            autoComplete="nickname" autoCorrect="off" autoCapitalize="words" spellCheck={false}
+            aria-label="Your nickname on the team" placeholder="Your name"
             value={nickname}
             onChange={e => setNickname(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && nickname.trim() && loadTeamsThen('select_team')}
@@ -2570,6 +2572,7 @@ export default function PlayView() {
             <div className="space-y-2 mb-6">
               <input
                 type="text"
+                id="trivia-team-alias" name="trivia-team-alias"
                 autoComplete="off" autoCorrect="off" autoCapitalize="words" spellCheck={false}
                 aria-label="Team name" placeholder="Team name"
                 value={newTeamName}
