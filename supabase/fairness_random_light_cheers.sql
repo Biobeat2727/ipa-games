@@ -11,7 +11,7 @@
 --   2. questions.buzz_opened_at: each clue's reveal instant, copied from
 --      rooms.buzz_opened_at in the same statement that opens the buzzer.
 --   3. buzzes.cheers: true for every team in a Cheers! group (2+ teams whose
---      buzzed_at is within 100 ms of the first buzz). Set by the database only.
+--      buzzed_at is within 150 ms of the first buzz). Set by the database only.
 --      All group members share one response_deadline_at = first + 250 ms + 15 s.
 --   4. judge_buzz: Cheers! rules (wait for the whole group, judge every member,
 --      earliest correct submission picks). With no Cheers! rows on a clue it runs
@@ -101,10 +101,10 @@ for each row execute function public.copy_buzz_opened_at_to_question();
 alter table public.buzzes
   add column if not exists cheers boolean not null default false;
 
--- Named constants. CHEERS_WINDOW_MS = 100, CHEERS_SETTLE_MS = 250, 15 s answer.
+-- Named constants. CHEERS_WINDOW_MS = 150, CHEERS_SETTLE_MS = 250, 15 s answer.
 -- Mirrored in src/lib/cheers.ts for display only; the database decides.
 create or replace function public.cheers_window() returns interval
-language sql immutable set search_path = '' as $$ select interval '100 milliseconds' $$;
+language sql immutable set search_path = '' as $$ select interval '150 milliseconds' $$;
 create or replace function public.cheers_settle() returns interval
 language sql immutable set search_path = '' as $$ select interval '250 milliseconds' $$;
 
@@ -232,7 +232,7 @@ $$;
 revoke all on function public.enforce_buzz_response_deadline() from public, anon, authenticated;
 
 -- After each new buzz: if Cheers! is on and this buzz makes 2+ buzzes within
--- 100 ms of the first, mark all of them and give them the shared deadline.
+-- 150 ms of the first, mark all of them and give them the shared deadline.
 -- Runs inside claim_buzz's per-clue lock, after buzzed_at is final.
 create or replace function public.mark_cheers_group()
 returns trigger

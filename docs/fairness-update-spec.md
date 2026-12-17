@@ -124,7 +124,7 @@ which is the analog-buzzer ideal; server order is what the room runs on today.
 
 Only after that, decide whether to switch ranking, improve clock sync (more samples,
 periodic re-sync), or leave it. If the data shows phones lighting up far enough apart
-to matter (more than the 100 ms Cheers! window), revisit how buzzes that arrive just
+to matter (more than the 150 ms Cheers! window), revisit how buzzes that arrive just
 before the official light are recorded. Until then, no change.
 
 ## 3. Cheers! (tie rule)
@@ -133,8 +133,8 @@ The name is **Cheers!** (glasses clinking at the same moment).
 
 ### What counts as a Cheers!
 
-- A buzz qualifies if its `buzzed_at` is **≤ first buzz's `buzzed_at` + 100 ms**.
-  `CHEERS_WINDOW_MS = 100`, one named constant, easy to change. `buzzed_at` is stamped
+- A buzz qualifies if its `buzzed_at` is **≤ first buzz's `buzzed_at` + 150 ms**.
+  `CHEERS_WINDOW_MS = 150`, one named constant, easy to change. `buzzed_at` is stamped
   under the per-clue lock in `claim_buzz`, so it measures when the database recorded the
   buzz, not the physical tap. Cheers! softens that uncertainty; it doesn't remove it.
 - One team in the window: **exactly today's flow**, nothing changes.
@@ -148,7 +148,7 @@ The name is **Cheers!** (glasses clinking at the same moment).
 - The group closes **250 ms after the first buzz's `buzzed_at`** (`CHEERS_SETTLE_MS`).
   The settle time only gives in-flight requests a chance to be recorded; it does not
   widen the window. A buzz recorded during the settle time but stamped later than
-  first + 100 ms is **not** in the group and goes to the normal queue.
+  first + 150 ms is **not** in the group and goes to the normal queue.
 - Every team in the group gets the **same** immutable `response_deadline_at`
   (group close + 15 s). Existing deadline trigger and `submit_buzz_response` rules apply:
   late or duplicate submissions rejected. `response_submitted_at` is already stamped
@@ -167,7 +167,7 @@ The name is **Cheers!** (glasses clinking at the same moment).
   is judged.
 - **Who picks next:** among correct teams, the one with the **earliest
   `response_submitted_at`** (already server-stamped by `submit_buzz_response`). Not tap
-  order, since tap order inside 100 ms is noise. This is deliberate: it keeps a reward
+  order, since tap order inside 150 ms is noise. This is deliberate: it keeps a reward
   for the fastest confident answer. Use submission order for the pick even if the host
   reads and judges the answers in a different order.
 - **Nobody in the group correct:** the clue continues down the normal queue with the

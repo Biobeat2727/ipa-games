@@ -3,7 +3,7 @@
 // mirrors are only for display timing. Change both places together.
 import type { Buzz } from './types'
 
-export const CHEERS_WINDOW_MS = 100
+export const CHEERS_WINDOW_MS = 150
 export const CHEERS_SETTLE_MS = 250
 
 /** Members of this clue's Cheers! group in tap order, or [] when there is none.

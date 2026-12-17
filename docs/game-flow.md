@@ -231,7 +231,7 @@ header (🥂 Cheers! ON/OFF) or directly in Supabase. Read when each buzz is rec
 Off = today's flow exactly (no rows get `cheers = true`, judge_buzz takes the old path).
 
 When on, on a regular clue (never Double Tap / Final Tap):
-1. A buzz whose `buzzed_at` ≤ first buzz + 100 ms is in the group. 2+ teams = Cheers!.
+1. A buzz whose `buzzed_at` ≤ first buzz + 150 ms is in the group. 2+ teams = Cheers!.
    An AFTER INSERT trigger marks them `cheers = true` and gives all of them
    `response_deadline_at = first + 250 ms + 15 s`. claim_buzz is unchanged.
 2. `judge_buzz` refuses any member until 250 ms after the first buzz AND every member
